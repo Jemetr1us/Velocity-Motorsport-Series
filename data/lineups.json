@@ -252,6 +252,22 @@
           "pts": 0,
           "wins": 0,
           "pods": 0
+        },
+        {
+          "num": "44",
+          "code": "RD1",
+          "name": "Elijah",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "—",
+          "code": "RD2",
+          "name": "MessiplaysF1",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
         }
       ]
     },
@@ -529,7 +545,7 @@
         {
           "num": "—",
           "code": "RD1",
-          "name": "\"Sebxs\"",
+          "name": "unknown-user",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -619,14 +635,6 @@
           "pts": 0,
           "wins": 0,
           "pods": 0
-        },
-        {
-          "num": "—",
-          "code": "RD2",
-          "name": "MessiplaysF1",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
         }
       ]
     },
@@ -647,6 +655,22 @@
           "num": "2",
           "code": "MD2",
           "name": "Pure",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "3",
+          "code": "RD1",
+          "name": "Wrungus",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "81",
+          "code": "RD2",
+          "name": "Bleh",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -700,7 +724,7 @@
         {
           "num": "22",
           "code": "RD1",
-          "name": "Headsaf",
+          "name": "headsaf",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -862,14 +886,6 @@
       "color": "#7f7f7f",
       "drivers": [
         {
-          "num": "—",
-          "code": "MD1",
-          "name": "Colapintos Big Toe",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
-        },
-        {
           "num": "10",
           "code": "MD2",
           "name": "Bronny James",
@@ -1024,17 +1040,9 @@
       "color": "#111111",
       "drivers": [
         {
-          "num": "77",
+          "num": "5",
           "code": "MD1",
           "name": "Drc",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
-        },
-        {
-          "num": "22",
-          "code": "MD2",
-          "name": "Headsaf",
           "pts": 0,
           "wins": 0,
           "pods": 0
