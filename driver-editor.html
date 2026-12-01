@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VWS · Driver circle editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0d10;color:#f2f2f2;font:14px Arial,Helvetica,sans-serif}
+header{padding:16px 22px;border-bottom:1px solid #26262c;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:18px;font-style:italic;text-transform:uppercase;letter-spacing:-.3px}h1 b{color:#ffd400}header span{color:#8d8d96;font-size:12px}
+.wrap{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 58px)}
+.list{border-right:1px solid #26262c;padding:12px;display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:calc(100vh - 58px)}
+.item{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid transparent;background:#15151a;color:inherit;cursor:pointer;text-align:left;font:inherit}
+.item:hover{background:#1d1d24}.item.on{border-color:#ffd400;background:#201f12}.item.mod:after{content:"edited";margin-left:auto;font-size:10px;color:#ffd400;letter-spacing:1px;text-transform:uppercase}
+.mini{width:44px;height:44px;border-radius:50%;overflow:hidden;position:relative;flex:none;background:var(--bg,#e8186d)}
+.mini img,.circ img{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);height:calc(var(--s)*100%);width:auto;max-width:none;transform:translate(-50%,-50%);pointer-events:none;user-select:none}
+.main{padding:22px;display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start}
+.area{--D:340px;position:relative;width:calc(var(--D) + 160px);height:calc(var(--D) + 160px);overflow:hidden;background:#101014;border:1px solid #26262c;touch-action:none;cursor:grab}.area:active{cursor:grabbing}
+.stagebox{width:var(--D);height:var(--D);position:absolute;left:80px;top:80px}
+.ghost{position:absolute;inset:0;opacity:.22;pointer-events:none}.ghost img{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);height:calc(var(--s)*100%);width:auto;max-width:none;transform:translate(-50%,-50%);pointer-events:none;user-select:none}
+.ghost.off{display:none}
+.circ{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--bg,#e8186d);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 14px 34px rgba(0,0,0,.45)}
+.cross:before,.cross:after{content:"";position:absolute;background:rgba(255,255,255,.35);pointer-events:none;z-index:2}
+.cross:before{left:50%;top:0;bottom:0;width:1px}.cross:after{top:50%;left:0;right:0;height:1px}
+.cross.off:before,.cross.off:after{display:none}
+.panel{min-width:280px;max-width:380px;display:flex;flex-direction:column;gap:16px}
+.panel h2{margin:0;font-size:24px;font-style:italic;text-transform:uppercase}
+label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9a9aa4;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#ffd400}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.b{font:bold 12px Arial;letter-spacing:.8px;text-transform:uppercase;padding:10px 14px;background:#ffd400;color:#111;border:0;cursor:pointer}
+button.b.alt{background:#23232b;color:#eee;border:1px solid #3a3a44}button.b:hover{filter:brightness(1.1)}
+.live{display:flex;gap:16px;align-items:center}.live .circ{position:relative;inset:auto;width:112px;height:112px;box-shadow:0 0 0 3px rgba(255,255,255,.4)}
+.sw{display:flex;gap:6px;flex-wrap:wrap}.sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff4;cursor:pointer;padding:0}
+.hint{font-size:12px;color:#8d8d96;line-height:1.55}.num{font-variant-numeric:tabular-nums;color:#ffd400}
+.toast{position:fixed;right:18px;bottom:18px;background:#ffd400;color:#111;font-weight:bold;padding:10px 14px;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.list{flex-direction:row;max-height:none;border-right:0;border-bottom:1px solid #26262c}.item{flex:none}.item.mod:after{display:none}.area{--D:240px;width:calc(var(--D) + 80px);height:calc(var(--D) + 80px)}.stagebox{left:40px;top:40px}}
+</style></head><body>
+<header><h1>Driver <b>circle</b> editor</h1><span>Pick a driver · drag to move · scroll or slider to scale · download pos.json → upload to <code>assets/drivers/</code></span></header>
+<div class="wrap">
+<div class="list" id="list"></div>
+<div class="main">
+ <div class="area" id="stage"><div class="stagebox" id="sb"><div class="ghost" id="ghost"><img id="gimg" alt=""></div><div class="circ cross" id="circ"><img id="img" alt=""></div></div></div>
+ <div class="panel">
+  <h2 id="nm">—</h2>
+  <div class="live"><div class="circ" id="live"><img id="limg" alt=""></div><div class="hint">Actual size on the site (112px).<br>Position <span class="num" id="pv"></span></div></div>
+  <div><label>Scale</label><input type="range" id="sc" min="0.5" max="6" step="0.01"></div>
+  <div class="row"><button class="b alt" id="reset">Reset to saved</button><button class="b alt" id="center">Centre image</button></div>
+  <div><label>Circle colour (preview only)</label><div class="sw" id="sw"></div></div>
+  <div class="row"><label style="margin:0"><input type="checkbox" id="gh" checked> show full render faded</label><label style="margin:0"><input type="checkbox" id="cr" checked> crosshair</label></div>
+  <div class="row"><button class="b" id="dl">Download pos.json</button><button class="b alt" id="cp">Copy JSON</button><button class="b alt" id="imp">Import…</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div class="hint">Arrow keys nudge · <b>+</b>/<b>−</b> scale · edits autosave in this browser. Scale &amp; wheel zoom around the circle's centre, so line the face up first and then zoom.</div>
+ </div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+var NAMES={"bartos": "Bartos", "piko": "Piko", "jeffz": "Jeffz", "fabian": "Fabián", "peters": "Peters", "ukkiett": "Ukkiett", "ageftyg2": "Ageftyg2", "clamzyro": "Clamzyro", "jamie": "Jamie", "lory": "Lory", "nick": "Nick", "theo": "Theo", "vitality": "Vitality", "juantoes": "Juantoes"};
+var DEFAULTS={"bartos": [0.52, 1.441, 2.779], "piko": [0.535, 1.474, 2.784], "jeffz": [0.472, 1.49, 2.779], "fabian": [0.385, 1.53, 2.778], "peters": [0.565, 1.499, 2.778], "ukkiett": [0.424, 1.49, 2.779], "ageftyg2": [0.299, 1.487, 2.634], "clamzyro": [0.453, 1.392, 2.784], "jamie": [0.442, 1.339, 2.778], "lory": [0.462, 1.375, 2.784], "nick": [0.425, 0.962, 1.923], "theo": [0.378, 1.35, 2.779], "vitality": [0.365, 1.442, 2.785], "juantoes": [0.62, 1.4, 2.778]};
+var pos=JSON.parse(JSON.stringify(DEFAULTS)),saved=JSON.parse(JSON.stringify(DEFAULTS)),cur=Object.keys(NAMES)[0],bg='#e8186d';
+var $=function(i){return document.getElementById(i)};
+try{var ls=JSON.parse(localStorage.getItem('vwsPos')||'null');if(ls)for(var k in ls)if(pos[k])pos[k]=ls[k];}catch(e){}
+function src(k){return 'assets/drivers/full/'+k+'.webp'}
+function sty(k){var p=pos[k];return '--x:'+p[0]+';--y:'+p[1]+';--s:'+p[2]}
+function edited(k){return JSON.stringify(pos[k])!==JSON.stringify(saved[k])}
+function buildList(){$('list').innerHTML=Object.keys(NAMES).map(function(k){return '<button class="item'+(k===cur?' on':'')+(edited(k)?' mod':'')+'" data-k="'+k+'"><span class="mini" style="'+sty(k)+';--bg:'+bg+'"><img style="'+sty(k)+'" src="'+src(k)+'" alt=""></span>'+NAMES[k]+'</button>'}).join('')}
+function paint(){
+  var p=pos[cur],st=sty(cur);
+  $('nm').textContent=NAMES[cur];
+  [$('img'),$('gimg'),$('limg')].forEach(function(i){i.setAttribute('style',st);i.src=src(cur)});
+  [$('circ'),$('live')].forEach(function(c){c.style.setProperty('--bg',bg)});
+  $('sc').value=p[2];$('pv').textContent='x '+p[0].toFixed(3)+' · y '+p[1].toFixed(3)+' · s '+p[2].toFixed(2);
+  try{localStorage.setItem('vwsPos',JSON.stringify(pos))}catch(e){}
+  buildList();
+}
+function set(x,y,s){pos[cur]=[+x.toFixed(4),+y.toFixed(4),+s.toFixed(3)];paint()}
+function zoom(k){var p=pos[cur],ns=Math.max(.5,Math.min(6,p[2]*k)),r=ns/p[2];set(.5+(p[0]-.5)*r,.5+(p[1]-.5)*r,ns)}
+$('list').addEventListener('click',function(e){var b=e.target.closest('.item');if(b){cur=b.dataset.k;paint()}});
+var drag=null;
+$('stage').addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,p:pos[cur].slice()};$('stage').setPointerCapture(e.pointerId)});
+$('stage').addEventListener('pointermove',function(e){if(!drag)return;var D=$('sb').clientWidth;set(drag.p[0]+(e.clientX-drag.x)/D,drag.p[1]+(e.clientY-drag.y)/D,drag.p[2])});
+['pointerup','pointercancel'].forEach(function(t){$('stage').addEventListener(t,function(){drag=null})});
+$('stage').addEventListener('wheel',function(e){e.preventDefault();zoom(Math.exp(-e.deltaY*.0012))},{passive:false});
+$('sc').addEventListener('input',function(){zoom(+$('sc').value/pos[cur][2])});
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT'&&e.target.type!=='range'&&e.target.type!=='checkbox')return;
+  var p=pos[cur],d=e.shiftKey?.02:.005,h=true;
+  if(e.key==='ArrowLeft')set(p[0]-d,p[1],p[2]);else if(e.key==='ArrowRight')set(p[0]+d,p[1],p[2]);else if(e.key==='ArrowUp')set(p[0],p[1]-d,p[2]);else if(e.key==='ArrowDown')set(p[0],p[1]+d,p[2]);
+  else if(e.key==='+'||e.key==='=')zoom(1.03);else if(e.key==='-'||e.key==='_')zoom(1/1.03);else h=false;
+  if(h)e.preventDefault();
+});
+$('reset').onclick=function(){pos[cur]=saved[cur].slice();paint()};
+$('center').onclick=function(){set(.5,.5,pos[cur][2])};
+$('gh').onchange=function(){$('ghost').classList.toggle('off',!$('gh').checked)};
+$('cr').onchange=function(){$('circ').classList.toggle('off',!$('cr').checked)};
+['#e8186d','#e10600','#ff8000','#ffd400','#2eb872','#00a3e0','#1e41ff','#6a2cc9','#ffffff','#111111'].forEach(function(c){var b=document.createElement('button');b.style.background=c;b.title=c;b.onclick=function(){bg=c;paint()};$('sw').appendChild(b)});
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1600)}
+function json(){var o={};Object.keys(NAMES).forEach(function(k){o[k]=pos[k]});return JSON.stringify(o,null,1)}
+$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));a.download='pos.json';a.click();toast('pos.json downloaded')};
+$('cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(json()):Promise.reject()).then(function(){toast('Copied')}).catch(function(){window.prompt('Copy this:',json())})};
+$('imp').onclick=function(){$('file').click()};
+$('file').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);for(var k in j)if(pos[k]&&j[k].length===3){pos[k]=j[k];saved[k]=j[k].slice()}paint();toast('Imported')}catch(e){toast('Not a valid pos.json')}};r.readAsText(f)};
+/* if served from the site, use the live pos.json as the "saved" baseline */
+try{fetch('assets/drivers/pos.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;for(var k in j)if(saved[k]){saved[k]=j[k].slice();if(!localStorage.getItem('vwsPos'))pos[k]=j[k].slice()}paint()}).catch(function(){})}catch(e){}
+paint();
+</script></body></html>

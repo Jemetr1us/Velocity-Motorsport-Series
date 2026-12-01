@@ -115,13 +115,21 @@ function parseStaff(list){
   if(dir&&!dir.role)dir.role='Team Director';if(ceo&&!ceo.role)ceo.role='CEO';
   return {lead:[ceo,dir].filter(Boolean).concat(more.slice(0,2)),chips:chips};
 }
-/* driver renders: assets/drivers/<slug>.webp (transparent cut-outs). To add a driver, add a line here + drop the file in. */
+/* driver renders: assets/drivers/full/<slug>.webp, placed inside the avatar circle by assets/drivers/pos.json
+   ({slug:[x,y,scale]} = image centre as a fraction of the circle, image height as a multiple of the circle).
+   Edit positions visually with driver-editor.html, then replace pos.json. */
 var RENDER={bartos:'bartos',piko:'piko',jeffz:'jeffz',fabian:'fabian',peters:'peters',ukkiett:'ukkiett',ageftyg2:'ageftyg2',age:'ageftyg2',
   clamzyro:'clamzyro',clamzy:'clamzyro',jamie:'jamie',lory:'lory',nick:'nick',theo:'theo',theodorable:'theo',vitality:'vitality',juantoes:'juantoes',juan:'juantoes'};
-function renderOf(n){
+var POS={"bartos":[0.52,1.441,2.779],"piko":[0.535,1.474,2.784],"jeffz":[0.472,1.49,2.779],"fabian":[0.385,1.53,2.778],"peters":[0.565,1.499,2.778],"ukkiett":[0.424,1.49,2.779],"ageftyg2":[0.299,1.487,2.634],"clamzyro":[0.453,1.392,2.784],"jamie":[0.442,1.339,2.778],"lory":[0.462,1.375,2.784],"nick":[0.425,0.962,1.923],"theo":[0.378,1.35,2.779],"vitality":[0.365,1.442,2.785],"juantoes":[0.62,1.4,2.778]};
+function renderKey(n){
   var k=String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
-  return RENDER[k]?'assets/drivers/'+RENDER[k]+'.webp':'';
+  return RENDER[k]||'';
 }
+function renderOf(n){var k=renderKey(n);return k?'assets/drivers/full/'+k+'.webp':'';}
+function renderStyle(n){var k=renderKey(n),p=k&&POS[k]||[.5,.5,1];return '--x:'+p[0]+';--y:'+p[1]+';--s:'+p[2];}
+try{fetch('assets/drivers/pos.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+  if(j&&typeof j==='object'){for(var k in j)POS[k]=j[k];try{if(els&&els.detail&&list[S.i])paintDetail(list[S.i]);}catch(e){}}
+}).catch(function(){});}catch(e){}
 function initials(n){var w=String(n).replace(/[^\w\s'.-]/g,'').trim().split(/\s+/);return ((w[0]||'')[0]||'')+(w.length>1?w[w.length-1][0]:'');}
 function standing(s,name){
   try{var c=canon(s,name),l=D.standings[s].drivers;for(var i=0;i<l.length;i++)if(canon(s,l[i].name)===c)return l[i];}catch(e){}
@@ -137,8 +145,8 @@ function paintDetail(t){
     var x=standing(t.s,d.name),meta=x&&(x.pts||x.pts===0)?(x.pos?'P'+x.pos+' · ':'')+x.pts+' pts':'';
     var num=d.num&&d.num!=='—'?String(d.num):initials(d.name).toUpperCase();
     var rp=renderOf(d.name);
-    var av=rp?'<div class="sp-rd"><img src="'+rp+'" alt="'+esc(d.name)+'" loading="lazy" decoding="async" onerror="this.parentNode.outerHTML=\'&lt;div class=sp-av&gt;'+esc(num)+'&lt;/div&gt;\'"></div>':'<div class="sp-av'+(num.length>2?' sm':'')+'">'+esc(num)+'</div>';
-    return '<div class="sp-per sp-drvp sp-rv'+(rp?' has-rd':'')+'" data-name="'+esc(d.name)+'">'+av+'<div class="sp-role">'+esc(d.code||'Driver')+'</div><div class="sp-pn">'+esc(d.name)+'</div>'+(meta?'<div class="sp-ps">'+esc(meta)+'</div>':'')+'</div>';
+    var av=rp?'<div class="sp-av rd"><img style="'+renderStyle(d.name)+'" src="'+rp+'" alt="'+esc(d.name)+'" loading="lazy" decoding="async" onerror="var p=this.parentNode;p.classList.remove(\'rd\');p.textContent=\''+esc(num)+'\'"></div>':'<div class="sp-av'+(num.length>2?' sm':'')+'">'+esc(num)+'</div>';
+    return '<div class="sp-per sp-drvp sp-rv" data-name="'+esc(d.name)+'">'+av+'<div class="sp-role">'+esc(d.code||'Driver')+'</div><div class="sp-pn">'+esc(d.name)+'</div>'+(meta?'<div class="sp-ps">'+esc(meta)+'</div>':'')+'</div>';
   }).join('');
   drv=drv?'<div class="sp-duo'+(t.drivers.length>3?' sp-wrap':'')+'">'+drv+'</div>':'<div class="sp-empty sp-rv">No drivers listed yet.</div>';
   els.detail.innerHTML='<div class="sp-h sp-rv"><span>01</span>Leadership</div>'+duo+chips+
