@@ -88,14 +88,12 @@ function paintHistory(t){
   var staff=peopleParts.length?peopleParts.join(' · '):'Not listed';
   var engine=engineParts.length?engineParts.join(' · '):'Not listed';
   var drivers=t.drivers.length?t.drivers.map(function(d){return '<span>'+esc(d.name)+(d.code&&d.code!=='—'?' · '+esc(d.code):'')+'</span>';}).join(''):'<span>No drivers listed</span>';
-  els.history.innerHTML='<div class="sp-history-head"><div><small>VWS · TEAM PROFILE</small><h2>'+esc(t.name)+'</h2><p>'+esc(FULL[t.s])+' · 2026 season archive</p></div><button type="button" class="sp-history-close" aria-label="Close team profile">×</button></div>'+
+  els.history.innerHTML='<div class="sp-history-head"><div><small>VWS · TEAM PROFILE</small><h2>'+esc(t.name)+'</h2><p>'+esc(FULL[t.s])+' · 2026 season archive</p></div></div>'+
     '<div class="sp-history-block"><small>TEAM INFORMATION</small><div class="sp-history-info"><b>Management / Staff</b><span>'+esc(staff)+'</span><b>Engine / Supplier</b><span>'+esc(engine)+'</span></div></div>'+
     '<div class="sp-history-block"><small>2026 SEASON REVIEW</small><div class="sp-history-stats">'+
     [['P'+(t.pos||'—'),'Constructors'],[(t.pts||0).toLocaleString(),'Points'],[wins,'Wins'],[pods,'Podiums'],[poles,'Pole positions'],[fls,'Fastest laps'],[rounds,'Rounds scored'],[best?'P'+best:'—','Best finish']].map(function(x){return '<div><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>';}).join('')+
     '</div></div><div class="sp-history-block"><small>DRIVER LINEUP</small><div class="sp-history-drivers">'+drivers+'</div></div>'+
-    '<div class="sp-history-foot">Swipe right to return to the team selector</div>';
-  var close=els.history.querySelector('.sp-history-close');
-  if(close)close.addEventListener('click',closeHistory);
+    '<div class="sp-history-foot">Scroll back up to choose another team</div>';
 }
 
 /* ---- scroll section: director + CEO together, then the drivers ---- */
@@ -150,8 +148,12 @@ function paintSwatches(){
 }
 function markSwatch(){[].forEach.call(els.sw.children,function(b,i){b.setAttribute('aria-pressed',i===S.i?'true':'false');});}
 
-function openHistory(){if(els.hub)els.hub.classList.add('sp-history-open');}
-function closeHistory(){if(els.hub)els.hub.classList.remove('sp-history-open');}
+function openHistory(){
+  if(els.history)els.history.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+function closeHistory(){
+  if(els.stage)els.stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
 
 /* ---- motion ---- */
 function countTo(to,dur){
@@ -209,8 +211,8 @@ function build(){
   '<div class="sp-top" id="spTop"><div class="sp-tier" id="spTier"></div><div class="sp-name" id="spName"></div><button type="button" class="sp-link" id="spLink">Team results →</button></div>'+
   '<div class="sp-tabs" role="group" aria-label="Series">'+SER.map(function(s){return '<button type="button" data-s="'+s+'" aria-pressed="false">'+s.toUpperCase()+'</button>';}).join('')+'</div>'+
   '<div class="sp-stat" id="spStat"><small>Constructors points</small><span class="sp-num" id="spNum">0</span><div class="sp-meta" id="spMeta"></div></div>'+
-  '<div class="sp-sw" id="spSw" role="group" aria-label="Choose a team"></div><div class="sp-hint">Swipe left for team info &amp; 2026 stats · click to spin</div></div>'+
-  '<aside class="sp-history" id="spHistory" aria-label="Team information and 2026 season statistics"></aside><div class="sp-detail" id="spDetail"></div></div>';
+  '<div class="sp-sw" id="spSw" role="group" aria-label="Choose a team"></div><div class="sp-hint">SCROLL DOWN FOR TEAM INFO &amp; 2026 STATS ↓</div></div>'+
+  '<div class="sp-detail" id="spDetail"></div><section class="sp-history" id="spHistory" aria-label="Team information and 2026 season statistics"></section></div>';
   anchor.insertAdjacentHTML('beforebegin',html);   /* top of the Teams tab, above the team cards */
 
   var $=function(i){return document.getElementById(i);};
@@ -223,37 +225,7 @@ function build(){
   els.sw.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)go(S.s,+b.dataset.i,b);});
   els.tabs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.s,0,b);});});
   els.wrap.addEventListener('click',function(){step(1);});
-  /* Pointer events cover touchscreens, trackpads that emulate pointer input, and mouse-drag testing. */
-  var gesture=null;
-  function startGesture(e){
-    if(e.button!==undefined&&e.button!==0)return;
-    gesture={x:e.clientX,y:e.clientY};
-  }
-  function finishStageGesture(e){
-    if(!gesture)return;
-    var dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;
-    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){
-      if(dx<0)openHistory();else closeHistory();
-    }
-  }
-  els.stage.addEventListener('pointerdown',startGesture,{passive:true});
-  els.stage.addEventListener('pointerup',finishStageGesture,{passive:true});
-  els.stage.addEventListener('pointercancel',function(){gesture=null;},{passive:true});
-  els.history.addEventListener('pointerdown',startGesture,{passive:true});
-  els.history.addEventListener('pointerup',function(e){
-    if(!gesture)return;
-    var dx=e.clientX-gesture.x;gesture=null;
-    if(dx>55)closeHistory();
-  },{passive:true});
-  els.history.addEventListener('pointercancel',function(){gesture=null;},{passive:true});
-  els.history.addEventListener('click',function(e){
-    if(e.target.closest('.sp-history-close'))closeHistory();
-  });
-  els.detail.addEventListener('click',function(e){var c=e.target.closest('.sp-drvp[data-name]');if(c)try{openDriver(S.s,c.dataset.name);}catch(x){}});
-  /* scroll parallax: tyre + giant word ease away as you scroll down into the people */
-  var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){
-    var r=els.stage.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));els.stage.style.setProperty('--sc',p.toFixed(3));tick=false;});},{passive:true});
-  els.link.addEventListener('click',function(){try{openTeam(S.s,list[S.i].name);}catch(x){}});
+  /* Team profile is directly below the picker and driver cards; use normal page scrolling. */
   els.stage.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);});
   if(!reduce)els.stage.addEventListener('mousemove',function(e){
     var r=els.stage.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;
