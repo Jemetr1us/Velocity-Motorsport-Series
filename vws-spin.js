@@ -75,7 +75,9 @@ function parseStaff(list){
     else if((m=raw.match(/^(.+?)\s+[-–—|/]\s+(.+)$/))){a=m[1].trim();b=m[2].trim();}
     if(a&&b){if(ROLE.test(a)||ENG.test(a)){role=a;name=b;}else if(ROLE.test(b)||ENG.test(b)){role=b;name=a;}else{role='';name=raw;}}
     if(ENG.test(role)){chips.push(role+': '+name);return;}
-    var p={role:role,name:name};
+    var ex=name.split('|').map(function(x){return x.trim();}).filter(Boolean);name=ex.shift()||name;
+    var pm=name.match(/^(.*?)\s*\((.*)\)\s*$/);if(pm&&pm[1]){name=pm[1];ex.unshift(pm[2]);}
+    var p={role:role,name:name,sub:ex.join(' · ')};
     if(CEO.test(role)&&!ceo)ceo=p;else if(DIR.test(role)&&!dir)dir=p;else more.push(p);
   });
   if(dir&&!dir.role)dir.role='Team Director';if(ceo&&!ceo.role)ceo.role='CEO';
@@ -89,7 +91,7 @@ function standing(s,name){
 function paintDetail(t){
   var st=parseStaff(t.staff);
   var duo=st.lead.length?'<div class="sp-duo">'+st.lead.map(function(p){
-    return '<div class="sp-per sp-rv"><div class="sp-av">'+esc(initials(p.name).toUpperCase())+'</div><div class="sp-role">'+esc(p.role||'Staff')+'</div><div class="sp-pn">'+esc(p.name)+'</div></div>';
+    return '<div class="sp-per sp-rv"><div class="sp-av">'+esc(initials(p.name).toUpperCase())+'</div><div class="sp-role">'+esc(p.role||'Staff')+'</div><div class="sp-pn">'+esc(p.name)+'</div>'+(p.sub?'<div class="sp-ps">'+esc(p.sub)+'</div>':'')+'</div>';
   }).join('')+'</div>':'<div class="sp-empty sp-rv">Leadership not listed yet.</div>';
   var chips=st.chips.length?'<div class="sp-chips sp-rv">'+st.chips.map(function(c){return '<span>'+esc(c)+'</span>';}).join('')+'</div>':'';
   var drv=t.drivers.map(function(d){
@@ -201,5 +203,29 @@ function build(){
   },{threshold:.45});io.observe(els.stage);
 }
 function ready(){try{return !!(D&&D.info&&D.standings&&conFor&&tm&&document.getElementById('tmSeries'));}catch(e){return false;}}
-var tries=0;(function wait(){if(ready())build();else if(tries++<200)setTimeout(wait,100);})();
+/* make sure the nav actually has a visible Teams link (the theme/other scripts can hide it) */
+function ensureNav(){
+  try{
+    var nav=document.querySelector('header nav');if(!nav)return;
+    var a=nav.querySelector('a[data-v="teams"]');
+    if(!a){
+      a=document.createElement('a');a.href='#teams';a.dataset.v='teams';a.textContent='Teams';
+      var after=nav.querySelector('a[data-v="results"]');
+      if(after)after.after(a);else nav.insertBefore(a,nav.firstChild);
+    }
+    if(!window.matchMedia('(max-width:800px)').matches){
+      var cs=getComputedStyle(a);
+      if(cs.display==='none'||cs.visibility==='hidden'||cs.opacity==='0'||a.offsetWidth===0){
+        a.style.setProperty('display','inline-block','important');a.style.setProperty('visibility','visible','important');a.style.setProperty('opacity','1','important');
+      }
+    }
+  }catch(e){}
+}
+var navMO=null;
+function watchNav(){
+  ensureNav();
+  var nav=document.querySelector('header nav');
+  if(nav&&!navMO&&window.MutationObserver){var busy=false;navMO=new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){ensureNav();busy=false;},50);});navMO.observe(nav,{childList:true,attributes:true,subtree:true,attributeFilter:['style','class','hidden']});}
+}
+var tries=0;(function wait(){if(ready()){watchNav();build();}else if(tries++<200)setTimeout(wait,100);})();
 })();

@@ -1,7 +1,7 @@
 /* VWS · Team Spin — pick a team, the tyre spins, the stage turns into that team */
 .sp-hub{--bg:#e8186d;--fg:#fff;--wd:rgba(255,255,255,.17);margin-bottom:28px;background:var(--bg);color:var(--fg);transition:background .5s;
   clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px))}
-#tmSeries{display:none}   /* the tyre's F1/F2/F3 tabs now drive the team cards below */
+#tmSeries,#tmGrid{display:none}   /* the spin replaces the old team cards + tabs */   /* the tyre's F1/F2/F3 tabs now drive the team cards below */
 .sp-stage{--px:0px;--py:0px;--sc:0;position:relative;height:clamp(580px,86vh,720px);overflow:hidden;isolation:isolate;color:var(--fg);
   user-select:none;-webkit-user-select:none;background:var(--bg);outline:none}
 .sp-bg,.sp-wipe{position:absolute;inset:0}
@@ -109,3 +109,4 @@
 @media(prefers-reduced-motion:reduce){.sp-rv{opacity:1;transform:none;transition:none}}
 
 .sp-top .sp-link{margin-top:16px}
+.sp-ps{font-size:12px;line-height:1.4;opacity:.8;margin-top:6px;letter-spacing:.3px}
