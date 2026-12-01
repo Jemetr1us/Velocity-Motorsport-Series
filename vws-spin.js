@@ -115,6 +115,13 @@ function parseStaff(list){
   if(dir&&!dir.role)dir.role='Team Director';if(ceo&&!ceo.role)ceo.role='CEO';
   return {lead:[ceo,dir].filter(Boolean).concat(more.slice(0,2)),chips:chips};
 }
+/* driver renders: assets/drivers/<slug>.webp (transparent cut-outs). To add a driver, add a line here + drop the file in. */
+var RENDER={bartos:'bartos',piko:'piko',jeffz:'jeffz',fabian:'fabian',peters:'peters',ukkiett:'ukkiett',ageftyg2:'ageftyg2',age:'ageftyg2',
+  clamzyro:'clamzyro',clamzy:'clamzyro',jamie:'jamie',lory:'lory',nick:'nick',theo:'theo',theodorable:'theo',vitality:'vitality',juantoes:'juantoes',juan:'juantoes'};
+function renderOf(n){
+  var k=String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
+  return RENDER[k]?'assets/drivers/'+RENDER[k]+'.webp':'';
+}
 function initials(n){var w=String(n).replace(/[^\w\s'.-]/g,'').trim().split(/\s+/);return ((w[0]||'')[0]||'')+(w.length>1?w[w.length-1][0]:'');}
 function standing(s,name){
   try{var c=canon(s,name),l=D.standings[s].drivers;for(var i=0;i<l.length;i++)if(canon(s,l[i].name)===c)return l[i];}catch(e){}
@@ -129,7 +136,9 @@ function paintDetail(t){
   var drv=t.drivers.map(function(d){
     var x=standing(t.s,d.name),meta=x&&(x.pts||x.pts===0)?(x.pos?'P'+x.pos+' · ':'')+x.pts+' pts':'';
     var num=d.num&&d.num!=='—'?String(d.num):initials(d.name).toUpperCase();
-    return '<div class="sp-per sp-drvp sp-rv" data-name="'+esc(d.name)+'"><div class="sp-av'+(num.length>2?' sm':'')+'">'+esc(num)+'</div><div class="sp-role">'+esc(d.code||'Driver')+'</div><div class="sp-pn">'+esc(d.name)+'</div>'+(meta?'<div class="sp-ps">'+esc(meta)+'</div>':'')+'</div>';
+    var rp=renderOf(d.name);
+    var av=rp?'<div class="sp-rd"><img src="'+rp+'" alt="'+esc(d.name)+'" loading="lazy" decoding="async" onerror="this.parentNode.outerHTML=\'&lt;div class=sp-av&gt;'+esc(num)+'&lt;/div&gt;\'"></div>':'<div class="sp-av'+(num.length>2?' sm':'')+'">'+esc(num)+'</div>';
+    return '<div class="sp-per sp-drvp sp-rv'+(rp?' has-rd':'')+'" data-name="'+esc(d.name)+'">'+av+'<div class="sp-role">'+esc(d.code||'Driver')+'</div><div class="sp-pn">'+esc(d.name)+'</div>'+(meta?'<div class="sp-ps">'+esc(meta)+'</div>':'')+'</div>';
   }).join('');
   drv=drv?'<div class="sp-duo'+(t.drivers.length>3?' sp-wrap':'')+'">'+drv+'</div>':'<div class="sp-empty sp-rv">No drivers listed yet.</div>';
   els.detail.innerHTML='<div class="sp-h sp-rv"><span>01</span>Leadership</div>'+duo+chips+
