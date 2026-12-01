@@ -1,8 +1,9 @@
 /* VWS · Team Spin — pick a team, the tyre spins, the stage turns into that team */
-.sp-hub{padding-top:60px;padding-bottom:20px}
-.sp-stage{--bg:#e8186d;--fg:#fff;--wd:rgba(255,255,255,.17);--px:0px;--py:0px;position:relative;height:clamp(580px,86vh,720px);overflow:hidden;isolation:isolate;color:var(--fg);
-  user-select:none;-webkit-user-select:none;background:var(--bg);outline:none;
-  clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px))}
+.sp-hub{--bg:#e8186d;--fg:#fff;--wd:rgba(255,255,255,.17);margin-bottom:28px;background:var(--bg);color:var(--fg);transition:background .5s;
+  clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px))}
+#tmSeries{display:none}   /* the tyre's F1/F2/F3 tabs now drive the team cards below */
+.sp-stage{--px:0px;--py:0px;--sc:0;position:relative;height:clamp(580px,86vh,720px);overflow:hidden;isolation:isolate;color:var(--fg);
+  user-select:none;-webkit-user-select:none;background:var(--bg);outline:none}
 .sp-bg,.sp-wipe{position:absolute;inset:0}
 .sp-bg{z-index:0}.sp-wipe{z-index:1;display:none}
 .sp-stage:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
@@ -34,13 +35,6 @@
 .sp-top{position:absolute;z-index:5;left:34px;top:30px;width:min(300px,34%)}
 .sp-tier{font-size:12px;font-weight:900;letter-spacing:3px;text-transform:uppercase;opacity:.9}
 .sp-name{font-size:clamp(24px,3.3vw,42px);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-1.5px;margin:8px 0 8px;overflow-wrap:anywhere}
-.sp-staff{font-size:11px;line-height:1.5;letter-spacing:.6px;text-transform:uppercase;opacity:.8;margin-bottom:12px}
-.sp-drv{list-style:none;margin:0 0 14px;padding:0}
-.sp-drv li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--fg) 28%,transparent);font-size:14px;font-weight:900;cursor:pointer}
-.sp-drv li:last-child{border-bottom:1px solid color-mix(in srgb,var(--fg) 28%,transparent)}
-.sp-drv em{font-style:normal;opacity:.7;margin-right:8px;font-weight:700}
-.sp-drv span{font-size:11px;opacity:.75;letter-spacing:1px}
-.sp-drv li:hover{padding-left:6px}.sp-drv li{transition:padding .2s}
 .sp-link{font:900 11px Arial,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--bg);background:var(--fg);border:0;padding:11px 16px;cursor:pointer;
   clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);transition:transform .2s}
 .sp-link:hover{transform:translateX(3px)}
@@ -62,9 +56,8 @@
 .sp-hint{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.7;white-space:nowrap;pointer-events:none}
 
 @media(max-width:820px){
-  .sp-stage{height:700px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+  .sp-stage{height:700px}
   .sp-top{left:20px;top:20px;width:calc(100% - 40px)}
-  .sp-staff,.sp-drv{display:none}
   .sp-tabs{top:auto;bottom:112px;right:20px}
   .sp-tyre-wrap{top:44%}.sp-shadow{top:calc(44% + 120px)}
   .sp-stat{left:20px;bottom:20px}
@@ -73,3 +66,46 @@
   .sp-hint{display:none}
 }
 @media(prefers-reduced-motion:reduce){.sp-flag,.sp-tyre-wrap{animation:none}.sp-tilt{transition:none}}
+
+/* scroll-linked ease-out of the hero */
+.sp-tyre-wrap{scale:calc(1 - var(--sc,0)*.28);opacity:calc(1 - var(--sc,0)*.55)}
+.sp-word{translate:0 calc(var(--sc,0)*-70px)}
+
+/* detail block: director + CEO together, then the drivers */
+.sp-detail{position:relative;padding:64px 34px 70px;background:linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.34))}
+.sp-rv{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.sp-rv.in{opacity:1;transform:none}
+.sp-h{display:flex;align-items:baseline;gap:14px;font-size:clamp(26px,3.4vw,40px);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-1px;margin:0 0 22px}
+.sp-h span{font-size:13px;font-style:normal;letter-spacing:3px;opacity:.65}
+.sp-duo{display:flex;margin-bottom:18px;border:1px solid color-mix(in srgb,var(--fg) 35%,transparent);background:color-mix(in srgb,var(--fg) 9%,transparent);
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.sp-per{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 24px 30px;position:relative}
+.sp-per+.sp-per{border-left:1px solid color-mix(in srgb,var(--fg) 35%,transparent)}
+.sp-per+.sp-per:before{content:"+";position:absolute;left:0;top:50%;translate:-50% -50%;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--fg);color:var(--bg);font:900 18px/1 Arial,sans-serif}
+.sp-av{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);font:italic 900 32px/1 Arial,sans-serif;letter-spacing:-1px;margin-bottom:16px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.sp-role{font-size:11px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.sp-pn{font-size:clamp(20px,2.4vw,28px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.5px;line-height:1.05}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.sp-chips span{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 12px;border:1px solid color-mix(in srgb,var(--fg) 40%,transparent)}
+.sp-h2{margin-top:52px}
+.sp-dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.sp-dc{position:relative;overflow:hidden;padding:20px 20px 18px;border:1px solid color-mix(in srgb,var(--fg) 30%,transparent);background:color-mix(in srgb,var(--fg) 8%,transparent);cursor:pointer;
+  transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s}
+.sp-dc.in:hover{transform:translateY(-5px);background:color-mix(in srgb,var(--fg) 16%,transparent);border-color:var(--fg)}
+.sp-dn{font:italic 900 64px/.9 Arial,sans-serif;letter-spacing:-3px;opacity:.9;margin-bottom:14px}
+.sp-dname{font-size:19px;font-weight:900;text-transform:uppercase;font-style:italic;letter-spacing:-.4px}
+.sp-dmeta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.8}
+.sp-empty{padding:30px;border:1px dashed color-mix(in srgb,var(--fg) 40%,transparent);opacity:.8;font-size:14px}
+@media(max-width:820px){
+  .sp-hub{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px))}
+  .sp-detail{padding:44px 20px 50px}
+  .sp-duo{flex-direction:column}
+  .sp-per+.sp-per{border-left:0;border-top:1px solid color-mix(in srgb,var(--fg) 35%,transparent)}
+  .sp-per+.sp-per:before{left:50%;top:0}
+  .sp-dgrid{grid-template-columns:1fr 1fr}
+  .sp-dn{font-size:48px}
+}
+@media(prefers-reduced-motion:reduce){.sp-rv{opacity:1;transform:none;transition:none}}
+
+.sp-top .sp-link{margin-top:16px}

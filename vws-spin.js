@@ -5,7 +5,7 @@
 'use strict';
 var SER=['f1','f2','f3'],FULL={f1:'VMS F1',f2:'VMS F2',f3:'VMS F3'};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-var S={s:'f1',i:0},list=[],angle=0,busy=false,shown=0,countTok=0,els={};
+var S={s:'f1',i:0},list=[],angle=0,busy=false,shown=0,countTok=0,els={},rvIO=null;
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 
 /* ---- data ---- */
@@ -48,8 +48,8 @@ function face(t,id){
 function paintFaces(t){els.f.innerHTML=face(t,'spArcF');els.b.innerHTML=face(t,'spArcB');}
 function paintColors(t){
   var fg=on(t.color);
-  els.stage.style.setProperty('--bg',t.color);els.stage.style.setProperty('--fg',fg);
-  els.stage.style.setProperty('--wd',fg==='#fff'?'rgba(255,255,255,.17)':'rgba(0,0,0,.12)');
+  els.hub.style.setProperty('--bg',t.color);els.hub.style.setProperty('--fg',fg);
+  els.hub.style.setProperty('--wd',fg==='#fff'?'rgba(255,255,255,.17)':'rgba(0,0,0,.12)');
   els.bg.style.background=t.color;
 }
 function paintWord(t){
@@ -60,9 +60,51 @@ function paintWord(t){
 function paintText(t){
   els.tier.textContent=FULL[t.s]+(t.pos?' · P'+t.pos+' Constructors':'');
   els.name.textContent=t.name;
-  els.staff.innerHTML=t.staff.map(esc).join('<br>');
-  els.drv.innerHTML=t.drivers.map(function(d){return '<li data-name="'+esc(d.name)+'"><b><em>'+(d.num&&d.num!=='—'?'#'+esc(d.num):'—')+'</em>'+esc(d.name)+'</b><span>'+esc(d.code||'')+'</span></li>';}).join('')||'<li style="cursor:default"><b>No drivers listed</b></li>';
   els.meta.textContent=t.hasCon?('P'+t.pos+' of '+list.length+' teams'):'No points yet';
+  paintDetail(t);
+}
+
+/* ---- scroll section: director + CEO together, then the drivers ---- */
+var ROLE=/director|principal|ceo|chief|owner|founder|chairman|boss|manager|head|lead/i,CEO=/ceo|chief|owner|founder|chairman/i,DIR=/director|principal|boss|manager|head|lead/i,ENG=/engine|power ?unit|supplier|chassis/i;
+function parseStaff(list){
+  var dir=null,ceo=null,chips=[],more=[];
+  list.forEach(function(raw){
+    var role='',name=raw,m,a,b;
+    if((m=raw.match(/^([^:]+):\s*(.+)$/))){a=m[1].trim();b=m[2].trim();}
+    else if((m=raw.match(/^(.+?)\s*\((.+)\)\s*$/))){a=m[1].trim();b=m[2].trim();}
+    else if((m=raw.match(/^(.+?)\s+[-–—|/]\s+(.+)$/))){a=m[1].trim();b=m[2].trim();}
+    if(a&&b){if(ROLE.test(a)||ENG.test(a)){role=a;name=b;}else if(ROLE.test(b)||ENG.test(b)){role=b;name=a;}else{role='';name=raw;}}
+    if(ENG.test(role)){chips.push(role+': '+name);return;}
+    var p={role:role,name:name};
+    if(CEO.test(role)&&!ceo)ceo=p;else if(DIR.test(role)&&!dir)dir=p;else more.push(p);
+  });
+  if(dir&&!dir.role)dir.role='Team Director';if(ceo&&!ceo.role)ceo.role='CEO';
+  return {lead:[dir,ceo].filter(Boolean).concat(more.slice(0,2)),chips:chips};
+}
+function initials(n){var w=String(n).replace(/[^\w\s'.-]/g,'').trim().split(/\s+/);return ((w[0]||'')[0]||'')+(w.length>1?w[w.length-1][0]:'');}
+function standing(s,name){
+  try{var c=canon(s,name),l=D.standings[s].drivers;for(var i=0;i<l.length;i++)if(canon(s,l[i].name)===c)return l[i];}catch(e){}
+  return null;
+}
+function paintDetail(t){
+  var st=parseStaff(t.staff);
+  var duo=st.lead.length?'<div class="sp-duo">'+st.lead.map(function(p){
+    return '<div class="sp-per sp-rv"><div class="sp-av">'+esc(initials(p.name).toUpperCase())+'</div><div class="sp-role">'+esc(p.role||'Staff')+'</div><div class="sp-pn">'+esc(p.name)+'</div></div>';
+  }).join('')+'</div>':'<div class="sp-empty sp-rv">Leadership not listed yet.</div>';
+  var chips=st.chips.length?'<div class="sp-chips sp-rv">'+st.chips.map(function(c){return '<span>'+esc(c)+'</span>';}).join('')+'</div>':'';
+  var drv=t.drivers.map(function(d){
+    var x=standing(t.s,d.name),meta=x&&(x.pts||x.pts===0)?(x.pos?'P'+x.pos+' · ':'')+x.pts+' pts':'';
+    return '<div class="sp-dc sp-rv" data-name="'+esc(d.name)+'"><div class="sp-dn">'+(d.num&&d.num!=='—'?esc(d.num):'—')+'</div><div class="sp-dname">'+esc(d.name)+'</div><div class="sp-dmeta"><span>'+esc(d.code||'')+'</span><span>'+esc(meta)+'</span></div></div>';
+  }).join('')||'<div class="sp-empty sp-rv">No drivers listed yet.</div>';
+  els.detail.innerHTML='<div class="sp-h sp-rv"><span>01</span>Leadership</div>'+duo+chips+
+    '<div class="sp-h sp-h2 sp-rv"><span>02</span>Drivers</div><div class="sp-dgrid">'+drv+'</div>';
+  armReveal();
+}
+function armReveal(){
+  [].forEach.call(els.detail.querySelectorAll('.sp-rv'),function(e,i){
+    e.classList.remove('in');e.style.transitionDelay=(i%5)*80+'ms';
+    if(reduce)e.classList.add('in');else if(rvIO)rvIO.observe(e);
+  });
 }
 function paintSwatches(){
   els.sw.innerHTML=list.map(function(t,i){return '<button type="button" data-i="'+i+'" style="--c:'+t.color+'" title="'+esc(t.name)+'" aria-label="'+esc(t.name)+'" aria-pressed="'+(i===S.i)+'"></button>';}).join('');
@@ -95,7 +137,7 @@ function go(s,i,fromEl){
   if(busy||(s===S.s&&i===S.i))return;
   busy=true;
   var seriesChanged=s!==S.s;
-  if(seriesChanged){S.s=s;list=teamsOf(s);}
+  if(seriesChanged){S.s=s;list=teamsOf(s);try{tm.series=s;renderTeams();}catch(e){}}
   S.i=i;var t=list[i];
   if(seriesChanged)paintSwatches();else markSwatch();
   var rc=els.stage.getBoundingClientRect(),x=rc.width/2,y=rc.height*.55;
@@ -113,31 +155,36 @@ function go(s,i,fromEl){
 var step=function(d){go(S.s,(S.i+d+list.length)%list.length,els.sw.children[(S.i+d+list.length)%list.length]);};
 
 function build(){
-  var host=document.getElementById('seriesCards'),sec=host&&host.closest('section');
-  if(!sec||document.getElementById('spStage'))return;
-  list=teamsOf('f1');if(!list.length)return;
+  var anchor=document.getElementById('tmSeries');
+  if(!anchor||document.getElementById('spStage'))return;
+  var s0='f1';try{if(SER.indexOf(tm.series)>-1)s0=tm.series;}catch(e){}
+  S.s=s0;list=teamsOf(s0);if(!list.length)return;
   var layers='';for(var i=0;i<36;i++)layers+='<i class="sp-l" style="--i:'+i+'"></i>';
   var xs=['10%','82%','18%','72%','55%','92%'],ys=['18%','14%','70%','72%','9%','44%'],sz=[22,30,18,26,16,20],kk=[.8,1.4,1,.7,.9,1.2],tt=['6s','7.5s','5.5s','8s','6.8s','7s'],rr=[12,-20,30,-8,18,-30];
   var flags=xs.map(function(x,i){return '<i class="sp-flag" style="--x:'+x+';--y:'+ys[i]+';--s:'+sz[i]+'px;--k:'+kk[i]+';--t:'+tt[i]+';--r:'+rr[i]+'deg"></i>';}).join('');
-  var html='<section class="sp-hub" id="spHub"><div class="section-head"><div><div class="title">Meet The <span class="yellow">Teams</span></div><div class="line"></div></div><span class="sub">Spin the tyre · pick a team</span></div>'+
+  var html='<div class="sp-hub" id="spHub">'+
   '<div class="sp-stage" id="spStage" tabindex="0" aria-label="Team picker"><div class="sp-bg" id="spBg"></div><div class="sp-wipe" id="spWipe"></div><div class="sp-word" id="spWord" aria-hidden="true"></div>'+flags+
   '<div class="sp-shadow"></div><div class="sp-tyre-wrap" id="spWrap" title="Click to spin to the next team"><div class="sp-tilt" id="spTilt"><div class="sp-tyre" id="spTyre">'+layers+'<div class="sp-face sp-f" id="spF"></div><div class="sp-face sp-b" id="spB"></div></div></div></div>'+
-  '<div class="sp-top" id="spTop"><div class="sp-tier" id="spTier"></div><div class="sp-name" id="spName"></div><div class="sp-staff" id="spStaff"></div><ul class="sp-drv" id="spDrv"></ul><button type="button" class="sp-link" id="spLink">Team results →</button></div>'+
+  '<div class="sp-top" id="spTop"><div class="sp-tier" id="spTier"></div><div class="sp-name" id="spName"></div><button type="button" class="sp-link" id="spLink">Team results →</button></div>'+
   '<div class="sp-tabs" role="group" aria-label="Series">'+SER.map(function(s){return '<button type="button" data-s="'+s+'" aria-pressed="false">'+s.toUpperCase()+'</button>';}).join('')+'</div>'+
   '<div class="sp-stat" id="spStat"><small>Constructors points</small><span class="sp-num" id="spNum">0</span><div class="sp-meta" id="spMeta"></div></div>'+
-  '<div class="sp-sw" id="spSw" role="group" aria-label="Choose a team"></div><div class="sp-hint">Click a team · or the tyre</div></div></section>';
-  sec.insertAdjacentHTML('afterend',html);
+  '<div class="sp-sw" id="spSw" role="group" aria-label="Choose a team"></div><div class="sp-hint">Click a team · scroll for the people ↓</div></div><div class="sp-detail" id="spDetail"></div></div>';
+  anchor.insertAdjacentHTML('beforebegin',html);   /* top of the Teams tab, above the team cards */
 
   var $=function(i){return document.getElementById(i);};
-  els={stage:$('spStage'),bg:$('spBg'),wipe:$('spWipe'),word:$('spWord'),tyre:$('spTyre'),tilt:$('spTilt'),wrap:$('spWrap'),f:$('spF'),b:$('spB'),top:$('spTop'),stat:$('spStat'),
-       tier:$('spTier'),name:$('spName'),staff:$('spStaff'),drv:$('spDrv'),num:$('spNum'),meta:$('spMeta'),link:$('spLink'),sw:$('spSw'),
+  els={hub:$('spHub'),detail:$('spDetail'),stage:$('spStage'),bg:$('spBg'),wipe:$('spWipe'),word:$('spWord'),tyre:$('spTyre'),tilt:$('spTilt'),wrap:$('spWrap'),f:$('spF'),b:$('spB'),top:$('spTop'),stat:$('spStat'),
+       tier:$('spTier'),name:$('spName'),num:$('spNum'),meta:$('spMeta'),link:$('spLink'),sw:$('spSw'),
        tabs:[].slice.call(document.querySelectorAll('#spStage .sp-tabs button'))};
+  rvIO=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -6% 0px'});
   var t=list[0];paintFaces(t);paintColors(t);paintWord(t);paintText(t);paintSwatches();applySpin(0,1);
 
   els.sw.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)go(S.s,+b.dataset.i,b);});
   els.tabs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.s,0,b);});});
   els.wrap.addEventListener('click',function(){step(1);});
-  els.drv.addEventListener('click',function(e){var li=e.target.closest('li[data-name]');if(li)try{openDriver(S.s,li.dataset.name);}catch(x){}});
+  els.detail.addEventListener('click',function(e){var c=e.target.closest('.sp-dc[data-name]');if(c)try{openDriver(S.s,c.dataset.name);}catch(x){}});
+  /* scroll parallax: tyre + giant word ease away as you scroll down into the people */
+  var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){
+    var r=els.stage.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));els.stage.style.setProperty('--sc',p.toFixed(3));tick=false;});},{passive:true});
   els.link.addEventListener('click',function(){try{openTeam(S.s,list[S.i].name);}catch(x){}});
   els.stage.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);});
   if(!reduce)els.stage.addEventListener('mousemove',function(e){
@@ -153,6 +200,6 @@ function build(){
     if(!reduce){var t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/1300);applySpin(360*ease(p),1+.1*Math.sin(Math.PI*p));if(p<1)requestAnimationFrame(f);else applySpin(0,1);})(t0);}
   },{threshold:.45});io.observe(els.stage);
 }
-function ready(){try{return !!(D&&D.info&&D.standings&&conFor&&document.getElementById('seriesCards'));}catch(e){return false;}}
+function ready(){try{return !!(D&&D.info&&D.standings&&conFor&&tm&&document.getElementById('tmSeries'));}catch(e){return false;}}
 var tries=0;(function wait(){if(ready())build();else if(tries++<200)setTimeout(wait,100);})();
 })();
