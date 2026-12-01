@@ -69,3 +69,22 @@
   .sp-flag,.sp-tyre-wrap{animation:none}
   .sp-tilt{transition:none}
 }
+
+/* ── Title Fight integration ── */
+#titleFight #tfSeries{display:none}          /* the tyre replaces the plain tab switcher */
+
+.sp-lead{font-size:14px;line-height:1.5;margin:0 0 10px;opacity:.95}
+.sp-lead b{font-weight:900}
+.sp-lead span{font-size:12px;opacity:.8}
+.sp-next{font-size:12px;line-height:1.5;opacity:.85;margin:0 0 14px}
+.sp-link{font:900 11px Arial,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--bg);background:#fff;border:0;padding:11px 16px;cursor:pointer;
+  clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);transition:transform .2s}
+.sp-link:hover{transform:translateX(3px)}
+.sp-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:720px){.sp-top{max-width:62%}.sp-next{display:none}}
+
+/* whole-page series theming */
+.sp-hub{padding-top:44px;padding-bottom:10px}
+#view-home{--sp-c:#e8186d}
+#view-home .section-head .line{background:var(--sp-c);transition:background .6s}
+#view-home #titleFight .tf-crown{background:var(--sp-c)}
