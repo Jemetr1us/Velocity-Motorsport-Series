@@ -223,24 +223,29 @@ function build(){
   els.sw.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)go(S.s,+b.dataset.i,b);});
   els.tabs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.s,0,b);});});
   els.wrap.addEventListener('click',function(){step(1);});
-  var touchX=0,touchY=0;
-  els.stage.addEventListener('touchstart',function(e){
-    if(!e.touches||!e.touches.length)return;
-    touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;
-  },{passive:true});
-  els.stage.addEventListener('touchend',function(e){
-    if(!e.changedTouches||!e.changedTouches.length)return;
-    var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
-    if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){
+  /* Pointer events cover touchscreens, trackpads that emulate pointer input, and mouse-drag testing. */
+  var gesture=null;
+  function startGesture(e){
+    if(e.button!==undefined&&e.button!==0)return;
+    gesture={x:e.clientX,y:e.clientY};
+  }
+  function finishStageGesture(e){
+    if(!gesture)return;
+    var dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){
       if(dx<0)openHistory();else closeHistory();
     }
+  }
+  els.stage.addEventListener('pointerdown',startGesture,{passive:true});
+  els.stage.addEventListener('pointerup',finishStageGesture,{passive:true});
+  els.stage.addEventListener('pointercancel',function(){gesture=null;},{passive:true});
+  els.history.addEventListener('pointerdown',startGesture,{passive:true});
+  els.history.addEventListener('pointerup',function(e){
+    if(!gesture)return;
+    var dx=e.clientX-gesture.x;gesture=null;
+    if(dx>55)closeHistory();
   },{passive:true});
-  els.history.addEventListener('touchstart',function(e){
-    if(e.touches&&e.touches.length)touchX=e.touches[0].clientX;
-  },{passive:true});
-  els.history.addEventListener('touchend',function(e){
-    if(e.changedTouches&&e.changedTouches.length&&e.changedTouches[0].clientX-touchX>65)closeHistory();
-  },{passive:true});
+  els.history.addEventListener('pointercancel',function(){gesture=null;},{passive:true});
   els.history.addEventListener('click',function(e){
     if(e.target.closest('.sp-history-close'))closeHistory();
   });

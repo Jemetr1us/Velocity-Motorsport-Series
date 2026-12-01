@@ -2,7 +2,7 @@
 .sp-hub{--bg:#e8186d;--fg:#fff;--wd:rgba(255,255,255,.17);margin-bottom:28px;background:var(--bg);color:var(--fg);transition:background .5s;
   clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px))}
 #tmSeries,#tmGrid{display:none}   /* the spin replaces the old team cards + tabs */   /* the tyre's F1/F2/F3 tabs now drive the team cards below */
-.sp-stage{--px:0px;--py:0px;--sc:0;position:relative;height:clamp(580px,86vh,720px);overflow:hidden;isolation:isolate;color:var(--fg);
+.sp-stage{touch-action:pan-y;--px:0px;--py:0px;--sc:0;position:relative;height:clamp(580px,86vh,720px);overflow:hidden;isolation:isolate;color:var(--fg);
   user-select:none;-webkit-user-select:none;background:var(--bg);outline:none}
 .sp-bg,.sp-wipe{position:absolute;inset:0}
 .sp-bg{z-index:0}.sp-wipe{z-index:1;display:none}
@@ -122,7 +122,7 @@
 
 /* Swipe-left team profile / previous-season archive */
 .sp-hub{position:relative;overflow:hidden}
-.sp-history{position:absolute;z-index:12;top:0;right:0;width:min(470px,92%);height:clamp(580px,86vh,720px);
+.sp-history{touch-action:pan-y;position:absolute;z-index:12;top:0;right:0;width:min(470px,92%);height:clamp(580px,86vh,720px);
   padding:34px 30px 24px;background:#090a0d;color:#f5f5f5;border-left:1px solid rgba(255,255,255,.16);
   box-shadow:-28px 0 70px rgba(0,0,0,.45);overflow-y:auto;overscroll-behavior:contain;
   transform:translateX(103%);visibility:hidden;transition:transform .48s cubic-bezier(.2,.8,.2,1),visibility .48s}
