@@ -62,6 +62,40 @@ function paintText(t){
   els.name.textContent=t.name;
   els.meta.textContent=t.hasCon?('P'+t.pos+' of '+list.length+' teams'):'No points yet';
   paintDetail(t);
+  paintHistory(t);
+}
+
+/* 2026 season review: calculated directly from the published race-result tables. */
+function paintHistory(t){
+  if(!els.history)return;
+  var keys=teamKeys(t.s,t.name),rounds=0,entries=0,wins=0,pods=0,poles=0,fls=0,best=0;
+  (real||[]).forEach(function(r){
+    var rows=D.results[rkey(r,t.s)]||[];
+    var hits=rows.filter(function(x){return keys.has(teamKey(t.s,x.team));});
+    if(!hits.length)return;
+    rounds++;entries+=hits.length;
+    hits.forEach(function(x){
+      var p=+x.pos||0;
+      if(p===1)wins++;
+      if(p>=1&&p<=3)pods++;
+      if(x.pole)poles++;
+      if(x.fl)fls++;
+      if(p&&(!best||p<best))best=p;
+    });
+  });
+  var engineParts=t.staff.filter(function(x){return /engine|power ?unit|supplier|chassis/i.test(x);});
+  var peopleParts=t.staff.filter(function(x){return !/engine|power ?unit|supplier|chassis/i.test(x);});
+  var staff=peopleParts.length?peopleParts.join(' · '):'Not listed';
+  var engine=engineParts.length?engineParts.join(' · '):'Not listed';
+  var drivers=t.drivers.length?t.drivers.map(function(d){return '<span>'+esc(d.name)+(d.code&&d.code!=='—'?' · '+esc(d.code):'')+'</span>';}).join(''):'<span>No drivers listed</span>';
+  els.history.innerHTML='<div class="sp-history-head"><div><small>VWS · TEAM PROFILE</small><h2>'+esc(t.name)+'</h2><p>'+esc(FULL[t.s])+' · 2026 season archive</p></div><button type="button" class="sp-history-close" aria-label="Close team profile">×</button></div>'+
+    '<div class="sp-history-block"><small>TEAM INFORMATION</small><div class="sp-history-info"><b>Management / Staff</b><span>'+esc(staff)+'</span><b>Engine / Supplier</b><span>'+esc(engine)+'</span></div></div>'+
+    '<div class="sp-history-block"><small>2026 SEASON REVIEW</small><div class="sp-history-stats">'+
+    [['P'+(t.pos||'—'),'Constructors'],[(t.pts||0).toLocaleString(),'Points'],[wins,'Wins'],[pods,'Podiums'],[poles,'Pole positions'],[fls,'Fastest laps'],[rounds,'Rounds scored'],[best?'P'+best:'—','Best finish']].map(function(x){return '<div><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>';}).join('')+
+    '</div></div><div class="sp-history-block"><small>DRIVER LINEUP</small><div class="sp-history-drivers">'+drivers+'</div></div>'+
+    '<div class="sp-history-foot">Swipe right to return to the team selector</div>';
+  var close=els.history.querySelector('.sp-history-close');
+  if(close)close.addEventListener('click',closeHistory);
 }
 
 /* ---- scroll section: director + CEO together, then the drivers ---- */
@@ -115,6 +149,9 @@ function paintSwatches(){
   els.tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===S.s?'true':'false');});
 }
 function markSwatch(){[].forEach.call(els.sw.children,function(b,i){b.setAttribute('aria-pressed',i===S.i?'true':'false');});}
+
+function openHistory(){if(els.hub)els.hub.classList.add('sp-history-open');}
+function closeHistory(){if(els.hub)els.hub.classList.remove('sp-history-open');}
 
 /* ---- motion ---- */
 function countTo(to,dur){
@@ -172,12 +209,13 @@ function build(){
   '<div class="sp-top" id="spTop"><div class="sp-tier" id="spTier"></div><div class="sp-name" id="spName"></div><button type="button" class="sp-link" id="spLink">Team results →</button></div>'+
   '<div class="sp-tabs" role="group" aria-label="Series">'+SER.map(function(s){return '<button type="button" data-s="'+s+'" aria-pressed="false">'+s.toUpperCase()+'</button>';}).join('')+'</div>'+
   '<div class="sp-stat" id="spStat"><small>Constructors points</small><span class="sp-num" id="spNum">0</span><div class="sp-meta" id="spMeta"></div></div>'+
-  '<div class="sp-sw" id="spSw" role="group" aria-label="Choose a team"></div><div class="sp-hint">Click a team · scroll for the people ↓</div></div><div class="sp-detail" id="spDetail"></div></div>';
+  '<div class="sp-sw" id="spSw" role="group" aria-label="Choose a team"></div><div class="sp-hint">Swipe left for team info &amp; 2026 stats · click to spin</div></div>'+
+  '<aside class="sp-history" id="spHistory" aria-label="Team information and 2026 season statistics"></aside><div class="sp-detail" id="spDetail"></div></div>';
   anchor.insertAdjacentHTML('beforebegin',html);   /* top of the Teams tab, above the team cards */
 
   var $=function(i){return document.getElementById(i);};
   els={hub:$('spHub'),detail:$('spDetail'),stage:$('spStage'),bg:$('spBg'),wipe:$('spWipe'),word:$('spWord'),tyre:$('spTyre'),tilt:$('spTilt'),wrap:$('spWrap'),f:$('spF'),b:$('spB'),top:$('spTop'),stat:$('spStat'),
-       tier:$('spTier'),name:$('spName'),num:$('spNum'),meta:$('spMeta'),link:$('spLink'),sw:$('spSw'),
+       tier:$('spTier'),name:$('spName'),num:$('spNum'),meta:$('spMeta'),link:$('spLink'),sw:$('spSw'),history:$('spHistory'),
        tabs:[].slice.call(document.querySelectorAll('#spStage .sp-tabs button'))};
   rvIO=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -6% 0px'});
   var t=list[0];paintFaces(t);paintColors(t);paintWord(t);paintText(t);paintSwatches();applySpin(0,1);
@@ -185,6 +223,27 @@ function build(){
   els.sw.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)go(S.s,+b.dataset.i,b);});
   els.tabs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.s,0,b);});});
   els.wrap.addEventListener('click',function(){step(1);});
+  var touchX=0,touchY=0;
+  els.stage.addEventListener('touchstart',function(e){
+    if(!e.touches||!e.touches.length)return;
+    touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;
+  },{passive:true});
+  els.stage.addEventListener('touchend',function(e){
+    if(!e.changedTouches||!e.changedTouches.length)return;
+    var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){
+      if(dx<0)openHistory();else closeHistory();
+    }
+  },{passive:true});
+  els.history.addEventListener('touchstart',function(e){
+    if(e.touches&&e.touches.length)touchX=e.touches[0].clientX;
+  },{passive:true});
+  els.history.addEventListener('touchend',function(e){
+    if(e.changedTouches&&e.changedTouches.length&&e.changedTouches[0].clientX-touchX>65)closeHistory();
+  },{passive:true});
+  els.history.addEventListener('click',function(e){
+    if(e.target.closest('.sp-history-close'))closeHistory();
+  });
   els.detail.addEventListener('click',function(e){var c=e.target.closest('.sp-drvp[data-name]');if(c)try{openDriver(S.s,c.dataset.name);}catch(x){}});
   /* scroll parallax: tyre + giant word ease away as you scroll down into the people */
   var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){
