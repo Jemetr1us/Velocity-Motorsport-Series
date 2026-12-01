@@ -123,9 +123,10 @@ var RENDER={bartos:'bartos',piko:'piko',jeffz:'jeffz',fabian:'fabian',peters:'pe
 var POS={"bartos":[0.52,1.441,2.779],"piko":[0.535,1.474,2.784],"jeffz":[0.472,1.49,2.779],"fabian":[0.385,1.53,2.778],"peters":[0.565,1.499,2.778],"ukkiett":[0.424,1.49,2.779],"ageftyg2":[0.299,1.487,2.634],"clamzyro":[0.453,1.392,2.784],"jamie":[0.442,1.339,2.778],"lory":[0.462,1.375,2.784],"nick":[0.425,0.962,1.923],"theo":[0.378,1.35,2.779],"vitality":[0.365,1.442,2.785],"juantoes":[0.62,1.4,2.778]};
 function renderKey(n){
   var k=String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
-  return RENDER[k]||'';
+  return RENDER[k]||k;
 }
-function renderOf(n){var k=renderKey(n);return k?'assets/drivers/full/'+k+'.webp':'';}
+/* a driver shows their render only if pos.json has an entry for them (pos.json is the list of who has one) */
+function renderOf(n){var k=renderKey(n);return k&&POS[k]?'assets/drivers/full/'+k+'.webp':'';}
 function renderStyle(n){var k=renderKey(n),p=k&&POS[k]||[.5,.5,1];return '--x:'+p[0]+';--y:'+p[1]+';--s:'+p[2];}
 try{fetch('assets/drivers/pos.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
   if(j&&typeof j==='object'){for(var k in j)POS[k]=j[k];try{if(els&&els.detail&&list[S.i])paintDetail(list[S.i]);}catch(e){}}
