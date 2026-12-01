@@ -81,7 +81,7 @@ function parseStaff(list){
     if(CEO.test(role)&&!ceo)ceo=p;else if(DIR.test(role)&&!dir)dir=p;else more.push(p);
   });
   if(dir&&!dir.role)dir.role='Team Director';if(ceo&&!ceo.role)ceo.role='CEO';
-  return {lead:[dir,ceo].filter(Boolean).concat(more.slice(0,2)),chips:chips};
+  return {lead:[ceo,dir].filter(Boolean).concat(more.slice(0,2)),chips:chips};
 }
 function initials(n){var w=String(n).replace(/[^\w\s'.-]/g,'').trim().split(/\s+/);return ((w[0]||'')[0]||'')+(w.length>1?w[w.length-1][0]:'');}
 function standing(s,name){
@@ -96,10 +96,12 @@ function paintDetail(t){
   var chips=st.chips.length?'<div class="sp-chips sp-rv">'+st.chips.map(function(c){return '<span>'+esc(c)+'</span>';}).join('')+'</div>':'';
   var drv=t.drivers.map(function(d){
     var x=standing(t.s,d.name),meta=x&&(x.pts||x.pts===0)?(x.pos?'P'+x.pos+' · ':'')+x.pts+' pts':'';
-    return '<div class="sp-dc sp-rv" data-name="'+esc(d.name)+'"><div class="sp-dn">'+(d.num&&d.num!=='—'?esc(d.num):'—')+'</div><div class="sp-dname">'+esc(d.name)+'</div><div class="sp-dmeta"><span>'+esc(d.code||'')+'</span><span>'+esc(meta)+'</span></div></div>';
-  }).join('')||'<div class="sp-empty sp-rv">No drivers listed yet.</div>';
+    var num=d.num&&d.num!=='—'?String(d.num):initials(d.name).toUpperCase();
+    return '<div class="sp-per sp-drvp sp-rv" data-name="'+esc(d.name)+'"><div class="sp-av'+(num.length>2?' sm':'')+'">'+esc(num)+'</div><div class="sp-role">'+esc(d.code||'Driver')+'</div><div class="sp-pn">'+esc(d.name)+'</div>'+(meta?'<div class="sp-ps">'+esc(meta)+'</div>':'')+'</div>';
+  }).join('');
+  drv=drv?'<div class="sp-duo'+(t.drivers.length>3?' sp-wrap':'')+'">'+drv+'</div>':'<div class="sp-empty sp-rv">No drivers listed yet.</div>';
   els.detail.innerHTML='<div class="sp-h sp-rv"><span>01</span>Leadership</div>'+duo+chips+
-    '<div class="sp-h sp-h2 sp-rv"><span>02</span>Drivers</div><div class="sp-dgrid">'+drv+'</div>';
+    '<div class="sp-h sp-h2 sp-rv"><span>02</span>Drivers</div>'+drv;
   armReveal();
 }
 function armReveal(){
@@ -183,7 +185,7 @@ function build(){
   els.sw.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)go(S.s,+b.dataset.i,b);});
   els.tabs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.s,0,b);});});
   els.wrap.addEventListener('click',function(){step(1);});
-  els.detail.addEventListener('click',function(e){var c=e.target.closest('.sp-dc[data-name]');if(c)try{openDriver(S.s,c.dataset.name);}catch(x){}});
+  els.detail.addEventListener('click',function(e){var c=e.target.closest('.sp-drvp[data-name]');if(c)try{openDriver(S.s,c.dataset.name);}catch(x){}});
   /* scroll parallax: tyre + giant word ease away as you scroll down into the people */
   var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){
     var r=els.stage.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));els.stage.style.setProperty('--sc',p.toFixed(3));tick=false;});},{passive:true});

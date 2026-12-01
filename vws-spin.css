@@ -110,3 +110,11 @@
 
 .sp-top .sp-link{margin-top:16px}
 .sp-ps{font-size:12px;line-height:1.4;opacity:.8;margin-top:6px;letter-spacing:.3px}
+
+/* drivers share the joined leadership look */
+.sp-drvp{cursor:pointer;transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),background .25s}
+.sp-drvp.in:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.sp-av.sm{font-size:22px}
+.sp-duo.sp-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));clip-path:none}
+.sp-duo.sp-wrap .sp-per{border:0;box-shadow:inset 1px 0 0 color-mix(in srgb,var(--fg) 35%,transparent),inset 0 1px 0 color-mix(in srgb,var(--fg) 35%,transparent)}
+.sp-duo.sp-wrap .sp-per:before{display:none}
