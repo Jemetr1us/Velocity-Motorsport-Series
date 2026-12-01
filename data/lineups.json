@@ -48,7 +48,7 @@
     },
     {
       "name": "Vanguard Sabre Motorsport F1",
-      "engine": "CEO: NightS_Alloy-BRE · Director: Gearhead | Vanguard Director",
+      "engine": "CEO: NightS_Alloy-BRE · Director: Ajp | Vanguard F2 Director",
       "color": "#7b0000",
       "drivers": [
         {
@@ -71,7 +71,7 @@
     },
     {
       "name": "GlitchGP F1 Team",
-      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ | GlitchGP director | media",
+      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ",
       "color": "#71368a",
       "drivers": [
         {
@@ -279,7 +279,7 @@
         {
           "num": "11",
           "code": "MD1",
-          "name": "Crocs",
+          "name": "Sandals",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -453,7 +453,7 @@
     },
     {
       "name": "GlitchGP F2 Team",
-      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ | GlitchGP director | media",
+      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ",
       "color": "#71368a",
       "drivers": [
         {
@@ -835,7 +835,7 @@
     },
     {
       "name": "GlitchGP F3 Team",
-      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ | GlitchGP director | media",
+      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ",
       "color": "#71368a",
       "drivers": [
         {
