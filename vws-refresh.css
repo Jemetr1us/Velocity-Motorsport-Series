@@ -1,0 +1,72 @@
+/* VWS refresh: loads last. Calmer, cleaner, one accent. Safe to delete to revert. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--grad:#e8186d;--acc:#e8186d;--bg:#0a0b0f;--surf:#12141a;--surf2:#181b23;--line:#242833;--mut:#8b91a1;--txt:#f2f3f6;--r:12px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
+body:before{display:none}
+h1,.title,.card h3,.round h3,.champ-name,.rp-round b,.nb-name,.stat strong,.timer strong,.driver strong,.team-card h3,.modal h2,.series-card .code{font-style:normal!important;text-transform:none!important;letter-spacing:-.02em!important;font-weight:700!important}
+.sub,.kicker,th,.stat span,.news-date,.tab,.btn,nav a,.badge,.timer span,.nb-label{text-transform:none!important;letter-spacing:0!important}
+
+/* header */
+header{background:rgba(10,11,15,.85);border-bottom:1px solid var(--line)}
+.nav{height:64px}
+.logo{width:auto;height:40px}
+nav a{font-size:14px;font-weight:500;color:var(--mut);margin-left:22px}
+nav a:hover,nav a.on{color:var(--txt)}
+nav a.on{box-shadow:0 2px 0 var(--acc)}
+.hub-menu{border-radius:var(--r)}
+
+/* hero */
+.hero{min-height:0;background:radial-gradient(ellipse at 80% 0,rgba(232,24,109,.14),transparent 55%),var(--bg)}
+.hero:after{display:none}
+.hero-inner{padding:72px 22px 56px}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;font-weight:800!important}
+.yellow{background:none;-webkit-text-fill-color:currentColor;color:var(--acc)}
+.hero p{font-size:18px;color:var(--mut);max-width:560px;margin:20px 0 28px}
+.btn{clip-path:none;border-radius:999px;background:var(--acc);padding:13px 26px;font-size:14px;font-weight:600;margin-right:10px}
+.btn.alt{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.alt:hover{box-shadow:inset 0 0 0 1px var(--txt)}
+.next-box{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:var(--r);background:var(--surf);margin-top:40px}
+
+/* layout */
+section{padding:56px 22px}
+.section-head{align-items:baseline}
+.title{font-size:28px}
+.line{display:none}
+.sub{color:var(--mut);font-size:13px}
+.page-hero .title{font-size:34px}
+
+/* surfaces */
+.panel,.card,.round,.team-card,.series-card,.champ,.rp-card,.tf-card,.nw-card,.stats,.rec,.hh-card,.modal-box,.dd-panel,.pts-panel{background:var(--surf)!important;border:1px solid var(--line)!important;border-radius:var(--r)!important;box-shadow:none}
+.card:hover,.round.link:hover,.team-card:hover,.champ.click:hover,.series-card:hover{border-color:#3a4050!important}
+.rp-card:before,.champ:before,.champ:after,.tf-card:before,.tf-card:after,.rec:before{display:none!important}
+.round.active,.round.next{border-color:var(--acc)!important;box-shadow:none}
+.panel{overflow:hidden}
+.stats{overflow:hidden}
+.stat{background:transparent;border-color:var(--line)}
+.stat strong{font-size:30px;color:var(--txt)}
+.card h3,.round h3{color:var(--txt)}
+.card h3{font-size:20px}
+
+/* tables */
+th{background:transparent;color:var(--mut);font-size:12px;font-weight:600;border-bottom:1px solid var(--line)}
+td{border-top:1px solid var(--line)}
+tr:hover td{background:var(--surf2)}
+.pos{color:var(--mut);font-weight:600}
+tr.lead td{background:rgba(232,24,109,.06)}
+
+/* tabs and controls */
+.tab,.st-sub button{clip-path:none;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--mut);font-size:13px;font-weight:600;padding:9px 18px}
+.tab:hover,.st-sub button:hover{color:var(--txt);border-color:#3a4050}
+.tab.on,.st-sub button.on{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.st-sub{border-bottom:1px solid var(--line);gap:8px;padding-bottom:14px}
+select.sel,.dd-btn,.rp-spd{background:var(--surf);border:1px solid var(--line);border-radius:10px}
+.rp-play{clip-path:none;border-radius:50%;background:var(--acc)}
+.rp-fill{clip-path:none;border-radius:6px}
+.badge,.live{background:var(--acc);border-radius:999px;padding:4px 10px;font-size:11px}
+.tag{border-radius:6px}
+
+/* modal and footer */
+.modal{backdrop-filter:blur(6px)}
+footer{border-top:1px solid var(--line);color:var(--mut)}
+@media(max-width:800px){.nav{height:58px}.hero-inner{padding:48px 18px 36px}section{padding:40px 18px}.title{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
