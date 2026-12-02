@@ -6,7 +6,7 @@
 <section class="hero" id="home"><div class="hero-inner">
 <h1>Open-wheel racing, <span class="yellow">one ladder.</span></h1>
 <p>Follow the standings, results and race weekends across Formula 3, 2 and 1.</p>
-<a class="btn" href="#standings">View Standings</a><a class="btn alt" href="#calendar">Race Calendar</a><a class="btn alt" id="installBtn" href="#" style="display:none">Download the app</a>
+<a class="btn" href="#standings">View Standings</a><a class="btn alt" href="#calendar">Race Calendar</a><a class="btn alt" id="installBtn" href="#download">Get the app</a>
 <div><div class="next-box" id="nextBox"></div></div></div></section>
 <section class="hero-strip"><div class="stats" id="heroStats"></div></section>
 <section><div class="section-head"><div><div class="title">The <span class="yellow">Championships</span></div><div class="line"></div></div><span class="sub">2026 season</span></div><div class="grid" id="seriesCards"></div></section>
@@ -45,13 +45,12 @@
 <section id="newsTransfers" style="display:none"><div id="trLogHost"><div id="trPaneLog" class="tr-pane on"></div></div></section>
 </div>
 <div class="view" id="view-download">
-<div class="page-hero"><div class="section-head"><div><div class="title">Get The <span class="yellow">App</span></div><div class="line"></div></div><span class="sub">Windows &amp; Mac</span></div></div>
-<section><p style="color:#999;max-width:640px;line-height:1.7;margin:0 0 24px">Take VWS with you. Standings, results and race weekends in their own window, always up to date.</p>
-<div class="join-grid">
-<div class="card"><h3>Windows</h3><p>Windows 10 or newer. If Windows warns about an unknown publisher, click <b>More info</b>, then <b>Run anyway</b>.</p><a class="btn" href="https://github.com/jemetr1us/Velocity-Motorsport-Series/releases/download/app-latest/VWS-Setup.exe">Download for Windows</a></div>
-<div class="card"><h3>Mac</h3><p>Open the file and drag VWS into Applications. The first time, right-click the app and choose <b>Open</b>.</p><a class="btn alt" href="https://github.com/jemetr1us/Velocity-Motorsport-Series/releases/download/app-latest/VWS.dmg">Download for Mac</a></div>
-</div>
-<p style="color:#999;max-width:640px;line-height:1.7;margin:24px 0 0">On a phone? Open this site in Safari (iPhone) or Chrome (Android), then choose <b>Add to Home Screen</b>.</p></section>
+<div class="page-hero"><div class="section-head"><div><div class="title">Get The <span class="yellow">App</span></div><div class="line"></div></div><span class="sub">Free · 2 clicks</span></div></div>
+<section><div class="card" style="max-width:560px;text-align:center;margin:0 auto"><h3>Install VWS</h3>
+<p>One click. No download, no warnings. VWS gets its own icon and opens in its own window.</p>
+<a class="btn" id="installNow" href="#">Install the app</a>
+<p id="installHelp" style="display:none;margin-top:18px"></p></div>
+</section>
 </div>
 <div class="view" id="view-transfers"></div>
 <div class="view" id="view-about">
@@ -110,25 +109,26 @@ fetch('data/lineups.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw ne
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <script>
 (function(){
-  var b=document.getElementById('installBtn'),ua=navigator.userAgent;
-  var base='https://github.com/jemetr1us/Velocity-Motorsport-Series/releases/download/app-latest/';
-  var mobile=/iPhone|iPad|Android/.test(ua)||navigator.maxTouchPoints>1&&/Macintosh/.test(ua);
-  var win=/Windows/.test(ua),mac=/Macintosh/.test(ua);
-  if(!b||mobile||!(win||mac)||/Electron/.test(ua)||matchMedia('(display-mode: standalone)').matches)return;
-  b.href=base+(win?'VWS-Setup.exe':'VWS.dmg');
-  b.textContent='Download for '+(win?'Windows':'Mac');
-  b.style.display='inline-block';
-})();
-</script>
-<script>
-(function(){
   var V='view-download';
   function show(){
     document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('on',e.id===V);});
     document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v==='download');});
     try{history.replaceState(null,'','#download');window.scrollTo(0,0);}catch(e){}
   }
+  var dp=null,ua=navigator.userAgent,standalone=matchMedia('(display-mode: standalone)').matches||/Electron/.test(ua)||navigator.standalone;
+  var ios=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
+  addEventListener('appinstalled',function(){var h=document.getElementById('installHelp');h.style.display='block';h.textContent='Installed! Find VWS in your Start menu, Dock or home screen.';});
+  if(standalone){var hb=document.getElementById('installBtn'),nb=document.getElementById('installNow');if(hb)hb.style.display='none';if(nb)nb.style.display='none';}
+  function help(){
+    var h=document.getElementById('installHelp');h.style.display='block';
+    h.textContent=ios?'On iPhone/iPad: tap the Share button, then Add to Home Screen.'
+      :(/Safari/.test(ua)&&!/Chrome|Edg/.test(ua))?'In Safari: click File in the menu bar, then Add to Dock.'
+      :'Click the install icon at the right end of the address bar, or open the browser menu and choose Install app.';
+  }
   document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('#installNow');
+    if(t){e.preventDefault();e.stopImmediatePropagation();if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}else help();return;}
     var a=e.target.closest&&e.target.closest('a[href="#download"]');
     if(a){e.preventDefault();e.stopImmediatePropagation();show();}
   },true);
