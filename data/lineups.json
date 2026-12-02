@@ -16,7 +16,7 @@
         {
           "num": "—",
           "code": "MD2",
-          "name": "Lawie (a big fat faggot)",
+          "name": "Jamie init",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -71,7 +71,7 @@
     },
     {
       "name": "GlitchGP F1 Team",
-      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ",
+      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ | glitch gp director",
       "color": "#71368a",
       "drivers": [
         {
@@ -300,9 +300,9 @@
       "color": "#111111",
       "drivers": [
         {
-          "num": "23",
+          "num": "95",
           "code": "MD1",
-          "name": "Gamrin",
+          "name": "Alien",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -311,14 +311,6 @@
           "num": "31",
           "code": "MD2",
           "name": "Vittorioso",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
-        },
-        {
-          "num": "95",
-          "code": "RD1",
-          "name": "Alien",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -426,9 +418,9 @@
           "pods": 0
         },
         {
-          "num": "97",
+          "num": "34",
           "code": "MD2",
-          "name": "Nahim",
+          "name": "Mirinda",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -442,9 +434,9 @@
           "pods": 0
         },
         {
-          "num": "3",
+          "num": "97",
           "code": "RD2",
-          "name": "Infinity",
+          "name": "Nahim",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -453,7 +445,7 @@
     },
     {
       "name": "GlitchGP F2 Team",
-      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ",
+      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ | glitch gp director",
       "color": "#71368a",
       "drivers": [
         {
@@ -545,7 +537,7 @@
         {
           "num": "—",
           "code": "RD1",
-          "name": "unknown-user",
+          "name": "trahiard",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -706,9 +698,9 @@
       "color": "#111111",
       "drivers": [
         {
-          "num": "95",
+          "num": "23",
           "code": "MD1",
-          "name": "Alien",
+          "name": "Gamrin",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -722,9 +714,9 @@
           "pods": 0
         },
         {
-          "num": "22",
+          "num": "—",
           "code": "RD1",
-          "name": "headsaf",
+          "name": "unknown-user",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -830,12 +822,20 @@
           "pts": 0,
           "wins": 0,
           "pods": 0
+        },
+        {
+          "num": "14",
+          "code": "MD2",
+          "name": "BJ",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
         }
       ]
     },
     {
       "name": "GlitchGP F3 Team",
-      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ",
+      "engine": "CEO: LeYeetBoi | GlitchGP CEO · Director: CJ | glitch gp director",
       "color": "#71368a",
       "drivers": [
         {
@@ -974,14 +974,6 @@
           "num": "72",
           "code": "MD2",
           "name": "ykTommsnando Alonso",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
-        },
-        {
-          "num": "14",
-          "code": "RD1",
-          "name": "BJ",
           "pts": 0,
           "wins": 0,
           "pods": 0
