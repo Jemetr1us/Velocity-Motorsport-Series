@@ -6,7 +6,7 @@
 <section class="hero" id="home"><div class="hero-inner">
 <h1>Open-wheel racing, <span class="yellow">one ladder.</span></h1>
 <p>Follow the standings, results and race weekends across Formula 3, 2 and 1.</p>
-<a class="btn" href="#standings">View Standings</a><a class="btn alt" href="#calendar">Race Calendar</a>
+<a class="btn" href="#standings">View Standings</a><a class="btn alt" href="#calendar">Race Calendar</a><a class="btn alt" id="installBtn" href="#" style="display:none">Download the app</a>
 <div><div class="next-box" id="nextBox"></div></div></div></section>
 <section class="hero-strip"><div class="stats" id="heroStats"></div></section>
 <section><div class="section-head"><div><div class="title">The <span class="yellow">Championships</span></div><div class="line"></div></div><span class="sub">2026 season</span></div><div class="grid" id="seriesCards"></div></section>
@@ -99,4 +99,16 @@ fetch('data/lineups.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw ne
 <script src="transfers.js?v=4" defer></script>
 <script src="vws-spin.js?v=10" defer></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script>
+(function(){
+  var b=document.getElementById('installBtn'),ua=navigator.userAgent;
+  var base='https://github.com/jemetr1us/Velocity-Motorsport-Series/releases/download/app-latest/';
+  var mobile=/iPhone|iPad|Android/.test(ua)||navigator.maxTouchPoints>1&&/Macintosh/.test(ua);
+  var win=/Windows/.test(ua),mac=/Macintosh/.test(ua);
+  if(!b||mobile||!(win||mac)||/Electron/.test(ua)||matchMedia('(display-mode: standalone)').matches)return;
+  b.href=base+(win?'VWS-Setup.exe':'VWS.dmg');
+  b.textContent='Download for '+(win?'Windows':'Mac');
+  b.style.display='inline-block';
+})();
+</script>
 </body></html>
