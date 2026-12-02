@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d1226"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>VWS | Venturi World Series</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="transfers.css?v=4"><link rel="stylesheet" href="vws-theme.css?v=1"><link rel="stylesheet" href="vws-spin.css?v=9"><link rel="stylesheet" href="vws-refresh.css?v=1"></head><body>
-<header><div class="nav"><a href="#home" data-v="home"><img class="logo" src="assets/vws-logo.png" alt="VWS"></a><nav><a href="#home" data-v="home">Home</a><a href="#standings" data-v="standings">Standings</a><a href="#calendar" data-v="calendar">Calendar</a><a href="#results" data-v="results">Results</a><a href="#news" data-v="news">News</a><a href="#teams" data-v="teams">Teams</a><a href="#about" data-v="about">About</a><a href="#join" data-v="join">Join</a><div class="hub" id="hubWrap"><button type="button" id="hubBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Hub</span></button><div class="hub-menu" id="hubMenu" hidden><button type="button" data-hub="signup">Driver Sign-Up</button><button type="button" data-hub="portal">Owner / FIA Portal</button></div></div></nav></div></header>
+<header><div class="nav"><a href="#home" data-v="home"><img class="logo" src="assets/vws-logo.png" alt="VWS"></a><nav><a href="#home" data-v="home">Home</a><a href="#standings" data-v="standings">Standings</a><a href="#calendar" data-v="calendar">Calendar</a><a href="#results" data-v="results">Results</a><a href="#news" data-v="news">News</a><a href="#teams" data-v="teams">Teams</a><a href="#about" data-v="about">About</a><a href="#join" data-v="join">Join</a><a href="#download" data-v="download">Download</a><div class="hub" id="hubWrap"><button type="button" id="hubBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Hub</span></button><div class="hub-menu" id="hubMenu" hidden><button type="button" data-hub="signup">Driver Sign-Up</button><button type="button" data-hub="portal">Owner / FIA Portal</button></div></div></nav></div></header>
 <main><div class="view" id="view-home">
 <section class="hero" id="home"><div class="hero-inner">
 <h1>Open-wheel racing, <span class="yellow">one ladder.</span></h1>
@@ -43,6 +43,15 @@
 <section class="st-subwrap"><nav class="st-sub" id="newsSub" aria-label="News sections"><button type="button" class="on" data-p="fia">FIA Announcements</button><button type="button" data-p="media">Media</button><button type="button" data-tr="1">Transfers</button></nav></section>
 <section><div id="newsBoard"><div class="empty">Loading…</div></div></section>
 <section id="newsTransfers" style="display:none"><div id="trLogHost"><div id="trPaneLog" class="tr-pane on"></div></div></section>
+</div>
+<div class="view" id="view-download">
+<div class="page-hero"><div class="section-head"><div><div class="title">Get The <span class="yellow">App</span></div><div class="line"></div></div><span class="sub">Windows &amp; Mac</span></div></div>
+<section><p style="color:#999;max-width:640px;line-height:1.7;margin:0 0 24px">Take VWS with you. Standings, results and race weekends in their own window, always up to date.</p>
+<div class="join-grid">
+<div class="card"><h3>Windows</h3><p>Windows 10 or newer. If Windows warns about an unknown publisher, click <b>More info</b>, then <b>Run anyway</b>.</p><a class="btn" href="https://github.com/jemetr1us/Velocity-Motorsport-Series/releases/download/app-latest/VWS-Setup.exe">Download for Windows</a></div>
+<div class="card"><h3>Mac</h3><p>Open the file and drag VWS into Applications. The first time, right-click the app and choose <b>Open</b>.</p><a class="btn alt" href="https://github.com/jemetr1us/Velocity-Motorsport-Series/releases/download/app-latest/VWS.dmg">Download for Mac</a></div>
+</div>
+<p style="color:#999;max-width:640px;line-height:1.7;margin:24px 0 0">On a phone? Open this site in Safari (iPhone) or Chrome (Android), then choose <b>Add to Home Screen</b>.</p></section>
 </div>
 <div class="view" id="view-transfers"></div>
 <div class="view" id="view-about">
@@ -109,6 +118,26 @@ fetch('data/lineups.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw ne
   b.href=base+(win?'VWS-Setup.exe':'VWS.dmg');
   b.textContent='Download for '+(win?'Windows':'Mac');
   b.style.display='inline-block';
+})();
+</script>
+<script>
+(function(){
+  var V='view-download';
+  function show(){
+    document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('on',e.id===V);});
+    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v==='download');});
+    try{history.replaceState(null,'','#download');window.scrollTo(0,0);}catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#download"]');
+    if(a){e.preventDefault();e.stopImmediatePropagation();show();}
+  },true);
+  addEventListener('hashchange',function(e){
+    if(location.hash==='#download'){e.stopImmediatePropagation();show();}
+  });
+  var n=0,t=setInterval(function(){
+    if(window.__VMS_HASH0!==undefined||++n>50){clearInterval(t);if(window.__VMS_HASH0==='#download')show();}
+  },100);
 })();
 </script>
 </body></html>
