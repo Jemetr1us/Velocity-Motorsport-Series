@@ -1553,7 +1553,7 @@ function rpDraw(t,instant){
 renderNext(); renderSeriesCards(); renderStandings(); renderCalendar(); renderResults(); renderTeams(); renderChampions(); renderTitleFight(); renderHeadToHead();
  
 
-const VIEWS=['home', 'standings', 'calendar', 'results', 'news', 'teams', 'transfers', 'about', 'join'];
+const VIEWS=['home', 'standings', 'calendar', 'results', 'news', 'teams', 'gallery', 'transfers', 'about', 'join'];
 function go(v){
   if(!VIEWS.includes(v)) v='home';
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='view-'+v));
@@ -3039,4 +3039,46 @@ try{ if((window.__VMS_HASH0||location.hash)==='#bets') open(); }catch(e){}
   view.addEventListener('change',e=>{ if(e.target.id==='arcRnd'){st.rnd=e.target.value;paint();} });
   paint();
   if((window.__VMS_HASH0||location.hash)==='#archive') go('archive');
+})();
+
+
+/* ───────── VWS photo gallery ───────── */
+(function(){
+  const KEY='vws-gallery-v1', grid=document.getElementById('galleryGrid');
+  const picker=document.getElementById('galleryFiles'), filters=document.getElementById('galleryFilters'), count=document.getElementById('galleryCount');
+  if(!grid||!picker||!filters)return;
+  let photos=[],active='All';
+  try{photos=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(photos))photos=[];}catch(e){photos=[];}
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(photos));}catch(e){alert('Storage is full. Remove some photos or use smaller images.');}}
+  function render(){
+    const shown=photos.filter(p=>active==='All'||p.category===active);
+    count.textContent=shown.length+' PHOTO'+(shown.length===1?'':'S');
+    if(!shown.length){grid.innerHTML=`<div class="gallery-empty"><div class="gallery-empty-icon">▧</div><h3>${photos.length?'NOTHING IN THIS CATEGORY YET':'THE GALLERY IS WAITING'}</h3><p>${photos.length?'Choose another filter to see more VWS photos.':'Add your first VWS photos to start building the archive.'}</p><label for="galleryFiles">UPLOAD PHOTOS</label></div>`;return;}
+    grid.innerHTML=shown.map(p=>`<article class="gallery-tile"><button class="gallery-photo-open" type="button" data-open-photo="${esc(p.id)}"><img src="${p.src}" alt="${esc(p.name)}" loading="lazy"><span class="gallery-photo-overlay"><b>VIEW PHOTO ↗</b></span></button><div class="gallery-tile-meta"><div><span>${esc(p.category)}</span><h3>${esc(p.name)}</h3></div><button type="button" class="gallery-delete" data-delete-photo="${esc(p.id)}" aria-label="Delete photo">×</button></div></article>`).join('');
+  }
+  filters.addEventListener('click',e=>{const b=e.target.closest('[data-gallery-filter]');if(!b)return;active=b.dataset.galleryFilter;filters.querySelectorAll('.gallery-filter').forEach(x=>x.classList.toggle('active',x===b));render();});
+  picker.addEventListener('change',async()=>{
+    for(const file of [...picker.files].filter(f=>f.type.startsWith('image/'))){
+      const src=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
+      const answer=prompt('Category for "'+file.name+'": F1, F2, F3, Events or Liveries','F1');if(answer===null)continue;
+      const category=['F1','F2','F3','Events','Liveries'].find(x=>x.toLowerCase()===answer.trim().toLowerCase())||'Events';
+      photos.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,8),name:file.name.replace(/\.[^.]+$/,'').slice(0,70),category,src});
+    }
+    save();render();picker.value='';
+  });
+  grid.addEventListener('click',e=>{
+    const del=e.target.closest('[data-delete-photo]');
+    if(del){if(confirm('Delete this photo from the gallery?')){photos=photos.filter(p=>p.id!==del.dataset.deletePhoto);save();render();}return;}
+    const open=e.target.closest('[data-open-photo]');if(!open)return;
+    const p=photos.find(x=>x.id===open.dataset.openPhoto);if(!p)return;
+    const modal=document.createElement('div');modal.className='gallery-lightbox';
+    modal.innerHTML=`<button class="gallery-lightbox-close" type="button" aria-label="Close">×</button><img src="${p.src}" alt="${esc(p.name)}"><div class="gallery-lightbox-caption"><span>${esc(p.category)}</span><b>${esc(p.name)}</b></div>`;
+    document.body.appendChild(modal);
+    const close=()=>{modal.remove();document.removeEventListener('keydown',onKey);};
+    const onKey=ev=>{if(ev.key==='Escape')close();};
+    modal.addEventListener('click',ev=>{if(ev.target===modal||ev.target.closest('.gallery-lightbox-close'))close();});
+    document.addEventListener('keydown',onKey);
+  });
+  render();
 })();
