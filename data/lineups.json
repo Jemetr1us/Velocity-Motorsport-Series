@@ -785,9 +785,9 @@
           "pods": 0
         },
         {
-          "num": "69",
+          "num": "21",
           "code": "MD2",
-          "name": "Theo",
+          "name": "Tta",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -911,7 +911,7 @@
         {
           "num": "—",
           "code": "RD1",
-          "name": "Ferchuu",
+          "name": "unknown-user",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -924,9 +924,9 @@
       "color": "#888888",
       "drivers": [
         {
-          "num": "21",
+          "num": "69",
           "code": "MD1",
-          "name": "Tta",
+          "name": "Theo",
           "pts": 0,
           "wins": 0,
           "pods": 0
