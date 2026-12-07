@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>VWS | Owner Hub</title>
+<link rel="manifest" href="owner.webmanifest"><meta name="theme-color" content="#0d1226"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VWS Hub"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="owner-icon-180.png"><link rel="icon" href="owner-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d1226;--card:#141b38;--line:#26305e;--tx:#e9edff;--mu:#8a95c8;--ac:#3b82f6;--hot:#ff3b5c;--ok:#34d399;--warn:#fbbf24}
@@ -40,6 +41,8 @@ td input,td select{width:100%}
 .p1,.p2,.p3{font-weight:700}.p1{color:#fbbf24}.p2{color:#cbd5e1}.p3{color:#d9822b}
 .pts{font-weight:700;font-size:16px}
 #st{font-size:13px}
+.lnk{color:var(--tx);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:9px 16px;background:rgba(255,255,255,.04)}
+header{padding-top:max(14px,env(safe-area-inset-top))}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ok);color:#052e1a;padding:10px 18px;border-radius:8px;display:none;max-width:90vw;z-index:9;font-weight:600}
 #msg.e{background:var(--hot);color:#fff}
 @media(prefers-reduced-motion:no-preference){nav button,button,input,select{transition:all .15s}}
@@ -47,7 +50,7 @@ td input,td select{width:100%}
 <body>
 <header>
   <div class="brand"><img src="assets/vws-logo.png" alt="" onerror="this.remove()"><div><h1>Owner Hub</h1><span class="mu" id="st">Venturi World Series</span></div></div>
-  <div class="row" style="margin:0"><button class="g" onclick="pull()">Load from GitHub</button><button onclick="push()">Publish to GitHub</button></div>
+  <div class="row" style="margin:0"><a class="lnk" href="index.html">View site</a><button class="g" onclick="pull()">Load from GitHub</button><button onclick="push()">Publish to GitHub</button></div>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -235,7 +238,7 @@ function Tback(){
   <p class="mu">A backup includes the roster, results, adjustments, attendance, penalty points and settings. Restoring replaces everything currently here.</p></div>
   <div class="card"><h2>Drivers from the website</h2><div class="row">
   <label>Drivers file path<input id="src" value="${esc(cfg.src)}" style="width:260px" onchange="cfg.src=this.value.trim();sv()"></label>
-  ${dfiles.length?`<label>Found in data/${sel(dfiles,cfg.src.split('/').pop(),'onchange="cfg.src=\'data/\'+this.value;sv();R()"')}</label>`:''}
+  ${dfiles.length?`<label>Found in data/<select onchange="if(this.value){cfg.src='data/'+this.value;sv();R()}"><option value="">Choose a file</option>${dfiles.map(f=>`<option ${'data/'+f==cfg.src?'selected':''}>${esc(f)}</option>`).join('')}</select></label>`:''}
   <button onclick="sync()">Sync drivers now</button><button class="g" onclick="findFiles()">Find data files</button></div>
   <p class="mu">Reads driver names, teams and series from a JSON file on your site, and keeps the Roblox and Discord usernames you add here. Runs automatically each time you open the hub.</p></div>
   <div class="card"><h2>GitHub connection</h2><div class="row">
@@ -317,6 +320,7 @@ async function findFiles(){
     msg(dfiles.length?'Pick your drivers file below.':'No JSON files found in data/.',!dfiles.length);R()}
   catch(e){msg("Couldn't list the data folder. Check the repo and token.",1)}
 }
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw-owner.js').catch(()=>{});
 R();if(cfg.src)sync(true);
 </script>
 </body></html>
