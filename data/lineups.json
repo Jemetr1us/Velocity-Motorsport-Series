@@ -122,7 +122,7 @@
           "pods": 0
         },
         {
-          "num": "10",
+          "num": "23",
           "code": "MD2",
           "name": "EXO_Kyo",
           "pts": 0,
@@ -390,6 +390,14 @@
           "num": "29",
           "code": "MD1",
           "name": "Gui",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "26",
+          "code": "MD2",
+          "name": "Mirū",
           "pts": 0,
           "wins": 0,
           "pods": 0
