@@ -1,0 +1,959 @@
+{
+  "drivers": [
+    {
+      "id": "lcl4hp3",
+      "name": "Juan",
+      "roblox": "",
+      "discord": "",
+      "team": "Richard Mille LM Performance F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "m6y78tm",
+      "name": "Jamie",
+      "roblox": "",
+      "discord": "",
+      "team": "Richard Mille LM Performance F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "13q5jnx",
+      "name": "Lory",
+      "roblox": "",
+      "discord": "",
+      "team": "Team Sport Renault Formula One Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "fdi4svr",
+      "name": "Clamzy",
+      "roblox": "",
+      "discord": "",
+      "team": "Team Sport Renault Formula One Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "15alknd",
+      "name": "Jimmy",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F1",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "w2fbqzz",
+      "name": "Sharles",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F1",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "sop20kt",
+      "name": "Jack",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "cgt9kr6",
+      "name": "Schrub",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "0umwea5",
+      "name": "EL_KRAZY",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "vbrblwj",
+      "name": "SCKIBLES",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "09q0tki",
+      "name": "Jeffz",
+      "roblox": "",
+      "discord": "",
+      "team": "Oscar Mayer Cadillac",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "hb0vt8w",
+      "name": "EXO_Kyo",
+      "roblox": "",
+      "discord": "",
+      "team": "Oscar Mayer Cadillac",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ir6mec3",
+      "name": "Nath",
+      "roblox": "",
+      "discord": "",
+      "team": "Oscar Mayer Cadillac",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "g15x0de",
+      "name": "smol",
+      "roblox": "",
+      "discord": "",
+      "team": "Oscar Mayer Cadillac",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "8ez7gw4",
+      "name": "ShadowRex",
+      "roblox": "",
+      "discord": "",
+      "team": "Tarigy's Motosport F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "jykvbw2",
+      "name": "dante",
+      "roblox": "",
+      "discord": "",
+      "team": "Tarigy's Motosport F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "7yueogz",
+      "name": "Peters",
+      "roblox": "",
+      "discord": "",
+      "team": "Tarigy's Motosport F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "cnguxnc",
+      "name": "yokesecapo",
+      "roblox": "",
+      "discord": "",
+      "team": "Tarigy's Motosport F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "43b80c6",
+      "name": "Anti",
+      "roblox": "",
+      "discord": "",
+      "team": "Elite Carbon Motorsport F1",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "7hnez1u",
+      "name": "Elijah",
+      "roblox": "",
+      "discord": "",
+      "team": "Elite Carbon Motorsport F1",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "zqkedvt",
+      "name": "Octi",
+      "roblox": "",
+      "discord": "",
+      "team": "Ford TRG Motorsport",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "v72fm5w",
+      "name": "Ayinz",
+      "roblox": "",
+      "discord": "",
+      "team": "Ford TRG Motorsport",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "zz6ipki",
+      "name": "NTA",
+      "roblox": "",
+      "discord": "",
+      "team": "Ford TRG Motorsport",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "5iw28zz",
+      "name": "Sly",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ook9o9x",
+      "name": "Exclast",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "emm0tqm",
+      "name": "MessiplaysF1",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "sdej7xp",
+      "name": "Sandals",
+      "roblox": "",
+      "discord": "",
+      "team": "Carti Racing Association F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "jyjw4xi",
+      "name": "syxe the sauce",
+      "roblox": "",
+      "discord": "",
+      "team": "Carti Racing Association F1 Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "v3b9jn9",
+      "name": "Alien",
+      "roblox": "",
+      "discord": "",
+      "team": "Nissan Nismo F1",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ahtolyn",
+      "name": "Vittorioso",
+      "roblox": "",
+      "discord": "",
+      "team": "Nissan Nismo F1",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "degmgg4",
+      "name": "Sun",
+      "roblox": "",
+      "discord": "",
+      "team": "Acura Factory Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "qvt24g6",
+      "name": "Diego",
+      "roblox": "",
+      "discord": "",
+      "team": "Acura Factory Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ro5autl",
+      "name": "luddster",
+      "roblox": "",
+      "discord": "",
+      "team": "Acura Factory Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "arztrr6",
+      "name": "Igorexe",
+      "roblox": "",
+      "discord": "",
+      "team": "Acura Factory Team",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "bs9kmxe",
+      "name": "Piko",
+      "roblox": "",
+      "discord": "",
+      "team": "Richard Mille LM Performance F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "f7zsmtw",
+      "name": "Jardin",
+      "roblox": "",
+      "discord": "",
+      "team": "Richard Mille LM Performance F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "gvhh0x4",
+      "name": "Gui",
+      "roblox": "",
+      "discord": "",
+      "team": "Team Sport Renault Formula Two Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "5n4pc7g",
+      "name": "Lewis",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ya0f96j",
+      "name": "Mirinda",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "fyxu699",
+      "name": "Gambia",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "xceq8yv",
+      "name": "Nahim",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "c9uursp",
+      "name": "Nick",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "awuefxa",
+      "name": "Rox",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "g682gby",
+      "name": "Unironically",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "53fpprk",
+      "name": "Hakeman",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "otpmxmo",
+      "name": "Bence",
+      "roblox": "",
+      "discord": "",
+      "team": "HitechGP F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ifz23i6",
+      "name": "Calcium",
+      "roblox": "",
+      "discord": "",
+      "team": "HitechGP F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "xdv2s9i",
+      "name": "Vettel",
+      "roblox": "",
+      "discord": "",
+      "team": "Tarigy's Motorsport F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "niq9pjb",
+      "name": "Fabián",
+      "roblox": "",
+      "discord": "",
+      "team": "Tarigy's Motorsport F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "nbyycwz",
+      "name": "Dex",
+      "roblox": "",
+      "discord": "",
+      "team": "Elite Carbon Motorsports F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "lfgbtvm",
+      "name": "haroon",
+      "roblox": "",
+      "discord": "",
+      "team": "Elite Carbon Motorsports F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "6xcie8w",
+      "name": "Newbie",
+      "roblox": "",
+      "discord": "",
+      "team": "Elite Carbon Motorsports F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "h6kxz1s",
+      "name": "ZAYN",
+      "roblox": "",
+      "discord": "",
+      "team": "Lotus Ford Apex Racing F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ok61vpk",
+      "name": "AJ",
+      "roblox": "",
+      "discord": "",
+      "team": "Lotus Ford Apex Racing F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "tw3sskh",
+      "name": "Hazza - Aero Apex (Season 1)",
+      "roblox": "",
+      "discord": "",
+      "team": "Lotus Ford Apex Racing F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "wly5gy6",
+      "name": "Bobby Alonso",
+      "roblox": "",
+      "discord": "",
+      "team": "Lotus Ford Apex Racing F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "wy92p2k",
+      "name": "AO",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ns9e0pa",
+      "name": "Pure",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "by3ns15",
+      "name": "Wrungus",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "nt3em0v",
+      "name": "Bleh",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "sapqzh3",
+      "name": "Ukkiett",
+      "roblox": "",
+      "discord": "",
+      "team": "Carti Racing Association F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "9cdlkuv",
+      "name": "FTL",
+      "roblox": "",
+      "discord": "",
+      "team": "Carti Racing Association F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "z47rvlg",
+      "name": "Gamrin",
+      "roblox": "",
+      "discord": "",
+      "team": "Nissan Nismo F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "e0k54xa",
+      "name": "headsaf51",
+      "roblox": "",
+      "discord": "",
+      "team": "Nissan Nismo F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "z3pqw3e",
+      "name": "Kimi",
+      "roblox": "",
+      "discord": "",
+      "team": "BWL Sim Racing F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "j4acsy1",
+      "name": "Matt",
+      "roblox": "",
+      "discord": "",
+      "team": "BWL Sim Racing F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "0k90a9w",
+      "name": "Piti",
+      "roblox": "",
+      "discord": "",
+      "team": "Richard Mille LM Performance F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "vq00wmu",
+      "name": "Vitality",
+      "roblox": "",
+      "discord": "",
+      "team": "Richard Mille LM Performance F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "otj26qd",
+      "name": "Rice",
+      "roblox": "",
+      "discord": "",
+      "team": "Team Sport Renault Formula Three Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "wca2c52",
+      "name": "Theo",
+      "roblox": "",
+      "discord": "",
+      "team": "Team Sport Renault Formula Three Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "j0i6c0h",
+      "name": "Simple",
+      "roblox": "",
+      "discord": "",
+      "team": "Team Sport Renault Formula Three Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "9hc3frl",
+      "name": "Penguin",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "vtiqg8z",
+      "name": "BJ",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "4v750a5",
+      "name": "Ruta",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "g87k6uf",
+      "name": "Kanzure",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "w5hpclh",
+      "name": "Chicken_Bake",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "jre4k35",
+      "name": "Pxul",
+      "roblox": "",
+      "discord": "",
+      "team": "GlitchGP F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "pxlizvq",
+      "name": "Infinity",
+      "roblox": "",
+      "discord": "",
+      "team": "HitechGP F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "owrxffc",
+      "name": "Bronny James",
+      "roblox": "",
+      "discord": "",
+      "team": "HitechGP F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "kc9zj4f",
+      "name": "Lancelot",
+      "roblox": "",
+      "discord": "",
+      "team": "Tarigy's Motorsport F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "y0m459q",
+      "name": "Tta",
+      "roblox": "",
+      "discord": "",
+      "team": "Alpha Tauri F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "phc6wwd",
+      "name": "Avda",
+      "roblox": "",
+      "discord": "",
+      "team": "Alpha Tauri F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "898p5bh",
+      "name": "Chonki",
+      "roblox": "",
+      "discord": "",
+      "team": "Alpha Tauri F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "ga81rji",
+      "name": "Kjh",
+      "roblox": "",
+      "discord": "",
+      "team": "Lotus Ford Apex Racing F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "xzjz3gq",
+      "name": "Bartos",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "2hp2beu",
+      "name": "Maslo",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "5hve728",
+      "name": "Thart",
+      "roblox": "",
+      "discord": "",
+      "team": "Carti Racing Association F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "zhewifs",
+      "name": "Palmsesra",
+      "roblox": "",
+      "discord": "",
+      "team": "Carti Racing Association F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "2523d7r",
+      "name": "Drc",
+      "roblox": "",
+      "discord": "",
+      "team": "Nissan Nismo F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "fcohyut",
+      "name": "Avia",
+      "roblox": "",
+      "discord": "",
+      "team": "Nissan Nismo F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "qan4oxb",
+      "name": "Slicx",
+      "roblox": "",
+      "discord": "",
+      "team": "Elite Carbon Motorsports F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "zq5nk7h",
+      "name": "Mirū",
+      "roblox": "",
+      "discord": "",
+      "team": "Team Sport Renault Formula Two Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "f58hnlz",
+      "name": "Bronny James /",
+      "roblox": "",
+      "discord": "",
+      "team": "HitechGP F3 Team",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    }
+  ],
+  "results": [],
+  "adj": [],
+  "att": [],
+  "pen": [],
+  "set": {
+    "pts": [
+      25,
+      18,
+      15,
+      12,
+      10,
+      8,
+      6,
+      4,
+      2,
+      1
+    ],
+    "fl": 0,
+    "ban": 10,
+    "series": [
+      "F1",
+      "F2",
+      "F3"
+    ]
+  }
+}
