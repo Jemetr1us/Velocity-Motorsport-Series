@@ -75,9 +75,9 @@
       "color": "#71368a",
       "drivers": [
         {
-          "num": "12",
+          "num": "—",
           "code": "MD1",
-          "name": "Jack",
+          "name": "Racer_SOCKS76",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -94,14 +94,6 @@
           "num": "14",
           "code": "RD1",
           "name": "EL_KRAZY",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
-        },
-        {
-          "num": "20",
-          "code": "RD2",
-          "name": "SCKIBLES",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -254,9 +246,9 @@
           "pods": 0
         },
         {
-          "num": "21",
+          "num": "3",
           "code": "MD2",
-          "name": "Exclast",
+          "name": "Wrungus",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -265,6 +257,14 @@
           "num": "—",
           "code": "RD1",
           "name": "MessiplaysF1",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "21",
+          "code": "RD2",
+          "name": "Exclast",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -636,8 +636,16 @@
           "pods": 0
         },
         {
-          "num": "2",
+          "num": "5",
           "code": "MD2",
+          "name": "Seb",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "2",
+          "code": "RD1",
           "name": "Pure",
           "pts": 0,
           "wins": 0,
@@ -769,9 +777,9 @@
       "color": "#ffa400",
       "drivers": [
         {
-          "num": "55",
+          "num": "12",
           "code": "MD1",
-          "name": "Rice",
+          "name": "Jack",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -785,8 +793,16 @@
           "pods": 0
         },
         {
-          "num": "34",
+          "num": "55",
           "code": "RD1",
+          "name": "Rice",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "34",
+          "code": "RD2",
           "name": "Simple",
           "pts": 0,
           "wins": 0,
@@ -862,7 +878,7 @@
       "color": "#7f7f7f",
       "drivers": [
         {
-          "num": "3",
+          "num": "67",
           "code": "MD1",
           "name": "Infinity",
           "pts": 0,
@@ -903,7 +919,7 @@
         {
           "num": "—",
           "code": "RD1",
-          "name": "unknown-user",
+          "name": "fernandoz_yxt_46299",
           "pts": 0,
           "wins": 0,
           "pods": 0
