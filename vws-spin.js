@@ -22,20 +22,23 @@ var CARS=[
   [/cadillac/i,[null,null,'cadillac-f3']],
   [/alpha ?tauri/i,['alphatauri-f1',null,null]]
 ];
+/* Lineup display: keep the tyre for every team.
+   Car renders are intentionally disabled so no team switches to a car image. */
 function carFor(t){
-  var si=SER.indexOf(t.s);
-  for(var i=0;i<CARS.length;i++){
-    if(!CARS[i][0].test(t.name))continue;
-    var a=CARS[i][1],best=-1;
-    for(var j=0;j<a.length;j++)if(a[j]&&(best<0||Math.abs(j-si)<Math.abs(best-si)))best=j;
-    return best<0?'':'assets/cars/'+a[best]+'.webp';
-  }
   return '';
 }
 var preCache={};function preCar(u){if(u&&!preCache[u]){preCache[u]=new Image();preCache[u].src=u;}}
 function setHero(t){
   var u=carFor(t);
-  if(u){els.car.src=u;els.car.alt=t.name+' livery';}
+  if(u){
+    var c=els.car,tried=0;
+    /* if the render can't load (wrong folder / missing file) try the site root, then fall back to the tyre */
+    c.onerror=function(){
+      if(!tried){tried=1;c.src=u.replace('assets/cars/','');}
+      else{els.stage.classList.remove('has-car');}
+    };
+    c.alt=t.name+' livery';c.src=u;
+  }
   els.stage.classList.toggle('has-car',!!u);
 }
 
