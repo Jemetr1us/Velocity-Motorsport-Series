@@ -8,6 +8,37 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matc
 var S={s:'f1',i:0},list=[],angle=0,busy=false,shown=0,countTok=0,els={},rvIO=null;
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 
+/* ---- cars: livery renders in assets/cars/<livery>-<f1|f2|f3>.webp ----
+   Add a team by adding a row: [regex on the team name, [F1 file, F2 file, F3 file]] (null = none for that series).
+   If a livery has no render for the team's own series, the nearest series is used. Teams with no row keep the tyre. */
+var CARS=[
+  [/glitch/i,['glitch-f1','glitch-f2','glitch-f3']],
+  [/carti|\bcr7\b/i,['carti-f1','carti-f2','carti-f3']],
+  [/nissan|nismo/i,['nissan-f1','nissan-f2','nissan-f3']],
+  [/renault/i,['renault-f1','renault-f2','renault-f3']],
+  [/bmw/i,['bmw-f1','bmw-f2','bmw-f3']],
+  [/hitech|pulse ?eight|brocor/i,['hitech-f1','hitech-f2',null]],
+  [/acura|tarigy/i,[null,null,'acura-f3']],
+  [/cadillac/i,[null,null,'cadillac-f3']],
+  [/alpha ?tauri/i,['alphatauri-f1',null,null]]
+];
+function carFor(t){
+  var si=SER.indexOf(t.s);
+  for(var i=0;i<CARS.length;i++){
+    if(!CARS[i][0].test(t.name))continue;
+    var a=CARS[i][1],best=-1;
+    for(var j=0;j<a.length;j++)if(a[j]&&(best<0||Math.abs(j-si)<Math.abs(best-si)))best=j;
+    return best<0?'':'assets/cars/'+a[best]+'.webp';
+  }
+  return '';
+}
+var preCache={};function preCar(u){if(u&&!preCache[u]){preCache[u]=new Image();preCache[u].src=u;}}
+function setHero(t){
+  var u=carFor(t);
+  if(u){els.car.src=u;els.car.alt=t.name+' livery';}
+  els.stage.classList.toggle('has-car',!!u);
+}
+
 /* ---- data ---- */
 var GEN=/^(team|racing|motorsports?|formula|f[123]|[123]|sport|sports|association|performance|gp|the|scuderia|technologies|juniors|anonymous|corsa)$/i;
 function shortName(n){
@@ -193,6 +224,18 @@ function swapWord(t){
 }
 function blip(el){el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'});}
 
+/* car transition: the current car drives off to the right, the next one rolls in from the left */
+function slideGo(t,x,y){
+  var dur=1400,w=els.wrap,off=Math.max(window.innerWidth*.55,520);
+  preCar(carFor(t));wipe(t.color,x,y);countTo(t.pts,dur*.85);
+  var out=w.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX('+off+'px)',opacity:0}],{duration:420,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'});
+  out.onfinish=function(){
+    paintFaces(t);setHero(t);paintColors(t);swapWord(t);paintText(t);blip(els.top);blip(els.stat);
+    var inn=w.animate([{transform:'translateX('+(-off)+'px)',opacity:0},{transform:'translateX(-14px)',opacity:1,offset:.78},{transform:'translateX(0)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+    inn.onfinish=function(){inn.cancel();out.cancel();busy=false;};
+  };
+}
+
 /* go to team i of series s (rebuilds the team list if the series changed) */
 function go(s,i,fromEl){
   if(busy||(s===S.s&&i===S.i))return;
@@ -203,7 +246,8 @@ function go(s,i,fromEl){
   if(seriesChanged)paintSwatches();else markSwatch();
   var rc=els.stage.getBoundingClientRect(),x=rc.width/2,y=rc.height*.55;
   if(fromEl){var r=fromEl.getBoundingClientRect();x=r.left+r.width/2-rc.left;y=r.top+r.height/2-rc.top;}
-  if(reduce){paintFaces(t);paintColors(t);paintWord(t);paintText(t);countTo(t.pts,0);busy=false;return;}
+  if(reduce){paintFaces(t);setHero(t);paintColors(t);paintWord(t);paintText(t);countTo(t.pts,0);busy=false;return;}
+  if(els.stage.classList.contains('has-car')||carFor(t)){slideGo(t,x,y);return;}
   var dur=1600,from=angle,to=angle+720,t0=performance.now(),swapped=false;
   wipe(t.color,x,y);countTo(t.pts,dur*.85);
   (function tick(n){
@@ -225,7 +269,7 @@ function build(){
   var flags=xs.map(function(x,i){return '<i class="sp-flag" style="--x:'+x+';--y:'+ys[i]+';--s:'+sz[i]+'px;--k:'+kk[i]+';--t:'+tt[i]+';--r:'+rr[i]+'deg"></i>';}).join('');
   var html='<div class="sp-hub" id="spHub">'+
   '<div class="sp-stage" id="spStage" tabindex="0" aria-label="Team picker"><div class="sp-bg" id="spBg"></div><div class="sp-wipe" id="spWipe"></div><div class="sp-word" id="spWord" aria-hidden="true"></div>'+flags+
-  '<div class="sp-shadow"></div><div class="sp-tyre-wrap" id="spWrap" title="Click to spin to the next team"><div class="sp-tilt" id="spTilt"><div class="sp-tyre" id="spTyre">'+layers+'<div class="sp-face sp-f" id="spF"></div><div class="sp-face sp-b" id="spB"></div></div></div></div>'+
+  '<div class="sp-shadow"></div><div class="sp-tyre-wrap" id="spWrap" title="Click to spin to the next team"><div class="sp-tilt" id="spTilt"><div class="sp-tyre" id="spTyre">'+layers+'<div class="sp-face sp-f" id="spF"></div><div class="sp-face sp-b" id="spB"></div></div></div><img class="sp-car" id="spCar" alt="" decoding="async" draggable="false"></div>'+
   '<div class="sp-top" id="spTop"><div class="sp-tier" id="spTier"></div><div class="sp-name" id="spName"></div><button type="button" class="sp-link" id="spLink">Team results →</button></div>'+
   '<div class="sp-tabs" role="group" aria-label="Series">'+SER.map(function(s){return '<button type="button" data-s="'+s+'" aria-pressed="false">'+s.toUpperCase()+'</button>';}).join('')+'</div>'+
   '<div class="sp-stat" id="spStat"><small>Constructors points</small><span class="sp-num" id="spNum">0</span><div class="sp-meta" id="spMeta"></div></div>'+
@@ -234,11 +278,12 @@ function build(){
   anchor.insertAdjacentHTML('beforebegin',html);   /* top of the Teams tab, above the team cards */
 
   var $=function(i){return document.getElementById(i);};
-  els={hub:$('spHub'),detail:$('spDetail'),stage:$('spStage'),bg:$('spBg'),wipe:$('spWipe'),word:$('spWord'),tyre:$('spTyre'),tilt:$('spTilt'),wrap:$('spWrap'),f:$('spF'),b:$('spB'),top:$('spTop'),stat:$('spStat'),
+  els={hub:$('spHub'),detail:$('spDetail'),stage:$('spStage'),bg:$('spBg'),wipe:$('spWipe'),word:$('spWord'),tyre:$('spTyre'),tilt:$('spTilt'),wrap:$('spWrap'),f:$('spF'),b:$('spB'),car:$('spCar'),top:$('spTop'),stat:$('spStat'),
        tier:$('spTier'),name:$('spName'),num:$('spNum'),meta:$('spMeta'),link:$('spLink'),sw:$('spSw'),history:$('spHistory'),
        tabs:[].slice.call(document.querySelectorAll('#spStage .sp-tabs button'))};
   rvIO=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target);}});},{threshold:.2,rootMargin:'0px 0px -6% 0px'});
-  var t=list[0];paintFaces(t);paintColors(t);paintWord(t);paintText(t);paintSwatches();applySpin(0,1);
+  var t=list[0];paintFaces(t);setHero(t);paintColors(t);paintWord(t);paintText(t);paintSwatches();applySpin(0,1);
+  setTimeout(function(){SER.forEach(function(s){teamsOf(s).forEach(function(x){preCar(carFor(x));});});},1200);
 
   els.sw.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)go(S.s,+b.dataset.i,b);});
   els.tabs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.s,0,b);});});
@@ -255,7 +300,7 @@ function build(){
   var seen=false,io=new IntersectionObserver(function(en){
     if(!en[0].isIntersecting||seen)return;seen=true;io.disconnect();
     paintWord(list[S.i]);countTo(list[S.i].pts,1400);
-    if(!reduce){var t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/1300);applySpin(360*ease(p),1+.1*Math.sin(Math.PI*p));if(p<1)requestAnimationFrame(f);else applySpin(0,1);})(t0);}
+    if(!reduce){if(els.stage.classList.contains('has-car')){els.wrap.animate([{transform:'translateX(-60vw)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:1100,easing:'cubic-bezier(.2,.8,.2,1)'});}else{var t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/1300);applySpin(360*ease(p),1+.1*Math.sin(Math.PI*p));if(p<1)requestAnimationFrame(f);else applySpin(0,1);})(t0);}}
   },{threshold:.45});io.observe(els.stage);
 }
 function ready(){try{return !!(D&&D.info&&D.standings&&conFor&&tm&&document.getElementById('tmSeries'));}catch(e){return false;}}

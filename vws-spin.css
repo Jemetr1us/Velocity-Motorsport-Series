@@ -151,3 +151,14 @@
 .sp-av.rd img{position:absolute;left:calc(var(--x,.5)*100%);top:calc(var(--y,.5)*100%);height:calc(var(--s,1)*100%);width:auto;max-width:none;transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .sp-drvp:hover .sp-av.rd img{transform:translate(-50%,-50%) scale(1.08)}
 @media(max-width:820px){.sp-av.rd{width:88px;height:88px}}
+
+
+/* car hero: replaces the tyre for teams that have a livery render (assets/cars) */
+.sp-car{display:none;position:absolute;left:50%;top:50%;width:clamp(330px,66vw,860px);height:auto;max-width:none;
+  transform:translate(-50%,-50%);pointer-events:none;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 26px 26px rgba(0,0,0,.45))}
+.has-car .sp-car{display:block}
+.has-car .sp-tilt{display:none}
+.has-car .sp-tyre-wrap{--d:clamp(210px,34vw,340px);cursor:pointer}
+.has-car .sp-shadow{top:calc(50% + clamp(62px,9.5vw,118px));width:clamp(300px,52vw,700px);margin-left:calc(clamp(300px,52vw,700px)/-2);height:30px}
+@media(max-width:820px){.has-car .sp-shadow{top:calc(44% + 62px)}}
