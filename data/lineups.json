@@ -192,6 +192,14 @@
           "pods": 0
         },
         {
+          "num": "10",
+          "code": "MD2",
+          "name": "Zemmer",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
           "num": "44",
           "code": "RD1",
           "name": "Elijah",
@@ -628,9 +636,9 @@
       "color": "#00ffee",
       "drivers": [
         {
-          "num": "13",
+          "num": "—",
           "code": "MD1",
-          "name": "AO",
+          "name": "Xz_03309",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -644,9 +652,9 @@
           "pods": 0
         },
         {
-          "num": "2",
+          "num": "13",
           "code": "RD1",
-          "name": "Pure",
+          "name": "AO",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -830,6 +838,14 @@
           "pts": 0,
           "wins": 0,
           "pods": 0
+        },
+        {
+          "num": "28",
+          "code": "RD1",
+          "name": "Dark Shadow",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
         }
       ]
     },
@@ -888,7 +904,7 @@
         {
           "num": "19",
           "code": "MD2",
-          "name": "Bronny James /",
+          "name": "Bronny James",
           "pts": 0,
           "wins": 0,
           "pods": 0
