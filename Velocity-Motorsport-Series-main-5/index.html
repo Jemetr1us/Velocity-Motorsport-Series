@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d1226"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>VWS | Venturi World Series</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="transfers.css?v=4"><link rel="stylesheet" href="vws-theme.css?v=1"><link rel="stylesheet" href="vws-spin.css?v=9"><link rel="stylesheet" href="vws-refresh.css?v=1"><link rel="stylesheet" href="vws-motion.css?v=1"><script src="vws-motion.js?v=1"></script></head><body>
+<header><div class="nav"><a href="#home" data-v="home"><img class="logo" src="assets/vws-logo.png" alt="VWS"></a><nav><a href="#home" data-v="home">Home</a><a href="#standings" data-v="standings">Standings</a><a href="#calendar" data-v="calendar">Calendar</a><a href="#results" data-v="results">Results</a><a href="#news" data-v="news">News</a><a href="#teams" data-v="teams">Teams</a><a href="#about" data-v="about">About</a><a href="#join" data-v="join">Join</a><a href="#download" data-v="download">Download</a><a href="#gallery" data-v="gallery">Gallery</a></nav></div></header>
+<main><div class="view" id="view-home">
+<section class="hero" id="home"><div class="hero-inner">
+<h1>Open-wheel racing, <span class="yellow">one ladder.</span></h1>
+<p>Follow the standings, results and race weekends across Formula 3, 2 and 1.</p>
+<a class="btn" href="#standings">View Standings</a><a class="btn alt" href="#calendar">Race Calendar</a><a class="btn alt" id="installBtn" href="#download">Get the app</a>
+<div><div class="next-box" id="nextBox"></div></div></div></section>
+<section class="hero-strip"><div class="stats" id="heroStats"></div></section>
+<section><div class="section-head"><div><div class="title">The <span class="yellow">Championships</span></div><div class="line"></div></div><span class="sub">2026 season</span></div><div class="grid" id="seriesCards"></div></section>
+<section id="champions"><div class="section-head"><div><div class="title">2026 <span class="yellow">Champions</span></div><div class="line"></div></div><span class="sub">Season one</span></div>
+<div class="champs" id="champBoard"></div></section>
+<section id="titleFight"><div class="section-head"><div><div class="title">Title <span class="yellow">fight</span></div><div class="line"></div></div><span class="sub">Top of the table</span></div>
+<div class="tabs" id="tfSeries"></div><div id="tfBoard"></div></section>
+</div>
+<div class="view" id="view-standings">
+<div class="page-hero"><div class="section-head"><div><div class="title">Championship <span class="yellow">Standings</span></div><div class="line"></div></div><span class="sub">2026 Season</span></div></div>
+<section class="st-subwrap"><nav class="st-sub" id="stSub" aria-label="Standings sections"><button type="button" class="on" data-p="table">Standings</button><button type="button" data-p="replay">Season Replay</button></nav></section>
+<div class="st-pane on" data-p="table"><section><div class="tabs" id="stSeries"></div><div class="tabs" id="stView"></div><div class="panel scroll" id="stBoard"></div><div class="pts-panel" id="ptsInfo"></div></section></div>
+<div class="st-pane" data-p="replay"><section id="replay"><div class="section-head"><div><div class="title">Season <span class="yellow">Replay</span></div><div class="line"></div></div><span class="sub">Watch the title fight unfold</span></div>
+<div class="tabs" id="rpSeries"></div><div id="rpBoard"></div></section></div>
+</div>
+<div class="view" id="view-calendar">
+<div class="page-hero"><div class="section-head"><div><div class="title">Race <span class="yellow">Calendar</span></div><div class="line"></div></div><span class="sub" id="calSub">Race Weekends</span></div></div>
+<section><div class="calendar" id="calGrid"></div></section>
+</div>
+<div class="view" id="view-results">
+<div class="page-hero"><div class="section-head"><div><div class="title">Race <span class="yellow">Results</span></div><div class="line"></div></div><span class="sub" id="resSub">Latest Round</span></div></div>
+<section><div class="tabs" id="resSeries"></div><div class="tabs"><div class="dd" id="resRound"></div></div><div class="meta-row" id="resMeta"></div><div class="panel scroll" id="resBoard"></div></section>
+</div>
+<div class="view" id="view-teams">
+<div class="page-hero"><div class="section-head"><div><div class="title">Championship <span class="yellow">Teams</span></div><div class="line"></div></div><span class="sub">Lineups &amp; Constructors</span></div></div>
+<section class="st-subwrap"><nav class="st-sub" id="tmSub" aria-label="Teams sections"><button type="button" class="on" data-p="tmteams">Teams</button><button type="button" data-p="tmh2h">Head To Head</button></nav></section>
+<div class="tm-pane on" data-p="tmteams"><section><div class="tabs" id="tmSeries"></div><div class="grid" id="tmGrid"></div></section>
+</div>
+<div class="tm-pane" data-p="tmh2h"><section id="headToHead"><div class="section-head"><div><div class="title">Head <span class="yellow">To Head</span></div><div class="line"></div></div><span class="sub">Pick any two drivers · settle it</span></div>
+<div class="tabs" id="hhSeries"></div><div id="hhBoard"></div></section></div>
+</div>
+<div class="view" id="view-news">
+<div class="page-hero"><div class="section-head"><div><div class="title">League <span class="yellow">News</span></div><div class="line"></div></div><span class="sub">FIA, Media &amp; Transfers</span></div></div>
+<section class="st-subwrap"><nav class="st-sub" id="newsSub" aria-label="News sections"><button type="button" class="on" data-p="fia">FIA Announcements</button><button type="button" data-p="media">Media</button><button type="button" data-tr="1">Transfers</button></nav></section>
+<section><div id="newsBoard"><div class="empty">Loading…</div></div></section>
+<section id="newsTransfers" style="display:none"><div id="trLogHost"><div id="trPaneLog" class="tr-pane on"></div></div></section>
+</div>
+<div class="view" id="view-gallery">
+ <div class="page-hero"><div class="section-head"><div><div class="title">VWS <span class="yellow">Gallery</span></div><div class="line"></div></div><span class="sub">The moments that make the series</span></div></div>
+ <section class="gallery-section">
+  <div class="gallery-intro">
+   <div><div class="gallery-kicker">OFFICIAL MEDIA ARCHIVE</div><h2>Every frame tells a story.</h2><p>Race weekends, podiums, liveries and everything happening around the paddock.</p></div>
+   <label class="gallery-upload-btn" for="galleryFiles">＋ ADD PHOTOS</label>
+   <input id="galleryFiles" type="file" accept="image/*" multiple hidden>
+  </div>
+  <div class="gallery-toolbar">
+   <div class="gallery-filters" id="galleryFilters">
+    <button class="gallery-filter active" data-gallery-filter="All">All photos</button><button class="gallery-filter" data-gallery-filter="F1">F1</button><button class="gallery-filter" data-gallery-filter="F2">F2</button><button class="gallery-filter" data-gallery-filter="F3">F3</button><button class="gallery-filter" data-gallery-filter="Events">Events</button><button class="gallery-filter" data-gallery-filter="Liveries">Liveries</button>
+   </div><span class="gallery-count" id="galleryCount">0 PHOTOS</span>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"><div class="gallery-empty"><div class="gallery-empty-icon">▧</div><h3>THE GALLERY IS WAITING</h3><p>Add your first VWS photos to start building the archive.</p><label for="galleryFiles">UPLOAD PHOTOS</label></div></div>
+  <p class="gallery-storage-note">Photos are saved in this browser on this device. For a shared gallery across visitors, images will need to be connected to a hosted storage service.</p>
+ </section>
+</div>
+<div class="view" id="view-download">
+<div class="page-hero"><div class="section-head"><div><div class="title">Get The <span class="yellow">App</span></div><div class="line"></div></div><span class="sub">Free · 2 clicks</span></div></div>
+<section><div class="card" style="max-width:560px;text-align:center;margin:0 auto"><h3>Install VWS</h3>
+<p>One click. No download, no warnings. VWS gets its own icon and opens in its own window.</p>
+<a class="btn" id="installNow" href="#">Install the app</a>
+<p id="installHelp" style="display:none;margin-top:18px"></p></div>
+</section>
+</div>
+<div class="view" id="view-transfers"></div>
+<div class="view" id="view-about">
+<div class="page-hero"><div class="section-head"><div><div class="title">Built For <span class="yellow">Speed.</span> Driven By Passion.</div><div class="line"></div></div><span class="sub">Who We Are</span></div></div>
+<section>
+
+<div class="about-grid">
+<div class="card">
+<p>Venturi World Series is a premier motorsport organisation dedicated to discovering, developing, and showcasing the next generation of world-class drivers. <b>VMS operates three championships</b> — from Formula 3 through to our flagship F1.</p>
+<p>Founded in 2026 on the belief that motorsport should be accessible, competitive, and spectacular, we provide the infrastructure, technical excellence, and competitive environment that <b>turns raw talent into champions</b>.</p>
+</div>
+<div class="card">
+<div class="facts">
+<div><span>Full Name</span><b>Venturi World Series</b></div>
+<div><span>Founded</span><b>2026</b></div>
+<div><span>Series</span><b>F1, F2, F3</b></div>
+<div><span>Countries</span><b>20+ nations</b></div>
+<div><span>Top Speed</span><b>320+ km/h</b></div>
+<div><span>Drivers</span><b>64+ licensed drivers</b></div>
+</div>
+<div class="mission"><h4>Our Mission</h4><p>To build the world's most competitive and respected formula racing ecosystem — one that gives every talented driver, regardless of background, a genuine pathway to the pinnacle of the sport.</p></div>
+</div>
+</div>
+</section>
+</div>
+<div class="view" id="view-join">
+<div class="page-hero"><div class="section-head"><div><div class="title">Join The <span class="yellow">Paddock</span></div><div class="line"></div></div><span class="sub">VMS Community</span></div></div>
+<section><p style="color:#999;max-width:640px;line-height:1.7;margin:0 0 24px">Race. Compete. Belong. Connect with VMS on Discord and YouTube — follow the league, join the community and get involved in the next VMS race weekend.</p>
+<div class="join-grid"><div class="card"><svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg><h3>Discord</h3><p>Join the VMS Discord server — race announcements, team channels, results and community chat.</p><a class="btn" id="lnkDiscord" target="_blank" rel="noopener" href="#">Join Server</a></div>
+<div class="card"><svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><h3>YouTube</h3><p>Subscribe to the VMS YouTube channel for race broadcasts, highlights, interviews and replays.</p><a class="btn alt" id="lnkYoutube" target="_blank" rel="noopener" href="#">Subscribe</a></div></div></section>
+</div>
+</main>
+<footer>© 2026 Venturi World Series · Official Championship Website · All rights reserved.</footer>
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-box" id="modalBox"></div></div>
+<div id="vms-tool-dock" aria-label="VMS tools"></div>
+<script>
+/* Load lineups first (data/lineups.json is rewritten by the Discord sync), then start the site. */
+var newResults=fetch('data/new-results.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];});
+var standingsImg=fetch('data/standings.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});
+fetch('data/lineups.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(L){
+  window.VMS_LINEUPS=L;
+  return newResults;
+}).then(function(N){
+  window.VMS_NEW_RESULTS=Array.isArray(N)?N:[];
+  return standingsImg;
+}).then(function(S){
+  window.VMS_STANDINGS=(S&&typeof S==='object'&&!Array.isArray(S))?S:{};
+  var s=document.createElement('script');s.src='app.js?v=6';document.body.appendChild(s);
+}).catch(function(){
+  document.body.insertAdjacentHTML('afterbegin','<div style="padding:18px;margin:12px;background:#2a0e10;border:1px solid #e5484d;color:#fff;font:14px Arial">Couldn\'t load <b>data/lineups.json</b>. Open the site through a web server (GitHub Pages, or <code>npx serve</code> locally), not by double-clicking index.html.</div>');
+});
+</script>
+<script src="firebase-config.js"></script>
+<script src="transfers.js?v=4" defer></script>
+<script src="vws-spin.js?v=10" defer></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script>
+(function(){
+  var V='view-download';
+  function show(){
+    document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('on',e.id===V);});
+    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v==='download');});
+    try{history.replaceState(null,'','#download');window.scrollTo(0,0);}catch(e){}
+  }
+  var dp=null,ua=navigator.userAgent,standalone=matchMedia('(display-mode: standalone)').matches||/Electron/.test(ua)||navigator.standalone;
+  var ios=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
+  addEventListener('appinstalled',function(){var h=document.getElementById('installHelp');h.style.display='block';h.textContent='Installed! Find VWS in your Start menu, Dock or home screen.';});
+  if(standalone){var hb=document.getElementById('installBtn'),nb=document.getElementById('installNow');if(hb)hb.style.display='none';if(nb)nb.style.display='none';}
+  function help(){
+    var h=document.getElementById('installHelp');h.style.display='block';
+    h.textContent=ios?'On iPhone/iPad: tap the Share button, then Add to Home Screen.'
+      :(/Safari/.test(ua)&&!/Chrome|Edg/.test(ua))?'In Safari: click File in the menu bar, then Add to Dock.'
+      :'Click the install icon at the right end of the address bar, or open the browser menu and choose Install app.';
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('#installNow');
+    if(t){e.preventDefault();e.stopImmediatePropagation();if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}else help();return;}
+    var a=e.target.closest&&e.target.closest('a[href="#download"]');
+    if(a){e.preventDefault();e.stopImmediatePropagation();show();}
+  },true);
+  addEventListener('hashchange',function(e){
+    if(location.hash==='#download'){e.stopImmediatePropagation();show();}
+  });
+  var n=0,t=setInterval(function(){
+    if(window.__VMS_HASH0!==undefined||++n>50){clearInterval(t);if(window.__VMS_HASH0==='#download')show();}
+  },100);
+})();
+</script>
+</body></html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>VWS | Owner Hub</title>
+<link rel="manifest" href="owner.webmanifest"><meta name="theme-color" content="#0d1226"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VWS Hub"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="owner-icon-180.png"><link rel="icon" href="owner-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1226;--card:#141b38;--line:#26305e;--tx:#e9edff;--mu:#8a95c8;--ac:#3b82f6;--hot:#ff3b5c;--ok:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:15px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1100px 480px at 75% -8%,#1c2d6e 0%,transparent 62%),var(--bg);min-height:100vh}
+header{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 20px;background:rgba(10,14,30,.8);backdrop-filter:blur(6px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--hot),var(--ac)) 1;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.brand img{height:42px;width:auto}
+h1,h2,nav button{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+h1{font-size:24px;margin:0;line-height:1}h2{font-size:19px;margin:0 0 12px}
+a{color:var(--mu)}
+nav{display:flex;gap:4px;padding:12px 20px 0;overflow-x:auto;max-width:1160px;margin:0 auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mu);padding:8px 16px;cursor:pointer;white-space:nowrap;font-size:17px}
+nav button:hover{color:var(--tx)}nav button.on{color:#fff;border-bottom-color:var(--hot)}
+main{max-width:1160px;margin:0 auto;padding:18px 20px 60px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+label{display:flex;flex-direction:column;gap:4px;color:var(--mu);font-size:12.5px}
+label.chk{flex-direction:row;align-items:center;gap:7px;font-size:14px;color:var(--tx)}
+input,select,textarea,button{font:inherit}
+input,select,textarea{background:#0a0f22;color:var(--tx);border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0}
+input:hover,select:hover,textarea:hover{border-color:#3a4890}
+textarea{width:100%;min-height:96px}
+input[type=checkbox]{accent-color:var(--hot);width:17px;height:17px}
+button{background:var(--hot);color:#fff;border:0;border-radius:7px;padding:9px 16px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.1)}
+button.g{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--tx);font-weight:500}
+button.x{background:none;color:var(--mu);padding:4px 8px;font-weight:500}button.x:hover{color:var(--hot)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12.5px;background:rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:0}tbody tr:hover td,table tr:hover td{background:rgba(59,130,246,.06)}
+td input,td select{width:100%}
+.mu{color:var(--mu)}.ok{color:var(--ok)}.bad{color:var(--hot)}.warn{color:var(--warn)}
+.p1,.p2,.p3{font-weight:700}.p1{color:#fbbf24}.p2{color:#cbd5e1}.p3{color:#d9822b}
+.pts{font-weight:700;font-size:16px}
+#st{font-size:13px}
+.lnk{color:var(--tx);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:9px 16px;background:rgba(255,255,255,.04)}
+header{padding-top:max(14px,env(safe-area-inset-top))}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ok);color:#052e1a;padding:10px 18px;border-radius:8px;display:none;max-width:90vw;z-index:9;font-weight:600}
+#msg.e{background:var(--hot);color:#fff}
+@media(prefers-reduced-motion:no-preference){nav button,button,input,select{transition:all .15s}}
+</style></head>
+<body>
+<header>
+  <div class="brand"><img src="assets/vws-logo.png" alt="" onerror="this.remove()"><div><h1>Owner Hub</h1><span class="mu" id="st">Venturi World Series</span></div></div>
+  <div class="row" style="margin:0"><a class="lnk" href="index.html">View site</a><button class="g" onclick="pull()">Load from GitHub</button><button onclick="push()">Publish to GitHub</button></div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="msg" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEF=()=>({drivers:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12,10,8,6,4,2,1],fl:0,ban:12,series:['F1','F2','F3']}});
+const TABS=[['results','Add results'],['standings','Standings'],['attendance','Attendance'],['roster','Roster'],['pen','Penalty points'],['backup','Backup & settings']];
+const ST=['OK','DNF','DNS','DSQ'];
+function ld(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
+let db=Object.assign(DEF(),ld('vws-hub-db',{}));
+let cfg=Object.assign({repo:'jemetr1us/Velocity-Motorsport-Series',branch:'main',token:'',src:'data/drivers.json'},ld('vws-hub-cfg',{}));
+let tab='results',sSer=db.set.series[0],aSer=db.set.series[0],aRound='';
+let draft={series:db.set.series[0],round:'',track:'',half:false,rows:[]};
+const blank=()=>({pos:draft.rows.length+1,driver:'',team:'',status:'OK',pole:false,fl:false});
+const sel=(o,v,a)=>`<select ${a}>${o.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+function msg(t,e){const m=$('#msg');m.textContent=t;m.className=e?'e':'';m.style.display='block';clearTimeout(m.t);m.t=setTimeout(()=>m.style.display='none',3500)}
+function save(){try{localStorage.setItem('vws-hub-db',JSON.stringify(db))}catch(e){}$('#st').textContent='Unpublished changes';$('#st').className='warn'}
+function R(){
+  $('#nav').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="tab='${t[0]}';R()">${t[1]}</button>`).join('');
+  $('#main').innerHTML=`<datalist id="dn">${db.drivers.map(d=>`<option value="${esc(d.name)}">`).join('')}</datalist>`+({results:Tres,standings:Tstand,attendance:Tatt,roster:Tros,pen:Tpen,backup:Tback})[tab]();
+}
+const names=()=>db.drivers.map(d=>d.name);
+const drv=n=>db.drivers.find(d=>d.name.toLowerCase()==String(n).toLowerCase().trim());
+/* ---------- points ---------- */
+function pts(r,half){
+  if(r.status=='DNS'||r.status=='DSQ')return 0;
+  let p=(db.set.pts[r.pos-1]||0);
+  if(half)p*=.5;
+  if(r.fl)p+=Number(db.set.fl)||0;
+  return Math.round(p*10)/10;
+}
+function standings(series){
+  const m={};
+  const get=(n,t)=>{const k=n.toLowerCase();return m[k]=m[k]||{name:n,team:t||'',pts:0,w:0,pod:0,races:0}};
+  db.results.filter(r=>r.series==series).forEach(res=>res.rows.forEach(r=>{
+    if(!r.driver)return;const o=get(r.driver,r.team);if(r.team)o.team=r.team;
+    o.pts+=pts(r,res.half);o.races++;
+    if(r.status=='OK'||r.status=='DNF'){if(r.pos==1&&r.status=='OK')o.w++;if(r.pos<=3&&r.status=='OK')o.pod++}
+  }));
+  db.adj.filter(a=>a.series==series).forEach(a=>{get(a.driver).pts+=Number(a.pts)||0});
+  return Object.values(m).map(o=>(o.pts=Math.round(o.pts*10)/10,o)).sort((a,b)=>b.pts-a.pts||b.w-a.w||b.pod-a.pod);
+}
+/* ---------- add results ---------- */
+function Tres(){
+  const s=db.set;
+  return `<div class="card"><h2>1. Which race?</h2><div class="row">
+  <label>Series${sel(s.series,draft.series,'onchange="draft.series=this.value;R()"')}</label>
+  <label>Round<input value="${esc(draft.round)}" style="width:90px" onchange="draft.round=this.value"></label>
+  <label>Track<input value="${esc(draft.track)}" onchange="draft.track=this.value"></label>
+  <label class="chk"><input type="checkbox" ${draft.half?'checked':''} onchange="draft.half=this.checked;R()"> Half points (50% rule)</label></div>
+  ${draft.id?'<div class="warn">Editing a saved race. Saving will replace it.</div>':''}</div>
+  <div class="card"><h2>2. Enter the result</h2>
+  <p class="mu" style="margin-top:0">Paste one driver per line in finishing order. Add DNF, DNS or DSQ at the end, <b>pole</b> or <b>fl</b> anywhere, <code>+12.345</code> for a gap, or <code>- Team Name</code> to set the team. Example: <code>2. Douzy fl</code></p>
+  <textarea id="paste" placeholder="1. Douzy pole&#10;2. Lory - Team Name&#10;3. Nick DNF"></textarea>
+  <div class="row"><button onclick="fill()">Fill table from paste</button><button class="g" onclick="draft.rows.push(blank());R()">Add driver</button><button class="g" onclick="draft.rows=[];draft.id=null;R()">Clear table</button></div>
+  <div class="tw"><table><tr><th>P</th><th>Driver</th><th>Team</th><th>Status</th><th>Pole</th><th>FL</th><th>Pts</th><th></th></tr>
+  ${draft.rows.map((r,i)=>`<tr>
+   <td><input type="number" min="1" value="${r.pos}" style="width:60px" onchange="dr(${i},'pos',+this.value)"></td>
+   <td>${dsel(r,i)}</td>
+   <td>${tsel(r,i)}</td>
+   <td>${sel(ST,r.status,`onchange="dr(${i},'status',this.value)"`)}</td>
+   <td><input type="checkbox" ${r.pole?'checked':''} onchange="dr(${i},'pole',this.checked)"></td>
+   <td><input type="checkbox" ${r.fl?'checked':''} onchange="dr(${i},'fl',this.checked)"></td>
+   <td class="ok">${pts(r,draft.half)}</td><td><button class="x" onclick="draft.rows.splice(${i},1);R()" aria-label="Remove row">✕</button></td></tr>`).join('')||'<tr><td colspan="8" class="mu">No drivers yet. Paste a result above or add a driver.</td></tr>'}
+  </table></div>
+  <div class="row"><button onclick="saveRace()">Save race and update standings</button></div></div>
+  <div class="card"><h2>3. Saved results</h2><div class="tw"><table><tr><th>Series</th><th>Round</th><th>Track</th><th>Drivers</th><th>Points</th><th></th></tr>
+  ${db.results.map(r=>`<tr><td>${esc(r.series)}</td><td>${esc(r.round)}</td><td>${esc(r.track)}</td><td>${r.rows.length}</td><td>${r.half?'Half':'Full'}</td>
+  <td><button class="g" onclick="editRace('${r.id}')">Edit</button> <button class="x" onclick="delRace('${r.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="mu">No races saved yet.</td></tr>'}
+  </table></div></div>`;
+}
+function dr(i,k,v){draft.rows[i][k]=v;if(k=='driver'){const d=drv(v);if(d&&d.team)draft.rows[i].team=d.team}R()}
+const dlist=()=>db.drivers.filter(d=>!d.series||d.series==draft.series);
+function dsel(r,i){const n=dlist().map(d=>d.name);if(r.driver&&!n.includes(r.driver))n.push(r.driver);
+  return `<select onchange="dr(${i},'driver',this.value)"><option value="">Select driver</option>${n.map(x=>`<option ${x==r.driver?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
+function tsel(r,i){const t=[...new Set(dlist().map(d=>d.team).filter(Boolean))];if(r.team&&!t.includes(r.team))t.push(r.team);
+  return `<select onchange="dr(${i},'team',this.value)"><option value="">Team</option>${t.map(x=>`<option ${x==r.team?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
+function fill(){
+  const lines=$('#paste').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  draft.rows=lines.map((l,i)=>{
+    let pos=i+1,m=l.match(/^(\d+)[.)]?\s+/);if(m){pos=+m[1];l=l.slice(m[0].length)}
+    let status='OK',s=l.match(/\b(DNF|DNS|DSQ)\b/i);if(s){status=s[1].toUpperCase();l=l.replace(s[0],'')}
+    const pole=/\bpole\b/i.test(l),fl=/\bfl\b/i.test(l);
+    l=l.replace(/\bpole\b/ig,'').replace(/\bfl\b/ig,'').replace(/\+\d[\d:.]*/g,'').replace(/\d+%/g,'');
+    let team='';const t=l.split(/\s+-\s+/);if(t.length>1){l=t[0];team=t.slice(1).join(' - ').trim()}
+    const name=l.trim(),d=drv(name);
+    return{pos,driver:d?d.name:name,team:team||(d?d.team:''),status,pole,fl}
+  });
+  R();
+}
+function saveRace(){
+  if(!draft.round.trim()||!draft.rows.length)return msg('Enter a round and at least one driver first.',1);
+  if(draft.rows.some(r=>!r.driver.trim()))return msg('Every row needs a driver name.',1);
+  const o={id:draft.id||uid(),series:draft.series,round:draft.round,track:draft.track,half:draft.half,rows:JSON.parse(JSON.stringify(draft.rows))};
+  const i=db.results.findIndex(r=>r.id==o.id);i>=0?db.results[i]=o:db.results.push(o);
+  draft={series:draft.series,round:'',track:'',half:false,rows:[]};save();msg('Race saved. Standings updated.');R();
+}
+function editRace(id){const r=db.results.find(x=>x.id==id);draft=JSON.parse(JSON.stringify(r));R();scrollTo(0,0)}
+function delRace(id){if(confirm('Delete this race? Standings will change.')){db.results=db.results.filter(r=>r.id!=id);save();R()}}
+/* ---------- standings ---------- */
+function Tstand(){
+  const rows=standings(sSer),teams={};
+  rows.forEach(r=>{const t=r.team||'No team';teams[t]=Math.round(((teams[t]||0)+r.pts)*10)/10});
+  const tl=Object.entries(teams).sort((a,b)=>b[1]-a[1]);
+  const adj=db.adj.filter(a=>a.series==sSer);
+  return `<div class="card"><div class="row" style="margin-top:0"><label>Series${sel(db.set.series,sSer,'onchange="sSer=this.value;R()"')}</label></div>
+  <h2>Drivers</h2><div class="tw"><table><tr><th>Pos</th><th>Driver</th><th>Team</th><th>Wins</th><th>Podiums</th><th>Races</th><th>Pts</th></tr>
+  ${rows.map((r,i)=>`<tr><td class="p${i+1}">${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.team)}</td><td>${r.w}</td><td>${r.pod}</td><td>${r.races}</td><td class="pts">${r.pts}</td></tr>`).join('')||'<tr><td colspan="7" class="mu">No results for this series yet.</td></tr>'}</table></div></div>
+  <div class="card"><h2>Teams</h2><div class="tw"><table><tr><th>Pos</th><th>Team</th><th>Pts</th></tr>
+  ${tl.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t[0])}</td><td>${t[1]}</td></tr>`).join('')||'<tr><td colspan="3" class="mu">No teams yet.</td></tr>'}</table></div></div>
+  <div class="card"><h2>Manual adjustments</h2><p class="mu" style="margin-top:0">Add or remove points when a result needs correcting. Use a negative number to deduct.</p>
+  <div class="row"><label>Driver<input id="aj-d" list="dn"></label><label>Points<input id="aj-p" type="number" step="0.5" style="width:90px"></label><label>Reason<input id="aj-n"></label><button onclick="addAdj()">Add adjustment</button></div>
+  <div class="tw"><table><tr><th>Driver</th><th>Points</th><th>Reason</th><th></th></tr>
+  ${adj.map(a=>`<tr><td>${esc(a.driver)}</td><td>${a.pts>0?'+':''}${a.pts}</td><td>${esc(a.note)}</td><td><button class="x" onclick="db.adj=db.adj.filter(x=>x.id!='${a.id}');save();R()">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="mu">No adjustments.</td></tr>'}</table></div></div>`;
+}
+function addAdj(){
+  const d=$('#aj-d').value.trim(),p=parseFloat($('#aj-p').value);
+  if(!d||isNaN(p))return msg('Enter a driver and a points value.',1);
+  db.adj.push({id:uid(),series:sSer,driver:d,pts:p,note:$('#aj-n').value});save();msg('Adjustment added.');R();
+}
+/* ---------- attendance ---------- */
+function Tatt(){
+  const list=db.drivers.filter(d=>!d.series||d.series==aSer);
+  const rec=(r,id)=>db.att.find(a=>a.series==aSer&&a.round==r&&a.driver==id);
+  const rounds=[...new Set(db.att.filter(a=>a.series==aSer).map(a=>a.round))];
+  return `<div class="card"><h2>Mark attendance</h2><div class="row"><label>Series${sel(db.set.series,aSer,'onchange="aSer=this.value;R()"')}</label>
+  <label>Round<input value="${esc(aRound)}" style="width:90px" onchange="aRound=this.value;R()"></label></div>
+  ${!list.length?'<p class="mu">No drivers in this series. Add them in Roster first.</p>':!aRound?'<p class="mu">Enter a round to mark who attended.</p>':`<div class="tw"><table><tr><th>Driver</th><th>Status</th></tr>
+  ${list.map(d=>{const a=rec(aRound,d.id);return `<tr><td>${esc(d.name)}</td><td>${sel(['-','Present','Absent','Excused'],a?a.s:'-',`onchange="setAtt('${d.id}',this.value)"`)}</td></tr>`}).join('')}</table></div>`}</div>
+  <div class="card"><h2>Season summary: ${esc(aSer)}</h2><div class="tw"><table><tr><th>Driver</th><th>Present</th><th>Absent</th><th>Excused</th><th>Attendance</th></tr>
+  ${list.map(d=>{const a=db.att.filter(x=>x.series==aSer&&x.driver==d.id),p=a.filter(x=>x.s=='Present').length,b=a.filter(x=>x.s=='Absent').length,e=a.filter(x=>x.s=='Excused').length,t=p+b;
+  return `<tr><td>${esc(d.name)}</td><td>${p}</td><td class="${b>1?'bad':''}">${b}</td><td>${e}</td><td>${t?Math.round(p/t*100)+'%':'-'}</td></tr>`}).join('')||'<tr><td colspan="5" class="mu">Nothing to show yet.</td></tr>'}</table></div>
+  <p class="mu">${rounds.length} round(s) recorded. Excused absences don't count against the percentage.</p></div>`;
+}
+function setAtt(id,v){
+  db.att=db.att.filter(a=>!(a.series==aSer&&a.round==aRound&&a.driver==id));
+  if(v!='-')db.att.push({series:aSer,round:aRound,driver:id,s:v});save();R();
+}
+/* ---------- roster ---------- */
+function Tros(){
+  return `<div class="card"><h2>Add a driver</h2><div class="row">
+  <label>Name<input id="r-n"></label><label>Roblox username<input id="r-r"></label><label>Discord username<input id="r-d"></label>
+  <label>Team<input id="r-t"></label><label>Series${sel(db.set.series,db.set.series[0],'id="r-s"')}</label>
+  <label>No.<input id="r-no" style="width:70px"></label><button onclick="addDrv()">Add driver</button></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-top:0"><h2 style="margin:0">Drivers (${db.drivers.length})</h2><button class="g" onclick="sync()">Sync from website</button></div><div class="tw"><table><tr><th>Name</th><th>Roblox</th><th>Discord</th><th>Team</th><th>Series</th><th>No.</th><th></th></tr>
+  ${db.drivers.map((d,i)=>`<tr>${['name','roblox','discord','team'].map(k=>`<td><input value="${esc(d[k])}" onchange="db.drivers[${i}].${k}=this.value;save()"></td>`).join('')}
+  <td>${sel(['',...db.set.series],d.series,`onchange="db.drivers[${i}].series=this.value;save()"`)}</td>
+  <td><input value="${esc(d.no)}" style="width:60px" onchange="db.drivers[${i}].no=this.value;save()"></td>
+  <td><button class="x" onclick="delDrv('${d.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="7" class="mu">No drivers yet. Add your first one above.</td></tr>'}</table></div>
+  <p class="mu">Heads up: if your GitHub repo is public, usernames you publish here are visible to anyone. Use a private repo for the hub data if that matters.</p></div>`;
+}
+function addDrv(){
+  const n=$('#r-n').value.trim();if(!n)return msg('A driver needs a name.',1);
+  if(drv(n))return msg('That driver is already on the roster.',1);
+  db.drivers.push({id:uid(),name:n,roblox:$('#r-r').value.trim(),discord:$('#r-d').value.trim(),team:$('#r-t').value.trim(),series:$('#r-s').value,no:$('#r-no').value.trim()});
+  save();msg('Driver added.');R();
+}
+function delDrv(id){if(confirm('Remove this driver from the roster? Their past results stay in the standings.')){db.drivers=db.drivers.filter(d=>d.id!=id);save();R()}}
+/* ---------- penalty points ---------- */
+function Tpen(){
+  const tot={};db.pen.forEach(p=>tot[p.driver]=(tot[p.driver]||0)+Number(p.pts));
+  const ent=Object.entries(tot).sort((a,b)=>b[1]-a[1]),ban=Number(db.set.ban);
+  return `<div class="card"><h2>Add penalty points</h2><div class="row">
+  <label>Driver<input id="p-d" list="dn"></label><label>Points<input id="p-p" type="number" min="1" value="1" style="width:80px"></label>
+  <label>Reason<input id="p-r" style="width:240px"></label><label>Date<input id="p-t" type="date" value="${new Date().toISOString().slice(0,10)}"></label>
+  <button onclick="addPen()">Add penalty points</button></div></div>
+  <div class="card"><h2>Totals (ban at ${ban} points)</h2><div class="tw"><table><tr><th>Driver</th><th>Points</th><th>Status</th></tr>
+  ${ent.map(([n,t])=>`<tr><td>${esc(n)}</td><td>${t}</td><td class="${t>=ban?'bad':t>=ban*.75?'warn':'ok'}">${t>=ban?'Ban threshold reached':t>=ban*.75?'Close to the limit':'OK'}</td></tr>`).join('')||'<tr><td colspan="3" class="mu">No penalty points recorded.</td></tr>'}</table></div></div>
+  <div class="card"><h2>History</h2><div class="tw"><table><tr><th>Date</th><th>Driver</th><th>Points</th><th>Reason</th><th></th></tr>
+  ${[...db.pen].reverse().map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.driver)}</td><td>${p.pts}</td><td>${esc(p.reason)}</td><td><button class="x" onclick="db.pen=db.pen.filter(x=>x.id!='${p.id}');save();R()">Remove</button></td></tr>`).join('')||'<tr><td colspan="5" class="mu">Nothing yet.</td></tr>'}</table></div></div>`;
+}
+function addPen(){
+  const d=$('#p-d').value.trim(),p=parseFloat($('#p-p').value);
+  if(!d||!(p>0))return msg('Enter a driver and a points value above 0.',1);
+  db.pen.push({id:uid(),driver:d,pts:p,reason:$('#p-r').value,date:$('#p-t').value});save();msg('Penalty points added.');R();
+}
+/* ---------- backup & settings ---------- */
+function Tback(){
+  const s=db.set;
+  return `<div class="card"><h2>Backup</h2><div class="row"><button onclick="dl()">Download backup</button>
+  <label>Restore from a backup file<input type="file" accept=".json" onchange="rest(this.files[0])"></label></div>
+  <p class="mu">A backup includes the roster, results, adjustments, attendance, penalty points and settings. Restoring replaces everything currently here.</p></div>
+  <div class="card"><h2>Drivers from the website</h2><div class="row">
+  <label>Drivers file path<input id="src" value="${esc(cfg.src)}" style="width:260px" onchange="cfg.src=this.value.trim();sv()"></label>
+  ${dfiles.length?`<label>Found in data/<select onchange="if(this.value){cfg.src='data/'+this.value;sv();R()}"><option value="">Choose a file</option>${dfiles.map(f=>`<option ${'data/'+f==cfg.src?'selected':''}>${esc(f)}</option>`).join('')}</select></label>`:''}
+  <button onclick="sync()">Sync drivers now</button><button class="g" onclick="findFiles()">Find data files</button></div>
+  <p class="mu">Reads driver names, teams and series from a JSON file on your site, and keeps the Roblox and Discord usernames you add here. Runs automatically each time you open the hub.</p></div>
+  <div class="card"><h2>GitHub connection</h2><div class="row">
+  <label>Repo (owner/name)<input value="${esc(cfg.repo)}" onchange="cfg.repo=this.value.trim();sv()"></label>
+  <label>Branch<input value="${esc(cfg.branch)}" style="width:100px" onchange="cfg.branch=this.value.trim();sv()"></label>
+  <label>Access token<input type="password" value="${esc(cfg.token)}" onchange="cfg.token=this.value.trim();sv()"></label></div>
+  <p class="mu">Use a fine-grained token for this one repo with Contents: Read and write. It's saved only in this browser. Publishing writes <code>data/owner-hub.json</code>.</p></div>
+  <div class="card"><h2>Settings</h2><div class="row">
+  <label>Points by position (comma separated)<input id="s-p" value="${s.pts.join(',')}" style="width:300px"></label>
+  <label>Fastest lap bonus<input id="s-f" type="number" step="0.5" value="${s.fl}" style="width:90px"></label>
+  <label>Ban at penalty points<input id="s-b" type="number" value="${s.ban}" style="width:90px"></label>
+  <label>Series (comma separated)<input id="s-s" value="${s.series.join(',')}"></label>
+  <button onclick="saveSet()">Save settings</button></div></div>`;
+}
+function sv(){localStorage.setItem('vws-hub-cfg',JSON.stringify(cfg))}
+function saveSet(){
+  const p=$('#s-p').value.split(',').map(Number).filter(n=>!isNaN(n)),sr=$('#s-s').value.split(',').map(x=>x.trim()).filter(Boolean);
+  if(!p.length||!sr.length)return msg('Add at least one points value and one series.',1);
+  db.set={pts:p,fl:+$('#s-f').value||0,ban:+$('#s-b').value||12,series:sr};
+  sSer=aSer=draft.series=sr[0];save();msg('Settings saved. Standings recalculated.');R();
+}
+function dl(){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));
+  a.download='vws-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();msg('Backup downloaded.');
+}
+function rest(f){
+  if(!f)return;const fr=new FileReader();
+  fr.onload=()=>{try{const o=JSON.parse(fr.result);if(!o.drivers||!o.results)throw 0;if(!confirm('Replace all current data with this backup?'))return;
+    db=Object.assign(DEF(),o);sSer=aSer=draft.series=db.set.series[0];save();msg('Backup restored.');R()}catch(e){msg("That file isn't a valid VWS backup.",1)}};
+  fr.readAsText(f);
+}
+/* ---------- GitHub ---------- */
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const api=(m,b)=>fetch(`https://api.github.com/repos/${cfg.repo}/contents/data/owner-hub.json`+(m=='GET'?`?ref=${cfg.branch}&t=${Date.now()}`:''),{method:m,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
+async function pull(){
+  if(!cfg.token)return msg('Add your GitHub token in Backup & settings first.',1);
+  try{const r=await api('GET');if(r.status==404)return msg('Nothing published yet. Use Publish to GitHub first.',1);
+    if(!r.ok)return msg('GitHub said no ('+r.status+'). Check the repo and token.',1);
+    const j=await r.json();db=Object.assign(DEF(),JSON.parse(b64d(j.content)));localStorage.setItem('vws-hub-db',JSON.stringify(db));
+    sSer=aSer=draft.series=db.set.series[0];$('#st').textContent='Loaded from GitHub';$('#st').className='ok';msg('Loaded from GitHub.');R()}
+  catch(e){msg('Could not reach GitHub.',1)}
+}
+async function push(){
+  if(!cfg.token)return msg('Add your GitHub token in Backup & settings first.',1);
+  try{let sha;const g=await api('GET');if(g.ok)sha=(await g.json()).sha;
+    const r=await api('PUT',{message:'Owner hub update',content:b64e(JSON.stringify(db,null,2)),branch:cfg.branch,sha});
+    if(!r.ok)return msg('Publish failed ('+r.status+'). Check the repo, branch and token.',1);
+    $('#st').textContent='Published to GitHub';$('#st').className='ok';msg('Published to GitHub.')}
+  catch(e){msg('Could not reach GitHub.',1)}
+}
+let dfiles=[];
+function extract(j){
+  const out=[],seen=new Set(),SER=db.set.series;
+  const ns=v=>SER.find(x=>x.toLowerCase()==String(v).toLowerCase())||'';
+  (function w(o,t,sr){
+    if(Array.isArray(o))return o.forEach(x=>typeof x=='string'?add(x,t,sr):w(x,t,sr));
+    if(!o||typeof o!='object')return;
+    const nm=o.name||o.driver||o.username||o.driverName,own=typeof nm=='string';
+    const s2=ns(o.series||o.category||o.league||o.championship||'')||sr;
+    if(own&&!o.drivers&&!o.teams)return add(nm,typeof o.team=='string'?o.team:t,s2,o.number||o.no);
+    const t2=own?nm:t;
+    for(const k in o){const v=o[k];if(v&&typeof v=='object')w(v,t2,ns(k)||s2)}
+  })(j,'','');
+  function add(n,t,sr,no){n=String(n).trim();const k=n.toLowerCase();if(!n||seen.has(k))return;seen.add(k);out.push({name:n,team:t||'',series:sr||'',no:no||''})}
+  return out;
+}
+async function sync(silent){
+  try{const r=await fetch(cfg.src+'?t='+Date.now());if(!r.ok)throw 0;const list=extract(await r.json());if(!list.length)throw 0;
+    let n=0;list.forEach(x=>{const d=drv(x.name);
+      if(d){if(x.team)d.team=x.team;if(x.series)d.series=x.series;if(x.no)d.no=String(x.no);d.site=1}
+      else{db.drivers.push({id:uid(),name:x.name,roblox:'',discord:'',team:x.team,series:x.series,no:String(x.no||''),site:1});n++}});
+    localStorage.setItem('vws-hub-db',JSON.stringify(db));if(!silent)msg(`Synced ${list.length} drivers (${n} new).`);R()}
+  catch(e){if(!silent)msg("Couldn't read drivers from "+cfg.src+". Check the path in Backup & settings.",1)}
+}
+async function findFiles(){
+  if(!cfg.token)return msg('Add your GitHub token first.',1);
+  try{const r=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/data?ref=${cfg.branch}`,{headers:{Authorization:'Bearer '+cfg.token}});
+    if(!r.ok)throw 0;dfiles=(await r.json()).map(f=>f.name).filter(n=>/\.json$/i.test(n));
+    msg(dfiles.length?'Pick your drivers file below.':'No JSON files found in data/.',!dfiles.length);R()}
+  catch(e){msg("Couldn't list the data folder. Check the repo and token.",1)}
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw-owner.js').catch(()=>{});
+R();if(cfg.src)sync(true);
+</script>
+</body></html>
