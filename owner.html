@@ -59,17 +59,21 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const DEF=()=>({drivers:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12,10,8,6,4,2,1],fl:0,ban:12,series:['F1','F2','F3']}});
+const DEFB={F1:{fl:1,pole:1},F2:{fl:2,pole:1},F3:{fl:2,pole:1}};
+const DEF=()=>({drivers:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12,10,8,6,4,2,1],fl:0,ban:12,series:['F1','F2','F3'],bonus:JSON.parse(JSON.stringify(DEFB)),halfBonus:false}});
+/* older saved data has no per-series bonuses: fill them in (F1 FL1/Pole1, F2+F3 FL2/Pole1) */
+function fixSet(){const s=db.set=Object.assign(DEF().set,db.set||{});s.bonus=s.bonus||{};
+  s.series.forEach(n=>{if(!s.bonus[n])s.bonus[n]=Object.assign({},DEFB[n]||{fl:Number(s.fl)||0,pole:0})});return db}
 const TABS=[['results','Add results'],['standings','Standings'],['attendance','Attendance'],['roster','Roster'],['pen','Penalty points'],['backup','Backup & settings']];
 const ST=['OK','DNF','DNS','DSQ'];
 function ld(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
-let db=Object.assign(DEF(),ld('vws-hub-db',{}));
-let cfg=Object.assign({repo:'jemetr1us/Velocity-Motorsport-Series',branch:'main',token:'',src:'data/drivers.json'},ld('vws-hub-cfg',{}));
+let db=Object.assign(DEF(),ld('vws-hub-db',{}));fixSet();
+let cfg=Object.assign({repo:'jemetr1us/Velocity-Motorsport-Series',branch:'main',token:'',src:'data/lineups.json'},ld('vws-hub-cfg',{}));
 let tab='results',sSer=db.set.series[0],aSer=db.set.series[0],aRound='';
-let draft={series:db.set.series[0],round:'',track:'',half:false,rows:[]};
-const blank=()=>({pos:draft.rows.length+1,driver:'',team:'',status:'OK',pole:false,fl:false});
+let draft={series:db.set.series[0],round:'',track:'',rows:[]};
+const blank=()=>({pos:draft.rows.length+1,driver:'',team:'',status:'OK',pole:false,fl:false,half:false});
 const sel=(o,v,a)=>`<select ${a}>${o.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
-function msg(t,e){const m=$('#msg');m.textContent=t;m.className=e?'e':'';m.style.display='block';clearTimeout(m.t);m.t=setTimeout(()=>m.style.display='none',3500)}
+function msg(t,e){const m=$('#msg');m.textContent=t;m.className=e?'e':'';m.style.display='block';clearTimeout(m.t);m.t=setTimeout(()=>m.style.display='none',e?10000:3500)}
 function save(){try{localStorage.setItem('vws-hub-db',JSON.stringify(db))}catch(e){}$('#st').textContent='Unpublished changes';$('#st').className='warn'}
 function R(){
   $('#nav').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="tab='${t[0]}';R()">${t[1]}</button>`).join('');
@@ -78,19 +82,20 @@ function R(){
 const names=()=>db.drivers.map(d=>d.name);
 const drv=n=>db.drivers.find(d=>d.name.toLowerCase()==String(n).toLowerCase().trim());
 /* ---------- points ---------- */
-function pts(r,half){
+const bonusFor=s=>(db.set.bonus||{})[s]||DEFB[s]||{fl:Number(db.set.fl)||0,pole:0};
+function pts(r,half,series){
   if(r.status=='DNS'||r.status=='DSQ')return 0;
   let p=(db.set.pts[r.pos-1]||0);
-  if(half)p*=.5;
-  if(r.fl)p+=Number(db.set.fl)||0;
-  return Math.round(p*10)/10;
+  const b=bonusFor(series);let bonus=(r.fl?Number(b.fl)||0:0)+(r.pole?Number(b.pole)||0:0);
+  if(half){p*=.5;if(db.set.halfBonus)bonus*=.5}
+  return Math.round((p+bonus)*10)/10;
 }
 function standings(series){
   const m={};
   const get=(n,t)=>{const k=n.toLowerCase();return m[k]=m[k]||{name:n,team:t||'',pts:0,w:0,pod:0,races:0}};
   db.results.filter(r=>r.series==series).forEach(res=>res.rows.forEach(r=>{
     if(!r.driver)return;const o=get(r.driver,r.team);if(r.team)o.team=r.team;
-    o.pts+=pts(r,res.half);o.races++;
+    o.pts+=pts(r,r.half||res.half,series);o.races++;
     if(r.status=='OK'||r.status=='DNF'){if(r.pos==1&&r.status=='OK')o.w++;if(r.pos<=3&&r.status=='OK')o.pod++}
   }));
   db.adj.filter(a=>a.series==series).forEach(a=>{get(a.driver).pts+=Number(a.pts)||0});
@@ -103,13 +108,14 @@ function Tres(){
   <label>Series${sel(s.series,draft.series,'onchange="draft.series=this.value;R()"')}</label>
   <label>Round<input value="${esc(draft.round)}" style="width:90px" onchange="draft.round=this.value"></label>
   <label>Track<input value="${esc(draft.track)}" onchange="draft.track=this.value"></label>
-  <label class="chk"><input type="checkbox" ${draft.half?'checked':''} onchange="draft.half=this.checked;R()"> Half points (50% rule)</label></div>
+</div>
+  <p class="mu" style="margin:10px 0 0">${esc(draft.series)} scoring: Pole +${bonusFor(draft.series).pole}, Fastest lap +${bonusFor(draft.series).fl}. Tick <b>50%</b> on any driver who should get half points${s.halfBonus?' (bonuses halved too)':' (pole and FL stay full)'}.</p>
   ${draft.id?'<div class="warn">Editing a saved race. Saving will replace it.</div>':''}</div>
   <div class="card"><h2>2. Enter the result</h2>
   <p class="mu" style="margin-top:0">Paste one driver per line in finishing order. Add DNF, DNS or DSQ at the end, <b>pole</b> or <b>fl</b> anywhere, <code>+12.345</code> for a gap, or <code>- Team Name</code> to set the team. Example: <code>2. Douzy fl</code></p>
   <textarea id="paste" placeholder="1. Douzy pole&#10;2. Lory - Team Name&#10;3. Nick DNF"></textarea>
-  <div class="row"><button onclick="fill()">Fill table from paste</button><button class="g" onclick="draft.rows.push(blank());R()">Add driver</button><button class="g" onclick="draft.rows=[];draft.id=null;R()">Clear table</button></div>
-  <div class="tw"><table><tr><th>P</th><th>Driver</th><th>Team</th><th>Status</th><th>Pole</th><th>FL</th><th>Pts</th><th></th></tr>
+  <div class="row"><button onclick="fill()">Fill table from paste</button><button class="g" onclick="draft.rows.push(blank());R()">Add driver</button><button class="g" onclick="draft.rows=[];draft.id=null;R()">Clear table</button><button class="g" onclick="const on=!draft.rows.every(r=>r.half);draft.rows.forEach(r=>r.half=on);R()">50% for all</button></div>
+  <div class="tw"><table><tr><th>P</th><th>Driver</th><th>Team</th><th>Status</th><th>Pole</th><th>FL</th><th title="Half points for this driver">50%</th><th>Pts</th><th></th></tr>
   ${draft.rows.map((r,i)=>`<tr>
    <td><input type="number" min="1" value="${r.pos}" style="width:60px" onchange="dr(${i},'pos',+this.value)"></td>
    <td>${dsel(r,i)}</td>
@@ -117,11 +123,12 @@ function Tres(){
    <td>${sel(ST,r.status,`onchange="dr(${i},'status',this.value)"`)}</td>
    <td><input type="checkbox" ${r.pole?'checked':''} onchange="dr(${i},'pole',this.checked)"></td>
    <td><input type="checkbox" ${r.fl?'checked':''} onchange="dr(${i},'fl',this.checked)"></td>
-   <td class="ok">${pts(r,draft.half)}</td><td><button class="x" onclick="draft.rows.splice(${i},1);R()" aria-label="Remove row">✕</button></td></tr>`).join('')||'<tr><td colspan="8" class="mu">No drivers yet. Paste a result above or add a driver.</td></tr>'}
+   <td><input type="checkbox" ${r.half?'checked':''} onchange="dr(${i},'half',this.checked)"></td>
+   <td class="ok">${pts(r,r.half,draft.series)}</td><td><button class="x" onclick="draft.rows.splice(${i},1);R()" aria-label="Remove row">✕</button></td></tr>`).join('')||'<tr><td colspan="9" class="mu">No drivers yet. Paste a result above or add a driver.</td></tr>'}
   </table></div>
   <div class="row"><button onclick="saveRace()">Save race and update standings</button></div></div>
   <div class="card"><h2>3. Saved results</h2><div class="tw"><table><tr><th>Series</th><th>Round</th><th>Track</th><th>Drivers</th><th>Points</th><th></th></tr>
-  ${db.results.map(r=>`<tr><td>${esc(r.series)}</td><td>${esc(r.round)}</td><td>${esc(r.track)}</td><td>${r.rows.length}</td><td>${r.half?'Half':'Full'}</td>
+  ${db.results.map(r=>`<tr><td>${esc(r.series)}</td><td>${esc(r.round)}</td><td>${esc(r.track)}</td><td>${r.rows.length}</td><td>${r.half?'All 50%':(r.rows.filter(x=>x.half).length?r.rows.filter(x=>x.half).length+' at 50%':'Full')}</td>
   <td><button class="g" onclick="editRace('${r.id}')">Edit</button> <button class="x" onclick="delRace('${r.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="mu">No races saved yet.</td></tr>'}
   </table></div></div>`;
 }
@@ -136,22 +143,22 @@ function fill(){
   draft.rows=lines.map((l,i)=>{
     let pos=i+1,m=l.match(/^(\d+)[.)]?\s+/);if(m){pos=+m[1];l=l.slice(m[0].length)}
     let status='OK',s=l.match(/\b(DNF|DNS|DSQ)\b/i);if(s){status=s[1].toUpperCase();l=l.replace(s[0],'')}
-    const pole=/\bpole\b/i.test(l),fl=/\bfl\b/i.test(l);
+    const pole=/\bpole\b/i.test(l),fl=/\bfl\b/i.test(l),half=/\b50\s*%/.test(l);
     l=l.replace(/\bpole\b/ig,'').replace(/\bfl\b/ig,'').replace(/\+\d[\d:.]*/g,'').replace(/\d+%/g,'');
     let team='';const t=l.split(/\s+-\s+/);if(t.length>1){l=t[0];team=t.slice(1).join(' - ').trim()}
     const name=l.trim(),d=drv(name);
-    return{pos,driver:d?d.name:name,team:team||(d?d.team:''),status,pole,fl}
+    return{pos,driver:d?d.name:name,team:team||(d?d.team:''),status,pole,fl,half}
   });
   R();
 }
 function saveRace(){
   if(!draft.round.trim()||!draft.rows.length)return msg('Enter a round and at least one driver first.',1);
   if(draft.rows.some(r=>!r.driver.trim()))return msg('Every row needs a driver name.',1);
-  const o={id:draft.id||uid(),series:draft.series,round:draft.round,track:draft.track,half:draft.half,rows:JSON.parse(JSON.stringify(draft.rows))};
+  const o={id:draft.id||uid(),series:draft.series,round:draft.round,track:draft.track,rows:JSON.parse(JSON.stringify(draft.rows))};
   const i=db.results.findIndex(r=>r.id==o.id);i>=0?db.results[i]=o:db.results.push(o);
-  draft={series:draft.series,round:'',track:'',half:false,rows:[]};save();msg('Race saved. Standings updated.');R();
+  draft={series:draft.series,round:'',track:'',rows:[]};save();msg('Race saved. Standings updated.');R();
 }
-function editRace(id){const r=db.results.find(x=>x.id==id);draft=JSON.parse(JSON.stringify(r));R();scrollTo(0,0)}
+function editRace(id){const r=db.results.find(x=>x.id==id);draft=JSON.parse(JSON.stringify(r));if(draft.half){draft.rows.forEach(x=>x.half=true);delete draft.half}R();scrollTo(0,0)}
 function delRace(id){if(confirm('Delete this race? Standings will change.')){db.results=db.results.filter(r=>r.id!=id);save();R()}}
 /* ---------- standings ---------- */
 function Tstand(){
@@ -248,7 +255,8 @@ function Tback(){
   <p class="mu">Use a fine-grained token for this one repo with Contents: Read and write. It's saved only in this browser. Publishing writes <code>data/owner-hub.json</code>.</p></div>
   <div class="card"><h2>Settings</h2><div class="row">
   <label>Points by position (comma separated)<input id="s-p" value="${s.pts.join(',')}" style="width:300px"></label>
-  <label>Fastest lap bonus<input id="s-f" type="number" step="0.5" value="${s.fl}" style="width:90px"></label>
+  ${s.series.map((n,i)=>`<label>${esc(n)} pole<input id="b-${i}-p" type="number" step="0.5" value="${bonusFor(n).pole}" style="width:80px"></label><label>${esc(n)} fastest lap<input id="b-${i}-f" type="number" step="0.5" value="${bonusFor(n).fl}" style="width:80px"></label>`).join('')}
+  <label class="chk"><input id="s-h" type="checkbox" ${s.halfBonus?'checked':''}> Also halve pole/FL bonuses for drivers on 50%</label>
   <label>Ban at penalty points<input id="s-b" type="number" value="${s.ban}" style="width:90px"></label>
   <label>Series (comma separated)<input id="s-s" value="${s.series.join(',')}"></label>
   <button onclick="saveSet()">Save settings</button></div></div>`;
@@ -257,7 +265,8 @@ function sv(){localStorage.setItem('vws-hub-cfg',JSON.stringify(cfg))}
 function saveSet(){
   const p=$('#s-p').value.split(',').map(Number).filter(n=>!isNaN(n)),sr=$('#s-s').value.split(',').map(x=>x.trim()).filter(Boolean);
   if(!p.length||!sr.length)return msg('Add at least one points value and one series.',1);
-  db.set={pts:p,fl:+$('#s-f').value||0,ban:+$('#s-b').value||12,series:sr};
+  const bonus={};db.set.series.forEach((n,i)=>{const pe=$('#b-'+i+'-p'),fe=$('#b-'+i+'-f');bonus[n]={pole:pe?+pe.value||0:bonusFor(n).pole,fl:fe?+fe.value||0:bonusFor(n).fl}});
+  db.set={pts:p,fl:0,ban:+$('#s-b').value||12,series:sr,bonus,halfBonus:$('#s-h').checked};fixSet();
   sSer=aSer=draft.series=sr[0];save();msg('Settings saved. Standings recalculated.');R();
 }
 function dl(){
@@ -267,25 +276,29 @@ function dl(){
 function rest(f){
   if(!f)return;const fr=new FileReader();
   fr.onload=()=>{try{const o=JSON.parse(fr.result);if(!o.drivers||!o.results)throw 0;if(!confirm('Replace all current data with this backup?'))return;
-    db=Object.assign(DEF(),o);sSer=aSer=draft.series=db.set.series[0];save();msg('Backup restored.');R()}catch(e){msg("That file isn't a valid VWS backup.",1)}};
+    db=Object.assign(DEF(),o);fixSet();sSer=aSer=draft.series=db.set.series[0];save();msg('Backup restored.');R()}catch(e){msg("That file isn't a valid VWS backup.",1)}};
   fr.readAsText(f);
 }
 /* ---------- GitHub ---------- */
 const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
-const api=(m,b)=>fetch(`https://api.github.com/repos/${cfg.repo}/contents/data/owner-hub.json`+(m=='GET'?`?ref=${cfg.branch}&t=${Date.now()}`:''),{method:m,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
+const repoName=()=>String(cfg.repo||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');
+async function why(r){let m='';try{m=(await r.json()).message||''}catch(e){}
+  const h={401:'Token is invalid or expired.',403:'Token needs Contents: Read and write on this repo (or GitHub rate-limited you).',404:'GitHub cannot see this repo/branch with this token. Fine-grained tokens return 404 when the repo is not selected on the token.',409:'File changed on GitHub. Press Load from GitHub, then publish again.',422:'GitHub rejected the update (usually a stale file version). Try again.'}[r.status]||'';
+  return r.status+(m?' - '+m:'')+(h?'. '+h:'')}
+const api=(m,b)=>fetch(`https://api.github.com/repos/${repoName()}/contents/data/owner-hub.json`+(m=='GET'?`?ref=${cfg.branch}&t=${Date.now()}`:''),{method:m,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
 async function pull(){
   if(!cfg.token)return msg('Add your GitHub token in Backup & settings first.',1);
   try{const r=await api('GET');if(r.status==404)return msg('Nothing published yet. Use Publish to GitHub first.',1);
-    if(!r.ok)return msg('GitHub said no ('+r.status+'). Check the repo and token.',1);
-    const j=await r.json();db=Object.assign(DEF(),JSON.parse(b64d(j.content)));localStorage.setItem('vws-hub-db',JSON.stringify(db));
+    if(!r.ok)return msg('Load failed: '+await why(r),1);
+    const j=await r.json();db=Object.assign(DEF(),JSON.parse(b64d(j.content)));fixSet();localStorage.setItem('vws-hub-db',JSON.stringify(db));
     sSer=aSer=draft.series=db.set.series[0];$('#st').textContent='Loaded from GitHub';$('#st').className='ok';msg('Loaded from GitHub.');R()}
   catch(e){msg('Could not reach GitHub.',1)}
 }
 async function push(){
   if(!cfg.token)return msg('Add your GitHub token in Backup & settings first.',1);
-  try{let sha;const g=await api('GET');if(g.ok)sha=(await g.json()).sha;
+  try{let sha;const g=await api('GET');if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)return msg('Publish failed: '+await why(g),1);
     const r=await api('PUT',{message:'Owner hub update',content:b64e(JSON.stringify(db,null,2)),branch:cfg.branch,sha});
-    if(!r.ok)return msg('Publish failed ('+r.status+'). Check the repo, branch and token.',1);
+    if(!r.ok)return msg('Publish failed: '+await why(r),1);
     $('#st').textContent='Published to GitHub';$('#st').className='ok';msg('Published to GitHub.')}
   catch(e){msg('Could not reach GitHub.',1)}
 }
