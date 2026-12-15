@@ -1369,6 +1369,214 @@
           "half": false
         }
       ]
+    },
+    {
+      "id": "zkww5yt",
+      "series": "F2",
+      "round": "1",
+      "track": "Monza",
+      "rows": [
+        {
+          "pos": 1,
+          "driver": "Rox",
+          "team": "GlitchGP F2 Team",
+          "status": "OK",
+          "gap": "Leader",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 2,
+          "driver": "Nick",
+          "team": "GlitchGP F2 Team",
+          "status": "OK",
+          "gap": "+9.731",
+          "pole": true,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 3,
+          "driver": "yokes",
+          "team": "",
+          "status": "OK",
+          "gap": "+17.429",
+          "pole": false,
+          "fl": true,
+          "half": false
+        },
+        {
+          "pos": 4,
+          "driver": "Jardin (Da Igbo)",
+          "team": "Richard Mille LM Performance F2 Team",
+          "status": "OK",
+          "gap": "+38.732",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 5,
+          "driver": "Oli",
+          "team": "Elite Carbon Motorsports F2",
+          "status": "OK",
+          "gap": "+44.587",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 6,
+          "driver": "Dex",
+          "team": "Elite Carbon Motorsports F2",
+          "status": "OK",
+          "gap": "+51.963",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 7,
+          "driver": "AJ",
+          "team": "Lotus Ford Apex Racing F2",
+          "status": "OK",
+          "gap": "+54.508",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 8,
+          "driver": "Peters",
+          "team": "Tarigy's Motorsport F2 Team",
+          "status": "OK",
+          "gap": "+54.655 (5s Pen)",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 9,
+          "driver": "Mirū",
+          "team": "Team Sport Renault Formula Two Team",
+          "status": "OK",
+          "gap": "+62.477",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 10,
+          "driver": "Piko",
+          "team": "Richard Mille LM Performance F2 Team",
+          "status": "OK",
+          "gap": "+80.028",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 11,
+          "driver": "Ukkiett",
+          "team": "Carti Racing Association F2",
+          "status": "OK",
+          "gap": "+82.946 (5s Pen)",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 12,
+          "driver": "Bence",
+          "team": "HitechGP F2 Team",
+          "status": "OK",
+          "gap": "+97.248",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 13,
+          "driver": "Nath",
+          "team": "HitechGP F2 Team",
+          "status": "OK",
+          "gap": "+107.120 (5s Pen)",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 14,
+          "driver": "Kimi",
+          "team": "BWL Sim Racing F2 Team",
+          "status": "OK",
+          "gap": "+131.083 (5s Pen)",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 15,
+          "driver": "Lewis",
+          "team": "Vanguard Sabre Motorsport F2",
+          "status": "OK",
+          "gap": "+1 Lap (10s Pen)",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 16,
+          "driver": "AO",
+          "team": "BWL Sim Racing F2 Team",
+          "status": "OK",
+          "gap": "+1 Lap",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 17,
+          "driver": "Nahim",
+          "team": "Vanguard Sabre Motorsport F2",
+          "status": "OK",
+          "gap": "+2 Laps (5s Pen)",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 18,
+          "driver": "Gui",
+          "team": "Team Sport Renault Formula Two Team",
+          "status": "DNF",
+          "gap": "",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 19,
+          "driver": "Vettel",
+          "team": "Tarigy's Motorsport F2 Team",
+          "status": "DNF",
+          "gap": "",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 20,
+          "driver": "Gamrin",
+          "team": "Nissan Nismo F2",
+          "status": "DSQ",
+          "gap": "",
+          "pole": false,
+          "fl": false,
+          "half": false
+        }
+      ]
     }
   ],
   "adj": [],
