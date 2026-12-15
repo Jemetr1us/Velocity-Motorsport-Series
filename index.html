@@ -88,47 +88,33 @@
 <div class="modal" id="modal" aria-hidden="true"><div class="modal-box" id="modalBox"></div></div>
 <div id="vms-tool-dock" aria-label="VMS tools"></div>
 <script>
-
-/* Load all VMS data before starting the website. */
+/* Load current-season data before starting the website. */
 (async function () {
-  const loadJSON = async (file, fallback) => {
+  async function loadJSON(file, fallback) {
     try {
-      const response = await fetch(
-        'data/' + file + '?t=' + Date.now(),
-        { cache: 'no-store' }
-      );
-
-      if (!response.ok) {
-        throw new Error(file + ' returned ' + response.status);
-      }
-
+      const response = await fetch('data/' + file + '?t=' + Date.now(), {
+        cache: 'no-store'
+      });
+      if (!response.ok) throw new Error(file + ' returned ' + response.status);
       return await response.json();
     } catch (error) {
       console.error('VMS data loading error:', error);
       return fallback;
     }
-  };
+  }
 
-  const [lineups, newResults, standings] = await Promise.all([
+  const [lineups, newResults] = await Promise.all([
     loadJSON('lineups.json', {}),
-    loadJSON('new-results.json', []),
-    loadJSON('standings.json', {})
+    loadJSON('new-results.json', [])
   ]);
 
   window.VMS_LINEUPS = lineups;
-  window.VMS_NEW_RESULTS = Array.isArray(newResults)
-    ? newResults
-    : [];
+  window.VMS_NEW_RESULTS = Array.isArray(newResults) ? newResults : [];
 
-  window.VMS_STANDINGS =
-    standings && typeof standings === 'object' &&
-    !Array.isArray(standings)
-      ? standings
-      : {};
+  /* Season 1 standings stay in the archive; Season 2 starts from race results. */
+  window.VMS_STANDINGS = {};
 
-  if (!window.VMS_LINEUPS.f1 ||
-      !window.VMS_LINEUPS.f2 ||
-      !window.VMS_LINEUPS.f3) {
+  if (!lineups || !lineups.f1 || !lineups.f2 || !lineups.f3) {
     document.body.insertAdjacentHTML(
       'afterbegin',
       '<div style="padding:18px;color:white;background:#401515">' +
@@ -140,7 +126,7 @@
 
   const script = document.createElement('script');
   script.src = 'app.js?v=' + Date.now();
-  script.onerror = () => {
+  script.onerror = function () {
     document.body.insertAdjacentHTML(
       'afterbegin',
       '<div style="padding:18px;color:white;background:#401515">' +
@@ -148,11 +134,9 @@
       '</div>'
     );
   };
-
   document.body.appendChild(script);
 })();
 </script>
-  
 <script src="firebase-config.js"></script>
 <script src="transfers.js?v=4" defer></script>
 </body></html>

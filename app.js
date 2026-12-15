@@ -273,7 +273,9 @@ if (SEASON_CLEARED) {
 (function applyNewResults(){
   const list=window.VMS_NEW_RESULTS; if(!Array.isArray(list)) return;
   list.forEach(e=>{
-    const s=e&&e.series, race=real.find(r=>r.rnd===String(e&&e.rnd));
+    const s=e&&e.series;
+    const rnd=String(e&&e.rnd||'').replace(/^0+/, '')||'0';
+    const race=real.find(r=>(String(r.rnd).replace(/^0+/, '')||'0')===rnd);
     if(!SERIES.includes(s)||!race||!Array.isArray(e.rows)||(!e.delete&&!e.rows.length)) return;
     const key=rkey(race,s);
     let replaced=false;
