@@ -985,7 +985,15 @@ const S1_CHAMPS=[
   {series:'f3',kind:"World Constructors' Champion",name:'LMP',team:'Constructors',color:'#a78bfa',tm:1}
 ];
 if(SEASON_CLEARED){
-  Object.keys(D.results).forEach(k=>delete D.results[k]);
+  const publishedKeys = new Set(
+    (window.VMS_NEW_RESULTS || [])
+      .filter(e => e && !e.delete && (!D.results[`${String(e.rnd).padStart(2,'0')}-${e.series}`] || e.replace))
+      .map(e => `${String(e.rnd).padStart(2,'0')}-${e.series}`)
+  );
+
+  Object.keys(D.results).forEach(k => {
+    if (!publishedKeys.has(k)) delete D.results[k];
+  });
   ['f1','f2','f3'].forEach(k=>{
     const teams=(D.info[k]||[]), drivers=[], cons=[];
     teams.forEach(t=>{
