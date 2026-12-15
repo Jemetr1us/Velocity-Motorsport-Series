@@ -131,7 +131,9 @@ function Tres(){
   <div class="card"><h2>3. Saved results</h2><div class="tw"><table><tr><th>Series</th><th>Round</th><th>Track</th><th>Drivers</th><th>Points</th><th></th></tr>
   ${db.results.map(r=>`<tr><td>${esc(r.series)}</td><td>${esc(r.round)}</td><td>${esc(r.track)}</td><td>${r.rows.length}</td><td>${r.half?'All 50%':(r.rows.filter(x=>x.half).length?r.rows.filter(x=>x.half).length+' at 50%':'Full')}</td>
   <td><button class="g" onclick="editRace('${r.id}')">Edit</button> <button class="x" onclick="delRace('${r.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="mu">No races saved yet.</td></tr>'}
-  </table></div></div>`;
+  </table></div>
+  <div class="row" style="margin-top:12px"><button onclick="pubSite()">Publish results to website</button></div>
+  <p class="mu" style="margin:8px 0 0">Sends every saved race to the public Results and Standings pages. Round must be the site's round number (e.g. 15). Publishing to GitHub above only saves the hub's own data, which the site does not read.</p></div>`;
 }
 function dr(i,k,v){draft.rows[i][k]=v;if(k=='driver'){const d=drv(v);if(d&&d.team)draft.rows[i].team=d.team}R()}
 const dlist=()=>db.drivers.filter(d=>!d.series||d.series==draft.series);
@@ -302,6 +304,36 @@ async function push(){
     const r=await api('PUT',{message:'Owner hub update',content:b64e(JSON.stringify(db,null,2)),branch:cfg.branch,sha});
     if(!r.ok)return msg('Publish failed: '+await why(r),1);
     $('#st').textContent='Published to GitHub';$('#st').className='ok';msg('Published to GitHub.')}
+  catch(e){msg('Could not reach GitHub.',1)}
+}
+/* ---- publish saved races to the public site (data/new-results.json, same format add-result.html uses) ---- */
+const apiAt=(m,path,b)=>fetch(`https://api.github.com/repos/${repoName()}/contents/${path}`+(m=='GET'?`?ref=${cfg.branch}&t=${Date.now()}`:''),{method:m,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
+function siteEntry(race){
+  const rows=race.rows.filter(r=>r.driver).slice().sort((a,b)=>a.pos-b.pos).map(r=>{
+    const half=!!(r.half||race.half),o={pos:r.pos,name:r.driver,team:r.team||'',pts:pts(r,half,race.series)};
+    if(r.fl)o.fl=true;if(r.pole)o.pole=true;if(half)o.half=true;
+    if(r.gap)o.gap=r.gap;
+    if(r.status&&r.status!='OK'){o.status=r.status;o.note=r.status}
+    return o});
+  const e={series:String(race.series).toLowerCase(),rnd:String(race.round).trim(),rows,replace:true};
+  if(rows.length&&rows.every(x=>x.half))e.half=true;
+  return e}
+async function pubSite(){
+  if(!cfg.token)return msg('Add your GitHub token in Backup & settings first.',1);
+  const bad=db.results.filter(r=>!/^\d+$/.test(String(r.round).trim()));
+  if(bad.length)return msg('Round must be the site round number (like 15) for: '+bad.map(r=>r.series+' "'+r.round+'"').join(', ')+'. Edit those races first.',1);
+  if(!db.results.length)return msg('No saved races to publish.',1);
+  const P='data/new-results.json';
+  try{
+    let sha,list=[];const g=await apiAt('GET',P);
+    if(g.ok){const j=await g.json();sha=j.sha;try{list=JSON.parse(b64d(j.content));if(!Array.isArray(list))list=[]}catch(e){return msg('data/new-results.json on GitHub is not valid JSON, so I left it alone.',1)}}
+    else if(g.status!==404)return msg('Website publish failed: '+await why(g),1);
+    db.results.forEach(race=>{const e=siteEntry(race);if(!e.rows.length)return;
+      const i=list.findIndex(x=>x.series===e.series&&String(x.rnd)===e.rnd);if(i>=0)list[i]=e;else list.push(e)});
+    list.sort((a,b)=>(+a.rnd-+b.rnd)||String(a.series).localeCompare(b.series));
+    const r=await apiAt('PUT',P,{message:'Owner hub: publish results to site',content:b64e(JSON.stringify(list,null,2)+'\n'),branch:cfg.branch,sha});
+    if(!r.ok)return msg('Website publish failed: '+await why(r),1);
+    msg('Results sent to the website. It updates in a minute or two (hard refresh if you do not see them).')}
   catch(e){msg('Could not reach GitHub.',1)}
 }
 let dfiles=[];
