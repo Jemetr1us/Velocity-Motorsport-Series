@@ -69,246 +69,7 @@ const F1_STANDINGS = {
   ]
 };
 
-const F1_RESULTS = {
-  '01-f1': [
-    {pos:1, name:'Michael', team:'Mercedes-AMG', pts:26, fl:false, pole:false, note:'Retired from championship — pts count for WCC only'},
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:26, fl:false, pole:true, note:'50% rule Art. B.4.2'},
-    {pos:2, name:'Douzy', team:'Richard Mille LM Motorsport F1', pts:20, fl:true, pole:false, note:''},
-    {pos:3, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'Joshua', team:'Renault Sport Formula 1 Team', pts:13, fl:false, pole:false, note:''},
-    {pos:5, name:'Ageftyg2', team:'Vodafone McLaren', pts:11, fl:false, pole:false, note:''},
-    {pos:6, name:'Dovantae', team:'Aero Apex Racing', pts:9, fl:false, pole:false, note:''},
-    {pos:7, name:'Vitality', team:'Scuderia Ferrari', pts:7, fl:false, pole:false, note:''},
-    {pos:8, name:'Nath II', team:'GlitchGP F1 Team', pts:5, fl:false, pole:false, note:''},
-    {pos:9, name:'theo', team:'GlitchGP F1 Team', pts:3, fl:false, pole:false, note:''},
-    {pos:10, name:'Lewis', team:'Sahara Force India F1 Team', pts:2, fl:false, pole:false, note:''},
-    {pos:11, name:'Alpha', team:'Mercedes-AMG', pts:1, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'Lightening', team:'Red Bull Racing', pts:1, fl:false, pole:false, note:'DNF'},
-    {pos:13, name:'Juan', team:'Vanguard Sabre Motorsport', pts:1, fl:false, pole:false, note:'DNF'},
-    {pos:14, name:'Alex', team:'Aero Apex Racing', pts:1, fl:false, pole:false, note:'DNF (Reserve)'},
-    {pos:15, name:'Zemmer', team:'Renault Sport Formula 1 Team', pts:1, fl:false, pole:false, note:'DNF'},
-    {pos:16, name:'Elijah', team:'Hertz Porsche', pts:1, fl:false, pole:false, note:'DNS'}
-  ],
-  '02-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:25, fl:false, pole:false, note:''},
-    {pos:2, name:'Douzy', team:'Richard Mille LM Motorsport F1', pts:19, fl:true, pole:false, note:''},
-    {pos:3, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:15, fl:false, pole:false, note:''},
-    {pos:4, name:'Joshua', team:'Renault Sport Formula 1 Team', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Dovantae', team:'Aero Apex Racing', pts:10, fl:false, pole:false, note:''},
-    {pos:6, name:'Nath II', team:'GlitchGP F1 Team', pts:8, fl:false, pole:false, note:'DNF'},
-    {pos:7, name:'Sunrise', team:'Hertz Porsche', pts:6, fl:false, pole:false, note:''},
-    {pos:8, name:'Ageftyg2', team:'Vodafone McLaren', pts:0, fl:false, pole:false, note:''},
-    {pos:9, name:'Jeffz', team:'Sahara Force India F1 Team', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:10, name:'Elijah', team:'Hertz Porsche', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:11, name:'yktomms the sequel', team:'Aero Apex Racing', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'Vitality', team:'Scuderia Ferrari', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:13, name:'Lewis', team:'Sahara Force India F1 Team', pts:0, fl:false, pole:false, note:'DNF'}
-  ],
-  '03-f1': [
-    {pos:1, name:'Douzy', team:'Richard Mille LM Motorsport F1', pts:25, fl:false, pole:false, note:''},
-    {pos:2, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Jamie', team:'Renault Sport Formula 1 Team', pts:16, fl:true, pole:false, note:'New Renault Sport Formula 1 Team MD1 (TBC)'},
-    {pos:4, name:'Sunrise', team:'Hertz Porsche', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Dovantae', team:'Aero Apex Racing', pts:10, fl:false, pole:false, note:''},
-    {pos:6, name:'yktomms the sequel', team:'Aero Apex Racing', pts:8, fl:false, pole:false, note:''}
-  ],
-  '04-f1': [
-    {pos:1, name:'Jamie', team:'Renault Sport Formula 1 Team', pts:26, fl:false, pole:false, note:''},
-    {pos:2, name:'Douzy', team:'Richard Mille LM Motorsport F1', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:15, fl:false, pole:false, note:''},
-    {pos:4, name:'Noel', team:'Mercedes-AMG', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Vitality', team:'Scuderia Ferrari', pts:10, fl:false, pole:false, note:''},
-    {pos:6, name:'Dovantae', team:'Aero Apex Racing', pts:8, fl:false, pole:false, note:''},
-    {pos:7, name:'John', team:'Hertz Porsche', pts:6, fl:false, pole:false, note:''},
-    {pos:8, name:'Sunrise', team:'Hertz Porsche', pts:4, fl:false, pole:false, note:''},
-    {pos:9, name:'Daih', team:'Vanguard Sabre Motorsport', pts:2, fl:false, pole:false, note:''},
-    {pos:10, name:'Gabi', team:'Vodafone McLaren', pts:1, fl:false, pole:false, note:''},
-    {pos:11, name:'yktomms the sequel', team:'Aero Apex Racing', pts:0, fl:false, pole:false, note:''}
-  ],
-  '05-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:26, fl:true, pole:true, note:''},
-    {pos:2, name:'Jamie', team:'Isreal Racing Point', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Noel', team:'Mercedes-AMG', pts:15, fl:false, pole:false, note:''},
-    {pos:4, name:'Douzy', team:'Richard Mille LM Motorsport F1', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Noah', team:'Chonkebee Racing F1', pts:10, fl:false, pole:false, note:''},
-    {pos:6, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:8, fl:false, pole:false, note:''},
-    {pos:7, name:'Tenbreakes', team:'Aero Apex Racing', pts:6, fl:false, pole:false, note:''},
-    {pos:8, name:'John', team:'Hertz Porsche', pts:4, fl:false, pole:false, note:''},
-    {pos:8, name:'Gabi', team:'Vodafone McLaren', pts:2, fl:false, pole:false, note:''},
-    {pos:10, name:'Albanana', team:'Chonkebee Racing F1', pts:1, fl:false, pole:false, note:''},
-    {pos:11, name:'SoulX', team:'Vodafone McLaren', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'Milan', team:'Cassien Motorsport', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:13, name:'RMA', team:'Scuderia Ferrari', pts:0, fl:false, pole:false, note:'DNF'}
-  ],
-  '06-f1': [
-    {pos:1, name:'Noel', team:'Mercedes-AMG', pts:25, fl:false, pole:false, note:''},
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:25, fl:false, pole:false, note:'50% Rule'},
-    {pos:2, name:'Jamie', team:'Isreal Racing Point', pts:18, fl:true, pole:false, note:''},
-    {pos:3, name:'Joshua', team:'Isreal Racing Point', pts:15, fl:false, pole:true, note:''},
-    {pos:4, name:'Tenbreakes', team:'Aero Apex Racing', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Ageftyg2', team:'Vodafone McLaren', pts:10, fl:false, pole:false, note:''},
-    {pos:6, name:'Infinity', team:'Scuderia Ferrari', pts:8, fl:false, pole:false, note:''},
-    {pos:7, name:'Theo', team:'Monster Energy Performance', pts:6, fl:false, pole:false, note:''},
-    {pos:8, name:'Douzy', team:'Richard Mille LM Motorsports F1', pts:4, fl:false, pole:false, note:''},
-    {pos:9, name:'Lory', team:'Richard Mille LM Motorsports F1', pts:0, fl:false, pole:false, note:'DSQ'},
-    {pos:10, name:'Daih', team:'Monster Cadillac F1', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:11, name:'Lewis', team:'Cassien Motorsport', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'Noah', team:'Chonkebee Racing F1', pts:0, fl:false, pole:false, note:'DNF'}
-  ],
-  '07-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:26, fl:true, pole:true, note:''},
-    {pos:2, name:'Jamie', team:'Isreal Racing Point', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Noel', team:'Mercedes-AMG', pts:15, fl:false, pole:false, note:''},
-    {pos:4, name:'Lory', team:'Richard Mille LM Motorsports F1', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Daih', team:'Monster Cadillac F1', pts:10, fl:false, pole:false, note:''},
-    {pos:6, name:'Tenbreakes', team:'Aero Apex Racing', pts:8, fl:false, pole:false, note:''},
-    {pos:7, name:'Ageftyg2', team:'Vodafone McLaren', pts:0, fl:false, pole:false, note:'DSQ'},
-    {pos:8, name:'Joshua', team:'Isreal Racing Point', pts:0, fl:false, pole:false, note:'DSQ'},
-    {pos:9, name:'Clamzyro', team:'Chonkebee Racing F1', pts:0, fl:false, pole:false, note:'DSQ'},
-    {pos:10, name:'Dovantae', team:'Aero Apex Racing', pts:0, fl:false, pole:false, note:'DNS'},
-    {pos:11, name:'Luddster', team:'Hertz Porsche', pts:0, fl:false, pole:false, note:'DNS'},
-    {pos:12, name:'Whapples', team:'Chonkebee Racing F1', pts:0, fl:false, pole:false, note:'DNS'}
-  ],
-  '08-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:26, fl:true, pole:true, note:''},
-    {pos:2, name:'Douzy', team:'Richard Mille LM Motorsport F1', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Skirmis', team:'Richard Mille LM Motorsport F1', pts:15, fl:false, pole:false, note:''},
-    {pos:4, name:'Daih', team:'Monster Cadillac F1', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Tenbreakes', team:'Aero Apex Racing', pts:10, fl:false, pole:false, note:''},
-    {pos:6, name:'Theo', team:'Monster Energy Performance', pts:8, fl:false, pole:false, note:''},
-    {pos:8, name:'Lewis', team:'Cassien Motorsport', pts:6, fl:false, pole:false, note:'DSQ'},
-    {pos:9, name:'Sam', team:'Cassien Motorsport', pts:4, fl:false, pole:false, note:'DSQ'},
-    {pos:10, name:'Vitality', team:'Scuderia Ferrari', pts:2, fl:false, pole:false, note:'DNS'},
-    {pos:11, name:'Alpha', team:'Mercedes-AMG', pts:0, fl:false, pole:false, note:'Mechanical Failure'},
-    {pos:12, name:'Chester', team:'Aero Apex Racing', pts:0, fl:false, pole:false, note:'DNS'}
-  ],
-  '09-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:25, fl:false, pole:false, note:'Leader'},
-    {pos:2, name:'Ageftyg2', team:'Scuderia Ferrari', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Sly', team:'Sahara Force India F1 Team', pts:15, fl:false, pole:false, note:''},
-    {pos:4, name:'Sckibles', team:'GlitchGP F1 Team', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Tenbreakes', team:'Vanguard Sabre Motorsport', pts:10, fl:false, pole:false, note:''},
-    {pos:6, name:'Lewis', team:'Vanguard Sabre Motorsport', pts:8, fl:false, pole:false, note:'+1 Lap'},
-    {pos:7, name:'Noel', team:'Mercedes-AMG', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:8, name:'Sun_Rise', team:'Hertz Porsche', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:9, name:'Sam', team:'Sahara Force India F1 Team', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:10, name:'Nath II', team:'Mercedes-AMG', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:11, name:'Hakeman', team:'TBC', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'Jamie', team:'Richard Mille LM Motorsport F1', pts:0, fl:false, pole:false, note:'DSQ'},
-    {pos:13, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:0, fl:false, pole:false, note:'DSQ'}
-  ],
-  '10-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:26, fl:true, pole:false, note:'Leader (5s Pen) · Fastest Lap 1:06.566'},
-    {pos:2, name:'Jamie', team:'Richard Mille LM Motorsport F1', pts:18, fl:false, pole:false, note:'5s Penalty'},
-    {pos:3, name:'Sly', team:'Sahara Force India F1 Team', pts:15, fl:false, pole:false, note:'5s Penalty'},
-    {pos:4, name:'Unironically', team:'Mercedes-AMG', pts:12, fl:false, pole:false, note:''},
-    {pos:5, name:'Karazu Arin', team:'Aero Apex Racing', pts:10, fl:false, pole:false, note:'5s Penalty'},
-    {pos:6, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:8, fl:false, pole:false, note:'10s Penalty'},
-    {pos:7, name:'Nath II', team:'Mercedes-AMG', pts:6, fl:false, pole:false, note:''},
-    {pos:8, name:'Rats', team:'Oracle Red Bull Racing F1', pts:4, fl:false, pole:false, note:'10s Penalty'},
-    {pos:9, name:'Bence', team:'GlitchGP F1 Team', pts:2, fl:false, pole:false, note:''},
-    {pos:10, name:'Sam', team:'Sahara Force India F1 Team', pts:1, fl:false, pole:false, note:'15s Penalty'},
-    {pos:11, name:'GreenShinobi', team:'Renault Sport Formula 1 Team', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'Ageftyg2', team:'Scuderia Ferrari', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:13, name:'Yokesecapo', team:'GlitchGP F1 Team', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:14, name:'Octi', team:'Oracle Red Bull Racing F1', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:15, name:'Igorexe', team:'Hertz Porsche', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:16, name:'Lewis', team:'Vanguard Sabre Motorsport', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:17, name:'Amin', team:'Renault Sport Formula 1 Team', pts:0, fl:false, pole:false, note:'DSQ'}
-  ],
-  '11-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:26, fl:true, pole:false, note:'Leader'},
-    {pos:2, name:'Jamie', team:'Richard Mille LM Motorsport F1', pts:18, fl:false, pole:true, note:'+16.799'},
-    {pos:3, name:'GreenShinobi', team:'Renault Sports Formula 1 Team', pts:15, fl:false, pole:false, note:'+28.000'},
-    {pos:4, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:12, fl:false, pole:false, note:'+47.914'},
-    {pos:5, name:'gkf', team:'Vodafone McLaren', pts:10, fl:false, pole:false, note:'+63.014'},
-    {pos:6, name:'Karazu Arin', team:'Aero Apex Racing', pts:8, fl:false, pole:false, note:'+75.315 (20s Penalty)'},
-    {pos:7, name:'Yokesecapo', team:'GlitchGP F1 Team', pts:6, fl:false, pole:false, note:'+1 Lap'},
-    {pos:8, name:'Unironically', team:'Mercedes-AMG', pts:4, fl:false, pole:false, note:'+1 Lap'},
-    {pos:9, name:'Ageftyg2', team:'Scuderia Ferrari', pts:2, fl:false, pole:false, note:'+1 Lap'},
-    {pos:10, name:'Theo', team:'Vodafone McLaren', pts:1, fl:false, pole:false, note:'+1 Lap'},
-    {pos:11, name:'Vein Blong', team:'Sahara Force India F1 Team', pts:0, fl:false, pole:false, note:'+2 Laps'},
-    {pos:12, name:'Bence', team:'Glitch GP F1 Team', pts:0, fl:false, pole:false, note:'+2 Laps'},
-    {pos:13, name:'Waffle', team:'Vanguard Sabre Motorsports', pts:0, fl:false, pole:false, note:'+2 Laps'},
-    {pos:14, name:'Sly', team:'Sahara Force India F1 Team', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:15, name:'Joshua', team:'Aero Apex Racing', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:16, name:'Nath II', team:'Mercedes-AMG', pts:0, fl:false, pole:false, note:'DNF (Ragequit cuz of CC Slowdown)'},
-    {pos:17, name:'Rats', team:'Red Bull Racing F1 Team', pts:0, fl:false, pole:false, note:'DNF'}
-  ],
-  '12-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:25, fl:false, pole:false, note:'Leader'},
-    {pos:2, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:19, fl:true, pole:false, note:'+4.467'},
-    {pos:3, name:'Sly', team:'Sahara Force India F1 Team', pts:15, fl:false, pole:true, note:'+39.149'},
-    {pos:4, name:'Amin', team:'Renault Sports Formula 1 Team', pts:12, fl:false, pole:false, note:'+68.452'},
-    {pos:5, name:'Karazu Arin', team:'Aero Apex Racing', pts:10, fl:false, pole:false, note:'+84.630'},
-    {pos:6, name:'gkf', team:'Vodafone McLaren', pts:8, fl:false, pole:false, note:'+94.913'},
-    {pos:7, name:'Bence', team:'GlitchGP F1 Team', pts:6, fl:false, pole:false, note:'+1 Lap'},
-    {pos:8, name:'Peters', team:'Richard Mille LM Motorsport F1', pts:4, fl:false, pole:false, note:'+2 Laps'},
-    {pos:9, name:'Yuki', team:'GlitchGP F1 Team', pts:2, fl:false, pole:false, note:'+2 Laps'},
-    {pos:10, name:'Infinity', team:'Aero Apex Racing', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:11, name:'Maldonado', team:'Red Bull Racing F1 Team', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'Vein Blong', team:'Sahara Force India F1 Team', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:13, name:'Vitality', team:'Scuderia Ferrari', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'Leo', team:'Mercedes-AMG', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:13, name:'Waffle', team:'Vanguard Sabre Motorsports', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:14, name:'Octi', team:'Red Bull Racing F1 Team', pts:0, fl:false, pole:false, note:'DNF'}
-  ],
-  '13-f1': [
-    {pos:1, name:'Nick', team:'Scuderia Ferrari', pts:26, fl:true, pole:false, note:'Leader · Fastest Lap'},
-    {pos:2, name:'yokesecapo', team:'GlitchGP F1 Team', pts:18, fl:false, pole:false, note:'+33.868 (10s Pen)'},
-    {pos:3, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:15, fl:false, pole:false, note:'+50.206 (10s Pen)'},
-    {pos:4, name:'ShadowRex', team:'Tarigy\'s Motorsport Team F1', pts:12, fl:false, pole:false, note:'+66.723 (30s Pen)'},
-    {pos:5, name:'theo', team:'Vodafone McLaren', pts:10, fl:false, pole:false, note:'+74.701'},
-    {pos:6, name:'SCKIBLES', team:'GlitchGP F1 Team', pts:8, fl:false, pole:false, note:'+1 Lap'},
-    {pos:7, name:'Karazu Arin', team:'Aero Apex Racing', pts:6, fl:false, pole:false, note:'+1 Lap (20s Pen)'},
-    {pos:8, name:'Vitality', team:'Scuderia Ferrari', pts:4, fl:false, pole:false, note:'+1 Lap'},
-    {pos:9, name:'gkf', team:'Vodafone McLaren', pts:2, fl:false, pole:false, note:'+2 Laps'},
-    {pos:10, name:'Emirovic', team:'Mercedes-AMG', pts:1, fl:false, pole:false, note:'+2 Laps (15s Pen)'},
-    {pos:11, name:'Unironically', team:'Mercedes-AMG', pts:0, fl:false, pole:false, note:'+4 Laps'},
-    {pos:12, name:'Octi', team:'Tarigy\'s Motorsport Team F1', pts:0, fl:false, pole:false, note:'DNF'}
-  ],
-  '14-f1': [
-    {pos:1, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:26, fl:true, pole:false, gap:'Leader', note:'Fastest Lap'},
-    {pos:2, name:'Unironically', team:'Mercedes-AMG', pts:18, fl:false, pole:false, gap:'+2.298', note:''},
-    {pos:3, name:'gkf', team:'Vodafone McLaren', pts:15, fl:false, pole:false, gap:'+3.085', note:''},
-    {pos:4, name:'ShadowRex', team:'Tarigy\'s Motorsport Team F1', pts:12, fl:false, pole:false, gap:'+5.014', note:''},
-    {pos:5, name:'syxe', team:'GlitchGP F1 Team', pts:10, fl:false, pole:false, gap:'+5.266', note:''},
-    {pos:6, name:'Peters', team:'Richard Mille LM Motorsport F1', pts:8, fl:false, pole:false, gap:'+5.774', note:''},
-    {pos:7, name:'Maldonado', team:'Tarigy\'s Motorsport Team F1', pts:6, fl:false, pole:false, gap:'+8.064', note:''},
-    {pos:8, name:'Nath', team:'Vanguard Sabre Motorsport', pts:4, fl:false, pole:false, gap:'+8.250', note:''},
-    {pos:9, name:'Emirovic', team:'Mercedes-AMG', pts:2, fl:false, pole:false, gap:'+14.864', note:''},
-    {pos:10, name:'Vitality', team:'Scuderia Ferrari', pts:1, fl:false, pole:false, gap:'+17.067', note:''},
-    {pos:11, name:'Amin', team:'Renault Sport Formula 1 Team', pts:0, fl:false, pole:false, gap:'+22.147', note:''},
-    {pos:12, name:'Igorexe', team:'Hertz Porsche', pts:0, fl:false, pole:false, gap:'+23.513', note:''},
-    {pos:13, name:'Luddster', team:'Hertz Porsche', pts:0, fl:false, pole:false, gap:'+24.446', note:''},
-    {pos:14, name:'theo', team:'Vodafone McLaren', pts:0, fl:false, pole:false, gap:'+51.148', note:''},
-    {pos:15, name:'Waffle', team:'Vanguard Sabre Motorsport', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:16, name:'El_krazy', team:'GlitchGP F1 Team', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:17, name:'Sly', team:'BMW Sauber F1 Team', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'}
-  ],
-  '15-f1': [
-    {pos:1, name:'Lory', team:'Richard Mille LM Motorsport F1', pts:25, fl:false, pole:false, gap:'Leader', note:''},
-    {pos:2, name:'Nick', team:'Scuderia Ferrari', pts:19, fl:true, pole:false, gap:'+0.917', note:'Fastest Lap'},
-    {pos:3, name:'Rox', team:'Renault Sport Formula 1 Team', pts:15, fl:false, pole:false, gap:'+6.149', note:''},
-    {pos:4, name:'yokesecapo', team:'Scuderia Ferrari', pts:12, fl:false, pole:false, gap:'+9.767', note:''},
-    {pos:5, name:'Diego', team:'Sahara Force India F1 Team', pts:10, fl:false, pole:false, gap:'+11.283', note:''},
-    {pos:6, name:'gkf', team:'Vodafone McLaren', pts:8, fl:false, pole:false, gap:'+15.350', note:''},
-    {pos:7, name:'Unironically', team:'Mercedes-AMG', pts:6, fl:false, pole:false, gap:'+17.916', note:''},
-    {pos:8, name:'ShadowRex', team:'Tarigy\'s Motorsport Team F1', pts:4, fl:false, pole:false, gap:'+19.066', note:''},
-    {pos:9, name:'Batwert', team:'Renault Sport Formula 1 Team', pts:2, fl:false, pole:false, gap:'+19.599', note:''},
-    {pos:10, name:'Peters', team:'Richard Mille LM Motorsport F1', pts:1, fl:false, pole:false, gap:'+21.582', note:''},
-    {pos:11, name:'Sly', team:'Sahara Force India F1 Team', pts:0, fl:false, pole:false, gap:'+23.491', note:''},
-    {pos:12, name:'Joshua', team:'Aero Apex Racing', pts:0, fl:false, pole:false, gap:'+25.632', note:''},
-    {pos:13, name:'Igorexe', team:'Hertz Porsche', pts:0, fl:false, pole:false, gap:'+33.448', note:''},
-    {pos:14, name:'Emirovic', team:'Mercedes-AMG', pts:0, fl:false, pole:false, gap:'+37.965', note:''},
-    {pos:15, name:'EL_KRAZY', team:'GlitchGP F1 Team', pts:0, fl:false, pole:false, gap:'+63.164', note:''},
-    {pos:16, name:'luddster', team:'Hertz Porsche', pts:0, fl:false, pole:false, gap:'', note:'DNF'},
-    {pos:17, name:'Waffle', team:'Vanguard Sabre Motorsport', pts:0, fl:false, pole:false, gap:'', note:'DNF'},
-    {pos:18, name:'Nath', team:'Vanguard Sabre Motorsport', pts:0, fl:false, pole:false, gap:'', note:'DNF'},
-    {pos:19, name:'Infinity', team:'Aero Apex Racing', pts:0, fl:false, pole:false, gap:'', note:'DNF'},
-    {pos:20, name:'Theo', team:'Vodafone McLaren', pts:0, fl:false, pole:false, gap:'', note:'DSQ'}
-  ]
-};
+
 
 // ================= F2 =================
 const F2_LINEUPS = window.VMS_LINEUPS.f2;
@@ -361,175 +122,7 @@ const F2_STANDINGS = {
   ]
 };
 
-const F2_RESULTS = {
-  '02-f2': [
-    {pos:1, name:'Gamrin', team:'LM Performance F2', pts:23, fl:false, pole:true, note:''},
-    {pos:2, name:'Skirmis', team:'LM Performance F2', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Style', team:'Renault Sport Formula 1 Team', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'Crocs', team:'Acura Team Penske', pts:14, fl:false, pole:false, note:''},
-    {pos:5, name:'Igorexe', team:'Acura Team Penske', pts:12, fl:false, pole:false, note:''},
-    {pos:6, name:'Gasly', team:'AF Corsa', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'Nahim', team:'Renault Sport Formula 1 Team', pts:8, fl:false, pole:false, note:''},
-    {pos:8, name:'Batman', team:'Night Reapers X', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:9, name:'Alistair', team:'Campos Racing F2', pts:0, fl:false, pole:false, note:'DNF'}
-  ],
-  '03-f2': [
-    {pos:1, name:'Skirmis', team:'LM Performance F2', pts:20, fl:false, pole:true, note:'Leader'},
-    {pos:2, name:'Gamrin', team:'LM Performance F2', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Neon', team:'Renault Sport Formula 1 Team', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'Batman', team:'Night Reapers X', pts:15, fl:true, pole:false, note:'Fastest Lap'},
-    {pos:5, name:'Crocs', team:'Acura Team Penske', pts:12, fl:false, pole:false, note:''}
-  ],
-  '04-f2': [
-    {pos:1, name:'Gamrin', team:'LM Performance F2', pts:22, fl:false, pole:true, gap:'', note:''},
-    {pos:2, name:'Skirmis', team:'LM Performance F2', pts:19, fl:false, pole:false, gap:'', note:''},
-    {pos:3, name:'neon', team:'Renault Sport Formula 1 Team', pts:16, fl:false, pole:false, gap:'', note:''},
-    {pos:4, name:'Jandosak', team:'Carti Racing Association', pts:14, fl:false, pole:false, gap:'', note:''},
-    {pos:5, name:'Ash', team:'Aero Apex Racing F2', pts:12, fl:false, pole:false, gap:'', note:''},
-    {pos:6, name:'ZAYN', team:'AF Corsa', pts:10, fl:false, pole:false, gap:'', note:''},
-    {pos:7, name:'Nahim', team:'Renault Sport Formula 1 Team', pts:0, fl:false, pole:false, gap:'', note:''},
-    {pos:8, name:'Alistair', team:'Campos Racing F2', pts:0, fl:false, pole:false, gap:'', note:''},
-    {pos:9, name:'Batman', team:'Night Reapers X', pts:0, fl:false, pole:false, gap:'', note:''}
-  ],
-  '05-f2': [
-    {pos:1, name:'Zach', team:'Aero Apex Racing F2', pts:20, fl:false, pole:false, note:''},
-    {pos:2, name:'Skirmis', team:'LM Performance F2', pts:21, fl:false, pole:false, note:''},
-    {pos:3, name:'Gamrin', team:'LM Performance F2', pts:16, fl:false, pole:false, note:''},
-    {pos:3, name:'neon', team:'Isreal Racing Point', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'Crocs', team:'Acura Team Penske', pts:14, fl:false, pole:false, note:''},
-    {pos:5, name:'Vittorioso', team:'Cassien Motorsports F2', pts:12, fl:false, pole:false, note:''},
-    {pos:6, name:'Zaphira', team:'Isreal Racing Point', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'Lewis Hamilton', team:'Vanguard Sabre Motorsports', pts:8, fl:false, pole:false, note:''},
-    {pos:8, name:'Ash', team:'Aero Apex Racing F2', pts:6, fl:false, pole:false, note:''},
-    {pos:9, name:'Jandosak', team:'Carti Racing Association', pts:4, fl:false, pole:false, note:''},
-    {pos:10, name:'Batman', team:'Night Reapers X', pts:2, fl:false, pole:false, note:''},
-    {pos:11, name:'Gasly', team:'AF Corsa', pts:0, fl:false, pole:false, note:''}
-  ],
-  '06-f2': [
-    {pos:1, name:'Skirmis', team:'LM Performance F2', pts:22, fl:true, pole:false, note:''},
-    {pos:2, name:'Gamrin', team:'LM Performance F2', pts:19, fl:false, pole:true, note:''},
-    {pos:3, name:'Neon', team:'Isreal Racing Point', pts:16, fl:false, pole:false, note:''},
-    {pos:3, name:'Zaphira', team:'Isreal Racing Point', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'gabriel', team:'Vanguard Sabre Motorsports', pts:14, fl:false, pole:false, note:''},
-    {pos:5, name:'Crocs', team:'Acura Team Penske', pts:12, fl:false, pole:false, note:''},
-    {pos:6, name:'Alien', team:'AF Corsa', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'Igorexe', team:'Acura Team Penske', pts:8, fl:false, pole:false, note:''},
-    {pos:8, name:'Fandrs', team:'PREMA Fast Line Racing', pts:6, fl:false, pole:false, note:''},
-    {pos:9, name:'Lewis Hamilton', team:'Vanguard Sabre Motorsports', pts:4, fl:false, pole:false, note:''},
-    {pos:10, name:'ZAYN', team:'AF Corsa', pts:2, fl:false, pole:false, note:''},
-    {pos:11, name:'Vittorioso', team:'Cassien Motorsports F2', pts:0, fl:false, pole:false, note:''},
-    {pos:12, name:'Yuki', team:'PREMA Fast Line Racing', pts:0, fl:false, pole:false, note:''},
-    {pos:13, name:'AObro13', team:'Carti Racing Association', pts:0, fl:false, pole:false, note:''},
-    {pos:14, name:'Ash', team:'Aero Apex Racing F2', pts:0, fl:false, pole:false, note:''}
-  ],
-  '07-f2': [
-    {pos:1, name:'Gamrin', team:'LM Performance F2', pts:21, fl:0, pole:1, note:'Leader · Under Investigation'},
-    {pos:2, name:'Skirmis', team:'LM Performance F2', pts:18, fl:0, pole:0, note:'+13.049'},
-    {pos:3, name:'Alien', team:'AF Corsa', pts:18, fl:1, pole:0, note:'+18.518'},
-    {pos:4, name:'Crocs', team:'Acura Team Penske', pts:14, fl:0, pole:0, note:'+30.716'},
-    {pos:5, name:'Neon', team:'Isreal Racing Point', pts:12, fl:0, pole:0, note:'+46.432'},
-    {pos:6, name:'Zaphira', team:'Isreal Racing Point', pts:10, fl:0, pole:0, note:'+47.915'},
-    {pos:7, name:'Lewis Hamilton', team:'Vanguard Sabre Motorsports', pts:8, fl:0, pole:0, note:'+82.813'},
-    {pos:8, name:'Penguin', team:'Vanguard Sabre Motorsports', pts:6, fl:0, pole:0, note:'+93.929'},
-    {pos:9, name:'Fandrs', team:'PREMA Fast Line Racing', pts:4, fl:0, pole:0, note:'+1 Lap'},
-    {pos:10, name:'wavee', team:'Cassien Motorsports F2', pts:2, fl:0, pole:0, note:'+1 Lap'},
-    {pos:11, name:'Danomk', team:'PREMA Fast Line Racing', pts:0, fl:0, pole:0, note:'+1 Lap'},
-    {pos:12, name:'ZAYN', team:'AF Corsa', pts:0, fl:0, pole:0, note:'Not Classified'}
-  ],
-  '08-f2': [
-    {pos:1, name:'Jeffz', team:'Cassien Motorsport', pts:20, fl:0, pole:0, note:'Leader'},
-    {pos:2, name:'Gamrin', team:'LM Performance F2', pts:20, fl:1, pole:0, note:'+24.212'},
-    {pos:3, name:'Alien', team:'AF Corsa', pts:16, fl:0, pole:0, note:'+31.099'},
-    {pos:4, name:'Juan', team:'Carti Racing Association', pts:15, fl:0, pole:1, note:'+36.681'},
-    {pos:5, name:'Fandrs', team:'PREMA Fast Line Racing', pts:12, fl:0, pole:0, note:'+38.081'},
-    {pos:6, name:'Danomk', team:'Formula Racing', pts:10, fl:0, pole:0, note:'+41.681'},
-    {pos:7, name:'Style', team:'Isreal Racing Point', pts:8, fl:0, pole:0, note:'+64.021'},
-    {pos:8, name:'Crocs', team:'Acura Team Penske', pts:6, fl:0, pole:0, note:'+68.013'},
-    {pos:9, name:'ZAYN', team:'AF Corsa', pts:4, fl:0, pole:0, note:'+1 Lap'},
-    {pos:10, name:'Lewis Hamilton', team:'Vanguard Sabre Motorsports', pts:0, fl:0, pole:0, note:'DNF'},
-    {pos:11, name:'JULES', team:'Cassien Motorsport', pts:0, fl:0, pole:0, note:'DNF'}
-  ],
-  '09-f2': [
-    {pos:1, name:'Juantoes', team:'Carti Racing Association', pts:27, fl:true, pole:false, note:'Leader'},
-    {pos:2, name:'Skirmis', team:'LM Performance F2', pts:18, fl:false, pole:false, note:'+4.433'},
-    {pos:3, name:'Crocs', team:'Carti Racing Association', pts:15, fl:false, pole:false, note:'+7.752'},
-    {pos:4, name:'Alien', team:'Nissan Nissmo', pts:12, fl:false, pole:false, note:'+25.452'},
-    {pos:5, name:'wavee', team:'Racing Point F2', pts:10, fl:false, pole:false, note:'+29.866'},
-    {pos:6, name:'Peters', team:'LM Performance F2', pts:8, fl:false, pole:false, note:'+35.266'},
-    {pos:7, name:'Gamrin', team:'Renault Sport Formula 2 Team', pts:7, fl:false, pole:true, note:'+1 Lap'},
-    {pos:8, name:'Vittorioso', team:'Nissan Nissmo', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:9, name:'Gui', team:'Renault Sport Formula 2 Team', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:10, name:'ShadowRex', team:'Tarigy\'s Motorsport Team F2', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:11, name:'Danomk', team:'PREMA Fast Line Racing', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:12, name:'IndyTogetsu', team:'OKX HP Crimson GP', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:13, name:'Santos', team:'Racing Point F2', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:14, name:'Fandrs', team:'PREMA Fast Line Racing', pts:0, fl:false, pole:false, note:'DNF'}
-  ],
-  '10-f2': [
-    {pos:1, name:'Gamrin', team:'Renault Sport Formula 2 Team', pts:25, fl:false, pole:false, note:'Leader · 10s Pen'},
-    {pos:2, name:'Crocs', team:'Carti Racing Association', pts:20, fl:true, pole:false, note:'+1.616'},
-    {pos:3, name:'Peters', team:'LM Performance F2', pts:15, fl:false, pole:false, note:'+16.265'},
-    {pos:4, name:'Maldonado', team:'Tarigy\'s Motorsport Team F2', pts:12, fl:false, pole:false, note:'5s Pen · +38.765'},
-    {pos:5, name:'Alien', team:'Nissan Nissmo', pts:11, fl:false, pole:true, note:'5s Pen · +1 Lap'},
-    {pos:6, name:'Zaphira', team:'Nissan Nissmo', pts:8, fl:false, pole:false, note:'+1 Lap'},
-    {pos:7, name:'Lewis Hamilton', team:'Vanguard Sabre Racing', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:8, name:'Skirmis', team:'LM Performance F2', pts:0, fl:false, pole:false, note:'DNF'},
-    {pos:9, name:'AO', team:'BMW Sauber F2 Team', pts:0, fl:false, pole:false, note:'DNS'}
-  ],
-  '11-f2': [
-    {pos:1, name:'Juantoes', team:'Carti Racing Association', pts:28, fl:true, pole:true, note:'Leader'},
-    {pos:2, name:'Skirmis', team:'LM Performance F2', pts:18, fl:false, pole:false, note:'+4.033'},
-    {pos:3, name:'Peters', team:'LM Performance F2', pts:15, fl:false, pole:false, note:'+15.116'},
-    {pos:4, name:'Crocs', team:'Carti Racing Association', pts:12, fl:false, pole:false, note:'12'},
-    {pos:5, name:'EXO_Kyo', team:'Aero Apex Racing F2', pts:10, fl:false, pole:false, note:'+16.418'},
-    {pos:6, name:'Alien', team:'Nissan Nissmo', pts:8, fl:false, pole:false, note:'+33.432'},
-    {pos:7, name:'Gamrin', team:'Renault Sport Formula 2 Team', pts:6, fl:false, pole:false, note:'+44.356'},
-    {pos:8, name:'Gui', team:'Renault Sport Formula 2 Team', pts:4, fl:false, pole:false, note:'+57.181'},
-    {pos:9, name:'Nahim', team:'Vanguard Sabre Racing', pts:2, fl:false, pole:false, note:'+1 Lap'},
-    {pos:10, name:'Zaphira', team:'Nissan Nissmo', pts:1, fl:false, pole:false, note:'+1 Lap'},
-    {pos:11, name:'Maldonado', team:'Tarigy\'s Motorsport Team F2', pts:0, fl:false, pole:false, note:'+2 Laps'},
-    {pos:12, name:'idk and idc', team:'', pts:0, fl:false, pole:false, note:'Not Classified'}
-  ],
-  '12-f2': [
-    {pos:1, name:'Juantoes', team:'Carti Racing Association', pts:26, fl:0, pole:1, note:'Leader'},
-    {pos:2, name:'Jeffz', team:'LM Performance F2', pts:20, fl:1, pole:0, note:'+8.254 · 5s Pen'},
-    {pos:3, name:'Gamrin', team:'Renault Sport Formula 2 Team', pts:15, fl:0, pole:0, note:'+25.633'},
-    {pos:4, name:'Skirmis', team:'LM Performance F2', pts:12, fl:0, pole:0, note:'+30.182'},
-    {pos:5, name:'Alien', team:'Nissan Nissmo', pts:10, fl:0, pole:0, note:'+41.699 · 5s Pen'},
-    {pos:6, name:'Crocs', team:'Carti Racing Association', pts:8, fl:0, pole:0, note:'+46.920'},
-    {pos:7, name:'Gui', team:'Renault Sport Formula 2 Team', pts:6, fl:0, pole:0, note:'+1 Lap'},
-    {pos:8, name:'Alonso', team:'Tarigy\'s Motorsport Team F2', pts:4, fl:0, pole:0, note:'+1 Lap'},
-    {pos:9, name:'Lewis', team:'Vanguard Sabre Racing', pts:2, fl:0, pole:0, note:'+1 Lap'},
-    {pos:10, name:'dante', team:'Tarigy\'s Motorsport Team F2', pts:1, fl:0, pole:0, note:'+2 Laps'}
-  ],
-  '13-f2': [
-    {pos:1, name:'Juantoes', team:'Carti Racing Association', pts:27, fl:true, pole:false, note:'Leader · Fastest Lap'},
-    {pos:2, name:'Crocs', team:'Carti Racing Association', pts:18, fl:false, pole:false, note:'+10.150'},
-    {pos:3, name:'Skirmis', team:'LM Performance F2', pts:15, fl:false, pole:false, note:'+13.017'},
-    {pos:4, name:'Gamrin', team:'Renault Sport Formula 2 Team', pts:13, fl:false, pole:true, note:'+21.466 (10s Pen)'},
-    {pos:5, name:'Alien', team:'Nissan Nissmo', pts:10, fl:false, pole:false, note:'+48.722'},
-    {pos:6, name:'Gui', team:'Renault Sport Formula 2 Team', pts:8, fl:false, pole:false, note:'+54.042'},
-    {pos:7, name:'AO', team:'BMW Sauber F2 Team', pts:6, fl:false, pole:false, note:'+87.996'},
-    {pos:8, name:'EXO_Kyo', team:'Aero Apex Racing F2', pts:4, fl:false, pole:false, note:'+95.928'},
-    {pos:9, name:'dante', team:'Tarigy\'s Motorsport Team F2', pts:2, fl:false, pole:false, note:'+1 Lap'},
-    {pos:10, name:'Fb', team:'Aero Apex Racing F2', pts:1, fl:false, pole:false, note:'+1 Lap'}
-  ],
-  '14-f2': [
-    {pos:1, name:'Crocs', team:'Carti Racing Association', pts:25, fl:false, pole:false, gap:'Leader', note:''},
-    {pos:2, name:'Juantoes', team:'Carti Racing Association', pts:21, fl:true, pole:true, gap:'+2.466', note:'Pole · Fastest Lap'},
-    {pos:3, name:'Skirmis', team:'LM Performance F2', pts:15, fl:false, pole:false, gap:'+8.517', note:''},
-    {pos:4, name:'Gamrin', team:'Renault Sport Formula 2 Team', pts:12, fl:false, pole:false, gap:'+12.716', note:''},
-    {pos:5, name:'MessiplaysF1', team:'LM Performance F2', pts:10, fl:false, pole:false, gap:'+19.766', note:'10s Pen'},
-    {pos:6, name:'yokesecapo', team:'GlitchGP F2 Team', pts:8, fl:false, pole:false, gap:'+21.448', note:''},
-    {pos:7, name:'Alien', team:'Nissan Nissmo', pts:6, fl:false, pole:false, gap:'+27.799', note:'10s Pen'},
-    {pos:8, name:'Bence', team:'GlitchGP F2 Team', pts:4, fl:false, pole:false, gap:'+36.215', note:''},
-    {pos:9, name:'Gui', team:'Renault Sport Formula 2 Team', pts:2, fl:false, pole:false, gap:'+37.465', note:'10s Pen'},
-    {pos:10, name:'Vittorioso', team:'Nissan Nissmo', pts:1, fl:false, pole:false, gap:'+46.481', note:''},
-    {pos:11, name:'ZAYN', team:'AF Corsa', pts:0, fl:false, pole:false, gap:'+1 Lap', note:''},
-    {pos:12, name:'EXO_Kyo', team:'Aero Apex Racing F2', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:13, name:'Lewis', team:'Vanguard Sabre Racing', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'}
-  ]
-};
+
 
 // ================= F3 =================
 const F3_LINEUPS = window.VMS_LINEUPS.f3;
@@ -578,228 +171,7 @@ const F3_STANDINGS = {
   ]
 };
 
-const F3_RESULTS = {
-  '02-f3': [
-    {pos:1, name:'PradX', team:'LMP', pts:21, fl:false, pole:true, note:''},
-    {pos:2, name:'Ukizi', team:'LMP', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Piko', team:'LMP', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'Peters', team:'Tarigy\'s Motorsport Team', pts:14, fl:false, pole:false, note:''},
-    {pos:5, name:'Bartos', team:'Aero Apex Racing F3', pts:14, fl:true, pole:false, note:''},
-    {pos:6, name:'YellowR1ce', team:'Renault Sport Formula 1 Team F3', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'Swixks', team:'Carti Racing Association F3', pts:8, fl:false, pole:false, note:''},
-    {pos:8, name:'Fabián', team:'Renault Sport Formula 1 Team F3', pts:6, fl:false, pole:false, note:''},
-    {pos:9, name:'Chonki', team:'Renault Sport Formula 1 Team F3', pts:4, fl:false, pole:false, note:''}
-  ],
-  '03-f3': [
-    {pos:1, name:'Piko', team:'LMP', pts:20, fl:false, pole:false, note:''},
-    {pos:2, name:'DOA', team:'Tarigy\'s Motorsport Team', pts:18, fl:false, pole:false, note:''},
-    {pos:3, name:'Fabián', team:'Renault Sport Formula 1 Team F3', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'Peters', team:'Tarigy\'s Motorsport Team', pts:15, fl:true, pole:false, note:''},
-    {pos:5, name:'PradX', team:'LMP', pts:12, fl:false, pole:false, note:''},
-    {pos:6, name:'Chonki', team:'Renault Sport Formula 1 Team F3', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'Ukizi', team:'LMP', pts:8, fl:false, pole:false, note:'LMP driver'}
-  ],
-  '04-f3': [
-    {pos:1, name:'Jeffz', team:'Cassien Motorsport F3', pts:20, fl:false, pole:false, note:''},
-    {pos:2, name:'Piko', team:'LMP', pts:19, fl:false, pole:true, note:''},
-    {pos:3, name:'Dark Shadow', team:'Pola Sabre Motorsports', pts:18, fl:true, pole:false, note:''},
-    {pos:4, name:'PradX', team:'LMP', pts:14, fl:false, pole:false, note:''},
-    {pos:5, name:'ukkiett', team:'Carti Racing Association F3', pts:12, fl:false, pole:false, note:''},
-    {pos:6, name:'Bartos', team:'Aero Apex Racing F3', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'ShadowRex', team:'Tarigy\'s Motorsport Team', pts:8, fl:false, pole:false, note:''},
-    {pos:8, name:'Fabián', team:'Isreal Racing Point F3', pts:6, fl:false, pole:false, note:''},
-    {pos:9, name:'Ukizi', team:'LMP', pts:4, fl:false, pole:false, note:''},
-    {pos:10, name:'Nath', team:'Monster Motorsports F3', pts:2, fl:false, pole:false, note:''},
-    {pos:11, name:'Boby', team:'Monster Motorsports F3', pts:0, fl:false, pole:false, note:''},
-    {pos:12, name:'Davis', team:'Carti Racing Association F3', pts:0, fl:false, pole:false, note:''},
-    {pos:13, name:'Peters', team:'Tarigy\'s Motorsport Team', pts:0, fl:false, pole:false, note:''},
-    {pos:14, name:'Fred', team:'Cassien Motorsport F3', pts:0, fl:false, pole:false, note:''},
-    {pos:15, name:'Inert', team:'Anonymous Juniors', pts:0, fl:false, pole:false, note:''}
-  ],
-  '05-f3': [
-    {pos:1, name:'Maldonado', team:'Tarigy\'s Motorsport Team', pts:21, fl:false, pole:true, note:''},
-    {pos:2, name:'Piko', team:'LMP', pts:20, fl:true, pole:false, note:''},
-    {pos:3, name:'Peters', team:'Tarigy\'s Motorsport Team', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'gabriel', team:'Pola Sabre Motorsports', pts:14, fl:false, pole:false, note:''},
-    {pos:5, name:'Jeffz', team:'Cassien Motorsport F3', pts:12, fl:false, pole:false, note:''},
-    {pos:6, name:'Trim', team:'Isreal Racing Point F3', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'Ukizi', team:'LMP', pts:8, fl:false, pole:false, note:''},
-    {pos:8, name:'ukkiett', team:'Carti Racing Association F3', pts:6, fl:false, pole:false, note:''},
-    {pos:9, name:'PradX', team:'LMP', pts:4, fl:false, pole:false, note:''},
-    {pos:10, name:'Lance', team:'Cassien Motorsport F3', pts:2, fl:false, pole:false, note:''},
-    {pos:11, name:'ellie', team:'Chonkebee Racing F3', pts:0, fl:false, pole:false, note:''},
-    {pos:12, name:'Bartos', team:'Aero Apex Racing F3', pts:0, fl:false, pole:false, note:''},
-    {pos:13, name:'Nath', team:'Monster Motorsports F3', pts:0, fl:false, pole:false, note:''},
-    {pos:14, name:'Ajp', team:'Pola Sabre Motorsports', pts:0, fl:false, pole:false, note:''},
-    {pos:15, name:'Fabián', team:'Isreal Racing Point F3', pts:0, fl:false, pole:false, note:''},
-    {pos:16, name:'Gambia_pole', team:'Pola Sabre Motorsports', pts:0, fl:false, pole:false, note:''},
-    {pos:17, name:'Weee', team:'GlitchGP', pts:0, fl:false, pole:false, note:''},
-    {pos:18, name:'Inert', team:'Anonymous Juniors', pts:0, fl:false, pole:false, note:''},
-    {pos:19, name:'Swixks', team:'Carti Racing Association F3', pts:0, fl:false, pole:false, note:''}
-  ],
-  '06-f3': [
-    {pos:1, name:'Ukizi', team:'LMP', pts:22, fl:false, pole:true, note:''},
-    {pos:2, name:'Jeffz', team:'Cassien Motorsport F3', pts:19, fl:true, pole:false, note:''},
-    {pos:3, name:'Piko', team:'LMP', pts:16, fl:false, pole:false, note:''},
-    {pos:4, name:'PradX', team:'LMP', pts:14, fl:false, pole:false, note:''},
-    {pos:5, name:'ShadowRex', team:'Tarigy\'s Motorsport Team', pts:12, fl:false, pole:false, note:''},
-    {pos:6, name:'ukkiett', team:'Carti Racing Association F3', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'shawn', team:'Isreal Racing Point F3', pts:6, fl:false, pole:false, note:''},
-    {pos:8, name:'ellie', team:'Chonkebee Racing F3', pts:4, fl:false, pole:false, note:''},
-    {pos:9, name:'Trim', team:'Isreal Racing Point F3', pts:2, fl:false, pole:false, note:''},
-    {pos:10, name:'Fabián', team:'Isreal Racing Point F3', pts:0, fl:false, pole:false, note:''},
-    {pos:11, name:'Jsko', team:'Chonkebee Racing F3', pts:0, fl:false, pole:false, note:''},
-    {pos:12, name:'Jimmy', team:'Pola Sabre Motorsports', pts:0, fl:false, pole:false, note:''},
-    {pos:13, name:'Ajp', team:'Pola Sabre Motorsports', pts:0, fl:false, pole:false, note:''},
-    {pos:14, name:'Peters', team:'Tarigy\'s Motorsport Team', pts:0, fl:false, pole:false, note:''},
-    {pos:15, name:'Swixks', team:'Carti Racing Association F3', pts:0, fl:false, pole:false, note:''}
-  ],
-  '07-f3': [
-    {pos:1, name:'Jeffz', team:'Cassien Motorsport F3', pts:20, fl:false, pole:false, note:''},
-    {pos:2, name:'Piko', team:'LMP', pts:19, fl:false, pole:true, note:'+6.699'},
-    {pos:3, name:'Dark Shadow', team:'Pola Sabre Motorsports', pts:18, fl:true, pole:false, note:'+9.999'},
-    {pos:4, name:'PradX', team:'LMP', pts:14, fl:false, pole:false, note:'+15.925'},
-    {pos:5, name:'ukkiett', team:'Carti Racing Association F3', pts:12, fl:false, pole:false, note:'+21.632'},
-    {pos:6, name:'Bartos', team:'Aero Apex Racing F3', pts:10, fl:false, pole:false, note:'+32.882'},
-    {pos:7, name:'ShadowRex', team:'Tarigy\'s Motorsport Team', pts:8, fl:false, pole:false, note:'+39.198'},
-    {pos:8, name:'Fabián', team:'Isreal Racing Point F3', pts:6, fl:false, pole:false, note:'+39.431'},
-    {pos:9, name:'Ukizi', team:'LMP', pts:4, fl:false, pole:false, note:'+46.967'},
-    {pos:10, name:'Nath', team:'Monster Motorsports F3', pts:2, fl:false, pole:false, note:'+55.047'},
-    {pos:11, name:'Boby', team:'Monster Motorsports F3', pts:0, fl:false, pole:false, note:'+93.229'},
-    {pos:12, name:'Davis', team:'Carti Racing Association F3', pts:0, fl:false, pole:false, note:''},
-    {pos:13, name:'Peters', team:'Tarigy\'s Motorsport Team', pts:0, fl:false, pole:false, note:''},
-    {pos:14, name:'Fred', team:'Cassien Motorsport F3', pts:0, fl:false, pole:false, note:''},
-    {pos:15, name:'Inert', team:'Anonymous Juniors', pts:0, fl:false, pole:false, note:''}
-  ],
-  '08-f3': [
-    {pos:1, name:'Ageftyg2', team:'Isreal Racing Point F3', pts:20, fl:false, pole:false, note:''},
-    {pos:2, name:'Peters', team:'Tarigy\'s Motorsport Team', pts:20, fl:true, pole:false, note:''},
-    {pos:3, name:'Piko', team:'LMP', pts:17, fl:false, pole:true, note:''},
-    {pos:4, name:'ukkiett', team:'Carti Racing Association F3', pts:14, fl:false, pole:false, note:''},
-    {pos:5, name:'Ukizi', team:'LMP', pts:12, fl:false, pole:false, note:''},
-    {pos:6, name:'Boby', team:'Monster Motorsports F3', pts:10, fl:false, pole:false, note:''},
-    {pos:7, name:'Lancelot', team:'Tarigy\'s Motorsport Team', pts:8, fl:false, pole:false, note:''},
-    {pos:8, name:'ellie', team:'Chonkebee Racing F3', pts:6, fl:false, pole:false, note:''},
-    {pos:9, name:'Halo', team:'GlitchGP', pts:4, fl:false, pole:false, note:'+1 Lap'},
-    {pos:10, name:'Fabián', team:'Isreal Racing Point F3', pts:2, fl:false, pole:false, note:'+1 Lap'},
-    {pos:11, name:'Davis', team:'Carti Racing Association F3', pts:0, fl:false, pole:false, note:'+1 Lap'},
-    {pos:12, name:'Fred', team:'GlitchGP', pts:0, fl:false, pole:false, note:''}
-  ],
-  '09-f3': [
-    {pos:1, name:'Jeffz', team:'LM Performance F3', pts:27, fl:true, pole:false, gap:'Leader', note:''},
-    {pos:2, name:'Piko', team:'LM Performance F3', pts:19, fl:false, pole:true, gap:'+0.132', note:''},
-    {pos:3, name:'Fabián', team:'Tarigy\'s Motorsport Team F3', pts:15, fl:false, pole:false, gap:'+8.115', note:''},
-    {pos:4, name:'Dark Shadow', team:'Pola Sabre Motorsports', pts:12, fl:false, pole:false, gap:'+10.994', note:'6s Penalty'},
-    {pos:5, name:'Piti', team:'Anonymous Juniors', pts:10, fl:false, pole:false, gap:'+12.119', note:''},
-    {pos:6, name:'ellie', team:'Kogun Technologies F3 Team', pts:8, fl:false, pole:false, gap:'+12.743', note:'5s Penalty'},
-    {pos:7, name:'Jardin', team:'LM Performance F3', pts:6, fl:false, pole:false, gap:'+17.265', note:'11s Penalty'},
-    {pos:8, name:'Bartos', team:'Pola Sabre Motorsports', pts:4, fl:false, pole:false, gap:'+17.750', note:'10s Penalty'},
-    {pos:9, name:'LJS', team:'Anonymous Juniors', pts:2, fl:false, pole:false, gap:'+28.280s', note:''},
-    {pos:10, name:'Jimmy', team:'Pola Sabre Motorsports', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:11, name:'Maslo', team:'Aston Martin Racing F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:12, name:'Tta', team:'Aston Martin Racing F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:13, name:'Mikey', team:'Aston Martin Racing F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:14, name:'Fred', team:'GlitchGP F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:15, name:'SilentZ', team:'', pts:0, fl:false, pole:false, gap:'DNS', note:'DNS'},
-    {pos:16, name:'Halo', team:'Anonymous Juniors', pts:0, fl:false, pole:false, gap:'DNS', note:'DNS'}
-  ],
-  '10-f3': [
-    {pos:1, name:'Piko', team:'LM Performance F3', pts:28, fl:true, pole:true, gap:'Leader', note:''},
-    {pos:2, name:'Ukkiett', team:'Carti Racing Association F3', pts:18, fl:false, pole:false, gap:'+7.410', note:''},
-    {pos:3, name:'Bartos', team:'Pola Sabre Motorsports', pts:15, fl:false, pole:false, gap:'+8.333', note:''},
-    {pos:4, name:'Dark Shadow', team:'Pola Sabre Motorsports', pts:12, fl:false, pole:false, gap:'+8.483', note:''},
-    {pos:5, name:'Lancelot', team:'Tarigy\'s Motorsport Team F3', pts:10, fl:false, pole:false, gap:'+14.091', note:''},
-    {pos:6, name:'Kriekel', team:'LM Performance F3', pts:8, fl:false, pole:false, gap:'+30.106', note:''},
-    {pos:7, name:'Fabián', team:'Tarigy\'s Motorsport Team F3', pts:6, fl:false, pole:false, gap:'+30.508', note:''},
-    {pos:8, name:'Rice', team:'Renault Sport Formula 3 Team', pts:4, fl:false, pole:false, gap:'+46.782', note:'5s Pen'},
-    {pos:9, name:'syxe', team:'GlitchGP F3', pts:2, fl:false, pole:false, gap:'+1 Lap', note:'5s Pen'},
-    {pos:10, name:'LJS', team:'Anonymous Juniors', pts:1, fl:false, pole:false, gap:'+1 Lap', note:''},
-    {pos:11, name:'Jardin', team:'LM Performance F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:12, name:'Maslo', team:'Aston Martin Racing F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:13, name:'Piti', team:'Anonymous Juniors', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:14, name:'El_Manco010', team:'Tarigy\'s Motorsport Team F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:15, name:'Spring', team:'', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:16, name:'Boby', team:'Fast Line Motorsport F3 Team', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:17, name:'Mikey', team:'Aston Martin Racing F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:18, name:'Elden', team:'Aero Apex Racing F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:19, name:'FTL', team:'Renault Sport Formula 3 Team', pts:0, fl:false, pole:false, gap:'DSQ', note:'DSQ'},
-    {pos:20, name:'OSHIO', team:'', pts:0, fl:false, pole:false, gap:'DSQ', note:'DSQ'}
-  ],
-  '11-f3': [
-    {pos:1, name:'Jeffz', team:'LM Performance F3', pts:28, fl:true, pole:true, gap:'Leader', note:''},
-    {pos:2, name:'Bartos', team:'Pola Sabre Motorsports', pts:18, fl:false, pole:false, gap:'+7.083', note:''},
-    {pos:3, name:'Ukkiett', team:'Carti Racing Association F3', pts:15, fl:false, pole:false, gap:'+10.516', note:''},
-    {pos:4, name:'Lancelot', team:'Tarigy\'s Motorsport Team F3', pts:12, fl:false, pole:false, gap:'+10.702', note:''},
-    {pos:5, name:'Piko', team:'LM Performance F3', pts:10, fl:false, pole:false, gap:'+11.367', note:''},
-    {pos:6, name:'SCKIBLES', team:'GlitchGP F3', pts:8, fl:false, pole:false, gap:'+15.400', note:''},
-    {pos:7, name:'Fabián', team:'Tarigy\'s Motorsport Team F3', pts:6, fl:false, pole:false, gap:'+20.832', note:''},
-    {pos:8, name:'Jardin', team:'LM Performance F3', pts:4, fl:false, pole:false, gap:'+29.048', note:''},
-    {pos:9, name:'Rice', team:'Renault Sport Formula 3 Team', pts:2, fl:false, pole:false, gap:'+37.632', note:'10s Pen'},
-    {pos:10, name:'Avdla', team:'Kogun Technologies F3 Team', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:11, name:'Maslo', team:'Aston Martin Racing F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:12, name:'GASLY', team:'GlitchGP F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:13, name:'syxe', team:'GlitchGP F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:14, name:'Mikey', team:'Aston Martin Racing F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:15, name:'Piti', team:'Anonymous Juniors', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:16, name:'Elf', team:'Pola Sabre Motorsports', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'}
-  ],
-  '12-f3': [
-    {pos:1, name:'Jardin', team:'LM Performance F3', pts:27, fl:1, pole:0, note:'Leader · 43:28.905'},
-    {pos:2, name:'ukkiett', team:'Carti Racing Association F3', pts:19, fl:0, pole:0, note:'+0.579'},
-    {pos:3, name:'Piko', team:'LM Performance F3', pts:15, fl:0, pole:0, note:'+0.850'},
-    {pos:4, name:'syxe', team:'GlitchGP F3', pts:12, fl:0, pole:0, note:'+4.662'},
-    {pos:5, name:'Lancelot', team:'Tarigy\'s Motorsport Team F3', pts:10, fl:0, pole:1, note:'+4.713'},
-    {pos:6, name:'Kriekel', team:'LM Performance F3', pts:8, fl:0, pole:0, note:'+7.266'},
-    {pos:7, name:'Bartos', team:'Pola Sabre Motorsports', pts:6, fl:0, pole:0, note:'+10.066'},
-    {pos:8, name:'SCKIBLES', team:'GlitchGP F3', pts:4, fl:0, pole:0, note:'+13.516'},
-    {pos:9, name:'Maslo', team:'Aston Martin Racing F3', pts:2, fl:0, pole:0, note:'+20.583 · 10s Pen'},
-    {pos:10, name:'Rice', team:'Renault Sport Formula 3 Team', pts:1, fl:0, pole:0, note:'+20.635 · 10s Pen'},
-    {pos:11, name:'Elf', team:'Pola Sabre Motorsports', pts:0, fl:0, pole:0, note:'+1 Lap'},
-    {pos:12, name:'Tta', team:'Aston Martin Racing F3', pts:0, fl:0, pole:0, note:'+1 Lap'},
-    {pos:13, name:'Avda', team:'Kogun Technologies F3 Team', pts:0, fl:0, pole:0, note:'DNF'},
-    {pos:14, name:'Hakeman', team:'GlitchGP F3', pts:0, fl:0, pole:0, note:'DNF'},
-    {pos:15, name:'Bleh', team:'', pts:0, fl:0, pole:0, note:'DNF'},
-    {pos:16, name:'Luquitas1810', team:'', pts:0, fl:0, pole:0, note:'DNF'},
-    {pos:17, name:'Wibz', team:'Carti Racing Association F3', pts:0, fl:0, pole:0, note:'DNF'},
-    {pos:18, name:'brick', team:'', pts:0, fl:0, pole:0, note:'DNS'}
-  ],
-  '13-f3': [
-    {pos:1, name:'Jeffz', team:'LM Performance F3', pts:12, fl:false, pole:false, gap:'Leader', note:''},
-    {pos:2, name:'Bartos', team:'Pola Sabre Motorsports', pts:25, fl:false, pole:false, gap:'+0.294', note:''},
-    {pos:3, name:'Dark Shadow', team:'Pola Sabre Motorsports', pts:18, fl:false, pole:false, gap:'+1.433', note:''},
-    {pos:4, name:'Piko', team:'LM Performance F3', pts:18, fl:true, pole:true, gap:'+3.583', note:'Fastest Lap · Pole'},
-    {pos:5, name:'Wibz', team:'Carti Racing Association F3', pts:10, fl:false, pole:false, gap:'+10.208', note:''},
-    {pos:6, name:'Fabián', team:'Tarigy\'s Motorsport Team F3', pts:10, fl:false, pole:false, gap:'+10.750', note:''},
-    {pos:7, name:'ukkiett', team:'Carti Racing Association F3', pts:8, fl:false, pole:false, gap:'+13.116', note:''},
-    {pos:8, name:'Lancelot', team:'Tarigy\'s Motorsport Team F3', pts:6, fl:false, pole:false, gap:'+13.283', note:''},
-    {pos:9, name:'Bence', team:'GlitchGP F3', pts:2, fl:false, pole:false, gap:'+16.686', note:''},
-    {pos:10, name:'syxe', team:'GlitchGP F3', pts:1, fl:false, pole:false, gap:'+29.099', note:''},
-    {pos:11, name:'Maslo', team:'Aston Martin Racing F3', pts:0, fl:false, pole:false, gap:'+52.665', note:''},
-    {pos:12, name:'Rice', team:'Renault Sport Formula 3 Team', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:13, name:'Kashin', team:'BMW Sauber F3 Team', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:14, name:'Hakeman', team:'GlitchGP F3', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:15, name:'Genghis', team:'BMW Sauber F3 Team', pts:0, fl:false, pole:false, gap:'DNF', note:'DNF'},
-    {pos:16, name:'Bleh', team:'', pts:0, fl:false, pole:false, gap:'DNS', note:'DNS'},
-    {pos:17, name:'Roven', team:'BMW Sauber F3 Team', pts:0, fl:false, pole:false, gap:'DNS', note:'DNS'}
-  ],
-  '14-f3': [
-    {pos:1, name:'Jeffz', team:'LM Performance F3', pts:27, fl:true, pole:false, gap:'Leader', note:'Fastest Lap'},
-    {pos:2, name:'ukkiett', team:'Carti Racing Association F3', pts:19, fl:false, pole:true, gap:'+0.252', note:'Pole'},
-    {pos:3, name:'Piko', team:'LM Performance F3', pts:15, fl:false, pole:false, gap:'+5.900', note:''},
-    {pos:4, name:'Bartos', team:'Pola Sabre Motorsports', pts:12, fl:false, pole:false, gap:'+9.833', note:''},
-    {pos:5, name:'Lancelot', team:'Tarigy\'s Motorsport Team F3', pts:10, fl:false, pole:false, gap:'+10.583', note:''},
-    {pos:6, name:'SCKIBLES', team:'GlitchGP F3', pts:8, fl:false, pole:false, gap:'+11.733', note:''},
-    {pos:7, name:'Maslo', team:'Aston Martin Racing F3', pts:6, fl:false, pole:false, gap:'+16.916', note:''},
-    {pos:8, name:'Rice', team:'Renault Sport Formula 3 Team', pts:4, fl:false, pole:false, gap:'+25.533', note:''},
-    {pos:9, name:'Kriekel', team:'LM Performance F3', pts:2, fl:false, pole:false, gap:'+39.648', note:''},
-    {pos:10, name:'dante', team:'Tarigy\'s Motorsport Team F3', pts:1, fl:false, pole:false, gap:'+52.610', note:''},
-    {pos:11, name:'Avda', team:'Kogun Technologies F3 Team', pts:0, fl:false, pole:false, gap:'+58.998', note:''},
-    {pos:12, name:'Piti', team:'Anonymous Juniors', pts:0, fl:false, pole:false, gap:'+59.398', note:''},
-    {pos:13, name:'Bleh', team:'Kogun Technologies F3 Team', pts:0, fl:false, pole:false, gap:'+73.166', note:''},
-    {pos:14, name:'Chicken_Bake', team:'GlitchGP F3', pts:0, fl:false, pole:false, gap:'+87.396', note:''},
-    {pos:15, name:'Kashin', team:'BMW Sauber F3 Team', pts:0, fl:false, pole:false, gap:'+89.097', note:'10s Pen'}
-  ]
-};
+
 
 // ================= GENERAL =================
 const D = {
@@ -833,7 +205,7 @@ const D = {
   aliases: {f1:[['yktomms', 'yktomms the sequel'], ['arin', 'karazu arin'], ['daih_v', 'daih'], ['sun_rise', 'sunrise'], ['luddster', 'luddster (@luddestuttar)'], ['flare', 'flare (@dr_dapperbowtie)'], ['emirovic', 'emirović'], ['theo', 'theodorable'], ['gkf', 'gkf']], f2:[['igor', 'igorexe'], ['kyo', 'exo_kyo'], ['messi', 'messiplaysf1'], ['vittorio', 'vittorioso'], ['juan', 'juantoes'], ['wavee', 'wavee']], f3:[['yellowrice', 'yellowr1ce'], ['boby', 'bobby'], ['shadow rex', 'shadowrex'], ['fabian', 'fabián'], ['honor3d', 'honor3d (@aarnavs_shadow)']]},
   info: {f1:F1_LINEUPS, f2:F2_LINEUPS, f3:F3_LINEUPS},
   standings: {f1:F1_STANDINGS, f2:F2_STANDINGS, f3:F3_STANDINGS},
-  results: {...F1_RESULTS, ...F2_RESULTS, ...F3_RESULTS}
+  results: {}
 };
 
 const $ = id => document.getElementById(id);
@@ -884,6 +256,17 @@ function conFor(s,teamName){
   const list=D.standings[s].constructors, n=normTeam(teamName);
   return list.find(c=>normTeam(c.name)===n)||list.find(c=>normTeam(c.name).startsWith(n)||n.startsWith(normTeam(c.name)))||null;
 }
+/* ───────── current season starts clean; historical race results are in data/archive.json ───────── */
+const SEASON_CLEARED = true;
+if (SEASON_CLEARED) {
+  D.results = {};
+  D.standings = {
+    f1: {drivers: [], constructors: []},
+    f2: {drivers: [], constructors: []},
+    f3: {drivers: [], constructors: []}
+  };
+}
+
 /* ───────── results added through add-result.html (data/new-results.json) ─────────
    Each entry = one series + one round. They're layered on top of the hard-coded tables above:
    the race result is added, driver + constructor points are bumped, form dots are appended. */
@@ -970,40 +353,17 @@ function conFor(s,teamName){
   });
 })();
 
-/* ───────── SEASON 1 SNAPSHOT + FRESH START ─────────
-   S1_SNAP = complete Season 1 (calendar, final standings, every race result), taken after all the data above has been applied.
-   The Archive page shows it. With SEASON_CLEARED on, the Standings / Results pages (and everything else that reads D) start empty.
-   For a permanent copy that no later data can change, open the site once with ?freeze=1 → it downloads season1.json → put it in /data. */
-const SEASON_CLEARED=true;
-const S1_SNAP=JSON.parse(JSON.stringify({races:D.races,standings:D.standings,results:D.results}));
-const S1_CHAMPS=[
-  {series:'f1',kind:"World Drivers' Champion",name:'Nick',team:'Scuderia Ferrari',color:'#dc143c'},
-  {series:'f1',kind:"World Constructors' Champion",name:'Scuderia Ferrari',team:'Constructors',color:'#dc143c',tm:1},
-  {series:'f2',kind:"World Drivers' Champion",name:'Skirmis',team:'LM Performance F2',color:'#a78bfa'},
-  {series:'f2',kind:"World Constructors' Champion",name:'LM Performance F2',team:'Constructors',color:'#a78bfa',tm:1},
-  {series:'f3',kind:"World Drivers' Champion",name:'Piko',team:'LMP',color:'#a78bfa'},
-  {series:'f3',kind:"World Constructors' Champion",name:'LMP',team:'Constructors',color:'#a78bfa',tm:1}
-];
-if(SEASON_CLEARED){
-  const publishedKeys = new Set(
-    (window.VMS_NEW_RESULTS || [])
-      .filter(e => e && !e.delete && (!D.results[`${String(e.rnd).padStart(2,'0')}-${e.series}`] || e.replace))
-      .map(e => `${String(e.rnd).padStart(2,'0')}-${e.series}`)
-  );
-
-  Object.keys(D.results).forEach(k => {
-    if (!publishedKeys.has(k)) delete D.results[k];
-  });
-  ['f1','f2','f3'].forEach(k=>{
-    const teams=(D.info[k]||[]), drivers=[], cons=[];
-    teams.forEach(t=>{
-      cons.push({name:t.name,color:t.color||'#e8186d',pts:0,pos:0});
-      (t.drivers||[]).forEach(d=>{ if(d&&d.name&&d.name!=='—') drivers.push({name:d.name,code:d.code||'—',team:t.name,pts:0,wins:0,pods:0,dnf:0,pos:0,gap:'0',form:[]}); });
-    });
-    drivers.forEach((d,i)=>d.pos=i+1); cons.forEach((c,i)=>c.pos=i+1);
-    D.standings[k]={drivers:[],constructors:[]};   /* standings fully cleared for the new season */
-  });
-}
+/* Season 1 archive is loaded from data/archive.json. Empty fallback prevents mixing seasons. */
+let S1_CHAMPS = [];
+const S1_SNAP = {
+  races: [],
+  standings: {
+    f1: {drivers: [], constructors: []},
+    f2: {drivers: [], constructors: []},
+    f3: {drivers: [], constructors: []}
+  },
+  results: {}
+};
 
 function tabs(el,items,active,fn){
   el.innerHTML=items.map(([k,l])=>`<button class="tab${k===active?' on':''}" data-k="${k}">${esc(l)}</button>`).join('');
@@ -2980,13 +2340,12 @@ try{ if((window.__VMS_HASH0||location.hash)==='#bets') open(); }catch(e){}
 (function(){
   /* Add a new object here each time a season ends. Season 1 reads the season-one data above (D). */
   const ARCHIVE=[
-    {id:'s1',label:'Season 1',year:'2026',sub:'VMS Season One · Final',champs:S1_CHAMPS}
+    {id:'s1',label:'Season 1',year:'2026',sub:'VMS Season One · Final',champs:[]}
   ];
   const SRC=()=>window.VMS_S1_FILE||S1_SNAP;
   const srcReal=()=>SRC().races.filter(r=>r.status!=='break');
   const colorFor=(s,team,name)=>{const n=normTeam(team); const c=SRC().standings[s].constructors.find(x=>normTeam(x.name)===n); return (c&&c.color)||(lineupFor(s,name)||{}).color||'#e8186d';};
-  fetch('data/season1.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.standings&&j.results&&j.races){ window.VMS_S1_FILE=j; paint(); } }).catch(()=>{});
-  try{ if(/[?&]freeze=1/.test(location.search)){ const bl=new Blob([JSON.stringify(S1_SNAP)],{type:'application/json'}), an=document.createElement('a'); an.href=URL.createObjectURL(bl); an.download='season1.json'; document.body.appendChild(an); an.click(); an.remove(); } }catch(e){}
+  fetch('data/archive.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.standings&&j.results&&j.races){ window.VMS_S1_FILE=j; S1_CHAMPS=Array.isArray(j.champs)?j.champs:[]; ARCHIVE[0].champs=S1_CHAMPS; renderChampions(); paint(); } }).catch(()=>{});
   const st={id:ARCHIVE[0].id,pane:'champs',series:'f1',view:'drivers',rnd:null};
   const btn=(attr,val,label,on)=>`<button type="button" class="tab ${on?'on':''}" ${attr}="${esc(val)}">${esc(label)}</button>`;
   function champs(a){
