@@ -159,5 +159,157 @@
       }
     ],
     "replace": true
+  },
+  {
+    "series": "f2",
+    "rnd": "1",
+    "rows": [
+      {
+        "pos": 1,
+        "name": "Rox",
+        "team": "GlitchGP F2 Team",
+        "pts": 25,
+        "gap": "Leader"
+      },
+      {
+        "pos": 2,
+        "name": "Nick",
+        "team": "GlitchGP F2 Team",
+        "pts": 19,
+        "pole": true,
+        "gap": "+9.731"
+      },
+      {
+        "pos": 3,
+        "name": "yokes",
+        "team": "",
+        "pts": 17,
+        "fl": true,
+        "gap": "+17.429"
+      },
+      {
+        "pos": 4,
+        "name": "Jardin (Da Igbo)",
+        "team": "Richard Mille LM Performance F2 Team",
+        "pts": 12,
+        "gap": "+38.732"
+      },
+      {
+        "pos": 5,
+        "name": "Oli",
+        "team": "Elite Carbon Motorsports F2",
+        "pts": 10,
+        "gap": "+44.587"
+      },
+      {
+        "pos": 6,
+        "name": "Dex",
+        "team": "Elite Carbon Motorsports F2",
+        "pts": 8,
+        "gap": "+51.963"
+      },
+      {
+        "pos": 7,
+        "name": "AJ",
+        "team": "Lotus Ford Apex Racing F2",
+        "pts": 6,
+        "gap": "+54.508"
+      },
+      {
+        "pos": 8,
+        "name": "Peters",
+        "team": "Tarigy's Motorsport F2 Team",
+        "pts": 4,
+        "gap": "+54.655 (5s Pen)"
+      },
+      {
+        "pos": 9,
+        "name": "Mirū",
+        "team": "Team Sport Renault Formula Two Team",
+        "pts": 2,
+        "gap": "+62.477"
+      },
+      {
+        "pos": 10,
+        "name": "Piko",
+        "team": "Richard Mille LM Performance F2 Team",
+        "pts": 1,
+        "gap": "+80.028"
+      },
+      {
+        "pos": 11,
+        "name": "Ukkiett",
+        "team": "Carti Racing Association F2",
+        "pts": 0,
+        "gap": "+82.946 (5s Pen)"
+      },
+      {
+        "pos": 12,
+        "name": "Bence",
+        "team": "HitechGP F2 Team",
+        "pts": 0,
+        "gap": "+97.248"
+      },
+      {
+        "pos": 13,
+        "name": "Nath",
+        "team": "HitechGP F2 Team",
+        "pts": 0,
+        "gap": "+107.120 (5s Pen)"
+      },
+      {
+        "pos": 14,
+        "name": "Kimi",
+        "team": "BWL Sim Racing F2 Team",
+        "pts": 0,
+        "gap": "+131.083 (5s Pen)"
+      },
+      {
+        "pos": 15,
+        "name": "Lewis",
+        "team": "Vanguard Sabre Motorsport F2",
+        "pts": 0,
+        "gap": "+1 Lap (10s Pen)"
+      },
+      {
+        "pos": 16,
+        "name": "AO",
+        "team": "BWL Sim Racing F2 Team",
+        "pts": 0,
+        "gap": "+1 Lap"
+      },
+      {
+        "pos": 17,
+        "name": "Nahim",
+        "team": "Vanguard Sabre Motorsport F2",
+        "pts": 0,
+        "gap": "+2 Laps (5s Pen)"
+      },
+      {
+        "pos": 18,
+        "name": "Gui",
+        "team": "Team Sport Renault Formula Two Team",
+        "pts": 0,
+        "status": "DNF",
+        "note": "DNF"
+      },
+      {
+        "pos": 19,
+        "name": "Vettel",
+        "team": "Tarigy's Motorsport F2 Team",
+        "pts": 0,
+        "status": "DNF",
+        "note": "DNF"
+      },
+      {
+        "pos": 20,
+        "name": "Gamrin",
+        "team": "Nissan Nismo F2",
+        "pts": 0,
+        "status": "DSQ",
+        "note": "DSQ"
+      }
+    ],
+    "replace": true
   }
 ]
