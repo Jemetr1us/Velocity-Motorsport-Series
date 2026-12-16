@@ -653,6 +653,12 @@ function renderTeams(){
 
 
 /* ───────── driver profile (race-by-race from the results tables) ───────── */
+function pointsGraph(rows){
+  if(!rows.length) return '';
+  const max=Math.max(1,...rows.map(x=>Number(x.hit.pts)||0));
+  return `<h4 style="margin:16px 0 8px">Points by round</h4><div style="display:flex;gap:4px;align-items:flex-end;overflow-x:auto;margin-bottom:16px">${rows.map(({r,hit})=>{const p=Number(hit.pts)||0;
+    return `<div style="flex:1;min-width:24px;text-align:center;font-size:11px" title="${esc(r.name)}: ${p} points">${p}<div style="height:${Math.round(p/max*70)+2}px;background:currentColor;opacity:.6"></div>R${esc(r.rnd)}</div>`}).join('')}</div>`;
+}
 function openDriver(s,name){
   const c=canon(s,name);
   const se=D.standings[s].drivers.find(d=>canon(s,d.name)===c), li=lineupFor(s,name);
@@ -670,6 +676,7 @@ function openDriver(s,name){
   <div class="kicker">${esc(FULL[s])}${li&&li.num&&li.num!=='—'?' · #'+esc(li.num):''}${li&&li.code&&li.code!=='—'?' · '+esc(li.code):''}</div>
   <h2>${esc(se?se.name:name)}</h2><div class="m-sub">${esc(team)}</div>
   <div class="m-stats"><div><strong>${pos?'P'+pos:'—'}</strong><span>Standing</span></div><div><strong>${se?se.pts:'—'}</strong><span>Points</span></div><div><strong>${wins}</strong><span>Wins</span></div><div><strong>${pods}</strong><span>Podiums</span></div><div><strong>${poles} / ${fls}</strong><span>Poles / FL</span></div></div>
+  ${pointsGraph(rows)}
   ${rows.length?`<div class="scroll"><table><thead><tr><th>Rd</th><th>Race</th><th>Finish</th><th>Notes</th><th>Pts</th></tr></thead><tbody>${rows.map(({r,hit})=>`<tr><td class="pos">${esc(r.rnd)}</td><td>${esc(r.flag)} ${esc(r.name)}</td><td>P${hit.pos}${hit.pole?'<span class="tag pole">Pole</span>':''}${hit.fl?'<span class="tag fl">FL</span>':''}</td><td class="note">${esc(hit.note||'')}</td><td class="points">${hit.pts}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No race results found for this driver yet.</div>'}`;
   const m=$('modal'); m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
 }

@@ -68,6 +68,7 @@ const TABS=[['results','Add results'],['standings','Standings'],['attendance','A
 const ST=['OK','DNF','DNS','DSQ'];
 function ld(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
 let db=Object.assign(DEF(),ld('vws-hub-db',{}));fixSet();
+const WORKER='https://vws-publish.vmsjemetrius.workers.dev'.replace(/\/+$/,'');
 let cfg=Object.assign({repo:'jemetr1us/Velocity-Motorsport-Series',branch:'main',token:'',src:'data/lineups.json'},ld('vws-hub-cfg',{}));
 let tab='results',sSer=db.set.series[0],aSer=db.set.series[0],aRound='';
 let draft={series:db.set.series[0],round:'',track:'',rows:[]};
@@ -255,8 +256,8 @@ function Tback(){
   <div class="card"><h2>GitHub connection</h2><div class="row">
   <label>Repo (owner/name)<input value="${esc(cfg.repo)}" onchange="cfg.repo=this.value.trim();sv()"></label>
   <label>Branch<input value="${esc(cfg.branch)}" style="width:100px" onchange="cfg.branch=this.value.trim();sv()"></label>
-  <label>Access token<input type="password" value="${esc(cfg.token)}" onchange="cfg.token=this.value.trim();sv()"></label></div>
-  <p class="mu">Use a fine-grained token for this one repo with Contents: Read and write. It's saved only in this browser. Publishing writes <code>data/owner-hub.json</code>.</p></div>
+  <label>Your password<input type="password" value="${esc(cfg.token)}" onchange="cfg.token=this.value.trim();sv()"></label></div>
+  <p class="mu">Enter the password the owner gave you. It is saved in this browser, so don’t use a shared computer.</p></div>
   <div class="card"><h2>Settings</h2><div class="row">
   <label>Points by position (comma separated)<input id="s-p" value="${s.pts.join(',')}" style="width:300px"></label>
   ${s.series.map((n,i)=>`<label>${esc(n)} pole<input id="b-${i}-p" type="number" step="0.5" value="${bonusFor(n).pole}" style="width:80px"></label><label>${esc(n)} fastest lap<input id="b-${i}-f" type="number" step="0.5" value="${bonusFor(n).fl}" style="width:80px"></label>`).join('')}
@@ -287,11 +288,11 @@ function rest(f){
 const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
 const repoName=()=>String(cfg.repo||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');
 async function why(r){let m='';try{m=(await r.json()).message||''}catch(e){}
-  const h={401:'Token is invalid or expired.',403:'Token needs Contents: Read and write on this repo (or GitHub rate-limited you).',404:'GitHub cannot see this repo/branch with this token. Fine-grained tokens return 404 when the repo is not selected on the token.',409:'File changed on GitHub. Press Load from GitHub, then publish again.',422:'GitHub rejected the update (usually a stale file version). Try again.'}[r.status]||'';
+  const h={401:'Wrong password.',403:'The publishing service is not allowed to do that. Ask the owner.',404:'Not found. Ask the owner to check the publishing setup.',409:'File changed on GitHub. Press Load from GitHub, then publish again.',422:'GitHub rejected the update (usually a stale file version). Try again.'}[r.status]||'';
   return r.status+(m?' - '+m:'')+(h?'. '+h:'')}
-const api=(m,b)=>fetch(`https://api.github.com/repos/${repoName()}/contents/data/owner-hub.json`+(m=='GET'?`?ref=${cfg.branch}&t=${Date.now()}`:''),{method:m,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
+const api=(m,b)=>fetch(`${WORKER}/data/owner-hub.json`+(m=='GET'?`?t=${Date.now()}`:''),{method:m,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
 async function pull(){
-  if(!cfg.token)return msg('Add your GitHub token in Backup & settings first.',1);
+  if(!cfg.token)return msg('Add your password in Backup & settings first.',1);
   try{const r=await api('GET');if(r.status==404)return msg('Nothing published yet. Use Publish to GitHub first.',1);
     if(!r.ok)return msg('Load failed: '+await why(r),1);
     const j=await r.json();db=Object.assign(DEF(),JSON.parse(b64d(j.content)));fixSet();localStorage.setItem('vws-hub-db',JSON.stringify(db));
@@ -299,7 +300,7 @@ async function pull(){
   catch(e){msg('Could not reach GitHub.',1)}
 }
 async function push(){
-  if(!cfg.token)return msg('Add your GitHub token in Backup & settings first.',1);
+  if(!cfg.token)return msg('Add your password in Backup & settings first.',1);
   try{let sha;const g=await api('GET');if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)return msg('Publish failed: '+await why(g),1);
     const r=await api('PUT',{message:'Owner hub update',content:b64e(JSON.stringify(db,null,2)),branch:cfg.branch,sha});
     if(!r.ok)return msg('Publish failed: '+await why(r),1);
@@ -307,7 +308,7 @@ async function push(){
   catch(e){msg('Could not reach GitHub.',1)}
 }
 /* ---- publish saved races to the public site (data/new-results.json, same format add-result.html uses) ---- */
-const apiAt=(m,path,b)=>fetch(`https://api.github.com/repos/${repoName()}/contents/${path}`+(m=='GET'?`?ref=${cfg.branch}&t=${Date.now()}`:''),{method:m,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
+const apiAt=(m,path,b)=>fetch(`${WORKER}/${path}`+(m=='GET'?`?t=${Date.now()}`:''),{method:m,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
 function siteEntry(race){
   const rows=race.rows.filter(r=>r.driver).slice().sort((a,b)=>a.pos-b.pos).map(r=>{
     const half=!!(r.half||race.half),o={pos:r.pos,name:r.driver,team:r.team||'',pts:pts(r,half,race.series)};
@@ -318,8 +319,21 @@ function siteEntry(race){
   const e={series:String(race.series).toLowerCase(),rnd:String(race.round).trim(),rows,replace:true};
   if(rows.length&&rows.every(x=>x.half))e.half=true;
   return e}
+function preview(list){
+  const html=db.results.map(siteEntry).filter(e=>e.rows.length).map(e=>{
+    const old=list.find(x=>x.series===e.series&&String(x.rnd)===e.rnd);
+    const tag=!old?'New':JSON.stringify(old.rows)===JSON.stringify(e.rows)?'No change':'Replaces published result';
+    return `<details ${tag=='No change'?'':'open'}><summary><b>${esc(e.series.toUpperCase())} round ${esc(e.rnd)}</b>: ${tag}</summary><table style="width:100%;text-align:left"><tr><th>Pos</th><th>Driver</th><th>Team</th><th>Pts</th><th>Notes</th></tr>${e.rows.map(r=>`<tr><td>${esc(r.pos)}</td><td>${esc(r.name)}</td><td>${esc(r.team)}</td><td>${r.pts}</td><td>${esc([r.status,r.pole&&'Pole',r.fl&&'FL',r.half&&'Half'].filter(Boolean).join(', '))}</td></tr>`).join('')}</table></details>`}).join('');
+  return new Promise(done=>{
+    const d=document.createElement('dialog');
+    d.style.cssText='width:min(700px,94vw);max-height:85vh;overflow:auto;background:#0d1226;color:#fff;border:1px solid #556;border-radius:8px';
+    d.innerHTML=`<h2>Check before publishing</h2>${html}<form method="dialog" style="margin-top:16px;display:flex;gap:8px"><button value="yes">Publish to website</button><button class="g" value="no" autofocus>Cancel</button></form>`;
+    d.onclose=()=>{d.remove();done(d.returnValue==='yes')};
+    document.body.appendChild(d);d.showModal();
+  });
+}
 async function pubSite(){
-  if(!cfg.token)return msg('Add your GitHub token in Backup & settings first.',1);
+  if(!cfg.token)return msg('Add your password in Backup & settings first.',1);
   const bad=db.results.filter(r=>!/^\d+$/.test(String(r.round).trim()));
   if(bad.length)return msg('Round must be the site round number (like 15) for: '+bad.map(r=>r.series+' "'+r.round+'"').join(', ')+'. Edit those races first.',1);
   if(!db.results.length)return msg('No saved races to publish.',1);
@@ -328,6 +342,7 @@ async function pubSite(){
     let sha,list=[];const g=await apiAt('GET',P);
     if(g.ok){const j=await g.json();sha=j.sha;try{list=JSON.parse(b64d(j.content));if(!Array.isArray(list))list=[]}catch(e){return msg('data/new-results.json on GitHub is not valid JSON, so I left it alone.',1)}}
     else if(g.status!==404)return msg('Website publish failed: '+await why(g),1);
+    if(!await preview(list))return msg('Publish cancelled. Nothing changed.');
     db.results.forEach(race=>{const e=siteEntry(race);if(!e.rows.length)return;
       const i=list.findIndex(x=>x.series===e.series&&String(x.rnd)===e.rnd);if(i>=0)list[i]=e;else list.push(e)});
     list.sort((a,b)=>(+a.rnd-+b.rnd)||String(a.series).localeCompare(b.series));
@@ -361,11 +376,10 @@ async function sync(silent){
   catch(e){if(!silent)msg("Couldn't read drivers from "+cfg.src+". Check the path in Backup & settings.",1)}
 }
 async function findFiles(){
-  if(!cfg.token)return msg('Add your GitHub token first.',1);
-  try{const r=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/data?ref=${cfg.branch}`,{headers:{Authorization:'Bearer '+cfg.token}});
+  try{const r=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/data?ref=${cfg.branch}`);
     if(!r.ok)throw 0;dfiles=(await r.json()).map(f=>f.name).filter(n=>/\.json$/i.test(n));
     msg(dfiles.length?'Pick your drivers file below.':'No JSON files found in data/.',!dfiles.length);R()}
-  catch(e){msg("Couldn't list the data folder. Check the repo and token.",1)}
+  catch(e){msg("Couldn't list the data folder. Check the repo name.",1)}
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw-owner.js').catch(()=>{});
 R();if(cfg.src)sync(true);
