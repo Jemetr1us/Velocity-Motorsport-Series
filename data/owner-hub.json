@@ -922,7 +922,7 @@
     },
     {
       "id": "f58hnlz",
-      "name": "Bronny James /",
+      "name": "Bronny James",
       "roblox": "",
       "discord": "",
       "team": "HitechGP F3 Team",
@@ -942,7 +942,7 @@
     },
     {
       "id": "a5tcwew",
-      "name": "Octi (despacito)",
+      "name": "Octu",
       "roblox": "",
       "discord": "",
       "team": "Ford TRG Motorsport",
@@ -952,7 +952,7 @@
     },
     {
       "id": "nsoaeno",
-      "name": "luddster (@luddestuttar)",
+      "name": "luddster",
       "roblox": "",
       "discord": "",
       "team": "Acura Factory Team",
@@ -962,7 +962,7 @@
     },
     {
       "id": "8f10cw0",
-      "name": "Jardin (Da Igbo)",
+      "name": "Jardin",
       "roblox": "",
       "discord": "",
       "team": "Richard Mille LM Performance F2 Team",
@@ -972,21 +972,11 @@
     },
     {
       "id": "5ybui9r",
-      "name": "Gambia_pole (@gambiababy)",
+      "name": "Gambia_pole",
       "roblox": "",
       "discord": "",
       "team": "Vanguard Sabre Motorsport F2",
       "series": "F2",
-      "no": "",
-      "site": 1
-    },
-    {
-      "id": "zv6k9aq",
-      "name": "unknown-user",
-      "roblox": "",
-      "discord": "",
-      "team": "Tarigy's Motorsport F3 Team",
-      "series": "F3",
       "no": "",
       "site": 1
     },
@@ -1012,7 +1002,7 @@
     },
     {
       "id": "skxrem9",
-      "name": "Oli/ /55",
+      "name": "Oli",
       "roblox": "",
       "discord": "",
       "team": "Elite Carbon Motorsport F1",
@@ -1042,7 +1032,7 @@
     },
     {
       "id": "py9urga",
-      "name": "i miss alice",
+      "name": "yktomms",
       "roblox": "",
       "discord": "",
       "team": "Lotus Ford Apex Racing F2",
@@ -1071,16 +1061,6 @@
       "site": 1
     },
     {
-      "id": "xmp8l6x",
-      "name": "Knight (@31bilim31takip3)",
-      "roblox": "",
-      "discord": "",
-      "team": "BMW Sauber F2 Team",
-      "series": "F2",
-      "no": "",
-      "site": 1
-    },
-    {
       "id": "z44mqg2",
       "name": "Profeta",
       "roblox": "",
@@ -1092,7 +1072,7 @@
     },
     {
       "id": "nji5njy",
-      "name": "Account off",
+      "name": "FB",
       "roblox": "",
       "discord": "",
       "team": "Vanguard Sabre Motorsport F3",
@@ -1146,6 +1126,26 @@
       "roblox": "",
       "discord": "",
       "team": "Carti Racing Association F3",
+      "series": "F3",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "zaww0d3",
+      "name": "Knight",
+      "roblox": "",
+      "discord": "",
+      "team": "BMW Sauber F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "87j7th7",
+      "name": "Leo",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F3",
       "series": "F3",
       "no": "",
       "site": 1
@@ -1399,7 +1399,7 @@
         {
           "pos": 3,
           "driver": "yokes",
-          "team": "",
+          "team": "Nissan Nismo F2",
           "status": "OK",
           "gap": "+17.429",
           "pole": false,
@@ -1580,7 +1580,80 @@
     }
   ],
   "adj": [],
-  "att": [],
+  "att": [
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "lcl4hp3",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "m6y78tm",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "13q5jnx",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "fdi4svr",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "15alknd",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "w2fbqzz",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "cgt9kr6",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "vbrblwj",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "09q0tki",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "hb0vt8w",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "8ez7gw4",
+      "s": "Present"
+    },
+    {
+      "series": "F1",
+      "round": "1",
+      "driver": "jykvbw2",
+      "s": "Present"
+    }
+  ],
   "pen": [],
   "set": {
     "pts": [
