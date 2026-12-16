@@ -660,9 +660,9 @@
           "pods": 0
         },
         {
-          "num": "—",
+          "num": "21",
           "code": "RD2",
-          "name": "Knight (@31bilim31takip3)",
+          "name": "Knight",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -840,17 +840,25 @@
           "pods": 0
         },
         {
-          "num": "—",
+          "num": "7",
           "code": "MD2",
-          "name": "Account off",
+          "name": "Dark Shadow",
           "pts": 0,
           "wins": 0,
           "pods": 0
         },
         {
-          "num": "7",
+          "num": "14",
           "code": "RD1",
-          "name": "Dark Shadow",
+          "name": "BJ",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "4",
+          "code": "RD2",
+          "name": "Leo",
           "pts": 0,
           "wins": 0,
           "pods": 0
