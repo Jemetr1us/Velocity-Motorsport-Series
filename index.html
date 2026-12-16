@@ -134,6 +134,7 @@
       '</div>'
     );
   };
+  script.onload = function () { const b = document.createElement('script'); b.src = 'butterfly.js?v=' + Date.now(); document.body.appendChild(b); };
   document.body.appendChild(script);
 })();
 </script>
