@@ -40,6 +40,25 @@ td input,td select{width:100%}
 .mu{color:var(--mu)}.ok{color:var(--ok)}.bad{color:var(--hot)}.warn{color:var(--warn)}
 .p1,.p2,.p3{font-weight:700}.p1{color:#fbbf24}.p2{color:#cbd5e1}.p3{color:#d9822b}
 .pts{font-weight:700;font-size:16px}
+
+.photo-person{display:flex;align-items:center;gap:12px;min-height:76px;list-style:none;cursor:pointer}
+.photo-person::-webkit-details-marker{display:none}
+.photo-person:after{content:'＋';margin-left:auto;color:var(--ac);font-size:22px;font-weight:700}
+.photo-item[open]>.photo-person:after{content:'−'}
+.photo-thumb{width:58px;height:58px;flex:0 0 58px;border-radius:10px;object-fit:cover;background:#182344;border:1px solid var(--line)}
+.photo-placeholder{display:grid;place-items:center;color:var(--mu);font-size:23px}
+.photo-person-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+.photo-person-meta b{font-size:15px;overflow-wrap:anywhere}
+.photo-person-meta .mu{font-size:12px}
+.photo-editor{margin-top:12px;padding:14px;background:rgba(5,9,22,.55);border:1px solid var(--line);border-radius:9px}
+.photo-editor>p{margin:6px 0 12px;color:var(--mu);font-size:13px}
+.photo-editor label{font-size:13px;color:var(--tx);max-width:100%}
+.photo-editor input[type=file]{width:100%;max-width:100%;margin-top:5px}
+.photo-editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.photo-preview{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.photo-preview canvas{width:180px!important;height:180px!important;border-radius:12px!important;border:1px solid var(--line);background:#111827;max-width:100%}
+.photo-zoom{width:min(260px,100%)}
+
 .photo-queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.photo-item{background:#0a0f22;border:1px solid var(--line);border-radius:8px;padding:10px}.photo-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}.photo-item input{width:100%;margin:6px 0}.review-item{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;background:#0a0f22}.review-item .row{align-items:end}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--warn);font-size:12px}
 #st{font-size:13px}
 .lnk{color:var(--tx);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:9px 16px;background:rgba(255,255,255,.04)}
@@ -76,7 +95,7 @@ async function loadPic(f){
   if(!f)return;
   try{pic=await createImageBitmap(f)}catch(e){return msg('That file is not an image I can read.',1)}
   pos={x:0,y:0,z:1};
-  $('#ph-v').innerHTML='<p>Drag to move. Use the slider to zoom.</p><canvas id="ph-c" width="320" height="320" style="width:240px;height:240px;border-radius:50%;cursor:grab;touch-action:none"></canvas><br><input type="range" min="0.5" max="4" step="0.01" value="1" style="width:240px" oninput="pos.z=+this.value;drawPic()">';
+  $('#ph-v').innerHTML='<div class="photo-preview"><canvas id="ph-c" width="320" height="320" style="cursor:grab;touch-action:none"></canvas><div><p>Drag the image to reposition it.</p><label>Zoom<input class="photo-zoom" type="range" min="0.5" max="4" step="0.01" value="1" oninput="pos.z=+this.value;drawPic()"></label></div></div>';
   const c=$('#ph-c');
   c.onpointerdown=e=>c.setPointerCapture(e.pointerId);
   c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId))return;const r=320/c.clientWidth;pos.x+=e.movementX*r;pos.y+=e.movementY*r;drawPic()};
@@ -153,7 +172,7 @@ function Tphoto(){
     const drivers=db.drivers.filter(d=>(String(d.team||'').trim()||'Unassigned')===team);
     const staff=db.teamStaff.filter(x=>(String(x.team||'').trim()||'Unassigned')===team);
     const people=[...drivers.map(d=>({id:d.id,name:d.name,role:'Driver',key:String(d.name||'').toLowerCase(),kind:'driver'})),...staff.map(x=>({id:x.id,name:x.name,role:x.role||'Team staff',key:'staff:'+x.id,kind:'staff'}))];
-    return `<details class="card" open><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:12px"><b>${esc(team)}</b><span class="mu">${drivers.length} driver(s) · ${staff.length} staff</span></summary><div class="photo-queue" style="margin-top:12px">${people.map(person=>{const img=PH[person.key];return `<details class="photo-item" data-phid="${esc(person.id)}" data-phkind="${person.kind}" data-phkey="${esc(person.key)}" data-phname="${esc(person.name)}" ontoggle="openPh(this)"><summary style="cursor:pointer">${img?`<img src="${esc(img)}" alt="">`:''}<b>${esc(person.name)}</b><div class="mu">${esc(person.role)} · ${img?'Edit picture':'Add picture'}</div></summary><div></div></details>`}).join('')||'<p class="mu">No drivers or staff in this team yet.</p>'}</div></details>`;
+    return `<details class="card" open><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:12px"><b>${esc(team)}</b><span class="mu">${drivers.length} driver(s) · ${staff.length} staff</span></summary><div class="photo-queue" style="margin-top:12px">${people.map(person=>{const img=PH[person.key];return `<details class="photo-item" data-phid="${esc(person.id)}" data-phkind="${person.kind}" data-phkey="${esc(person.key)}" data-phname="${esc(person.name)}" ontoggle="openPh(this)"><summary class="photo-person">${img?`<img class="photo-thumb" src="${esc(img)}" alt="">`:`<span class="photo-thumb photo-placeholder">＋</span>`}<span class="photo-person-meta"><b>${esc(person.name)}</b><span class="mu">${esc(person.role)}</span><span class="mu">${img?'Change picture':'Add a picture'}</span></span></summary><div></div></details>`}).join('')||'<p class="mu">No drivers or staff in this team yet.</p>'}</div></details>`;
   }).join('');
   const queued=photoQueue.length?`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Pending pictures (${photoQueue.length})</h2><button onclick="uploadPhotoQueue()">Upload all pictures</button></div><p class="mu">Pictures are grouped by team and person. They stay in this browser until you upload them.</p><div class="photo-queue">${photoQueue.map((q,i)=>`<div class="photo-item"><img src="${q.data}" alt=""><div><b>${esc(q.team||'No team')}</b></div><div class="mu">${esc(q.role||'Driver')}</div><label>Name<input value="${esc(q.name)}" onchange="renameQueuedPhoto(${i},this.value)"></label><button class="g" style="width:100%" onclick="removeQueuedPhoto(${i})">Remove</button></div>`).join('')}</div></div>`:'';
   const alerts=lineupAlerts.filter(a=>a.status==='pending');
@@ -165,7 +184,7 @@ function openPh(el){
   if(!el.open){box.innerHTML='';return}
   document.querySelectorAll('details[data-phid]').forEach(o=>{if(o!==el){o.open=false;o.querySelector('div').innerHTML=''}});
   pasted=null;pic=null;phTarget={id:el.dataset.phid,kind:el.dataset.phkind};phName=el.dataset.phname;phKey=el.dataset.phkey;
-  box.innerHTML=`<label>Picture<input id="ph-f" type="file" accept="image/*" onchange="pasted=null;loadPic(this.files[0])"></label><p>Or paste an image with Cmd+V (Ctrl+V on Windows).</p><div id="ph-v"></div><button onclick="savePhoto(this)">Save picture to queue</button>`;
+  box.innerHTML=`<div class="photo-editor"><b>Update picture · ${esc(phName)}</b><p>Choose an image, or paste one with Ctrl+V (Cmd+V on Mac). Adjust the crop before saving.</p><label>Choose image<input id="ph-f" type="file" accept="image/*" onchange="pasted=null;loadPic(this.files[0])"></label><div id="ph-v"></div><div class="photo-editor-actions"><button onclick="savePhoto(this)">Save picture</button><button class="g" onclick="this.closest('details').open=false">Cancel</button></div></div>`;
   const img=PH[phKey];
   if(img)fetch(img).then(r=>r.blob()).then(f=>{if(phKey===el.dataset.phkey&&!pic)loadPic(f)});
 }
