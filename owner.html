@@ -82,15 +82,40 @@ async function loadPic(f){
   drawPic();
 }
 document.addEventListener('paste',e=>{
-  if(tab!=='photos')return;
+  if(tab!=='photos'||!$('#ph-v'))return;
   const f=[...e.clipboardData.files].find(x=>x.type.startsWith('image/'));
   if(!f)return;
   e.preventDefault();pasted=f;$('#ph-f').value='';loadPic(f);
 });
-function Tphoto(){pasted=null;pic=null;return `<h2>Driver photos</h2><p>Pick a driver and an image. It is cropped to a square and appears on their profile.</p>
-<label>Driver<input id="ph-n" list="dn"></label><label>Photo<input id="ph-f" type="file" accept="image/*" onchange="pasted=null;loadPic(this.files[0])"></label> <button onclick="savePhoto(this)">Upload photo</button><p>Or copy an image and paste it here with Cmd+V (Ctrl+V on Windows).</p><div id="ph-v"></div>`}
+let phName='',PH={},phAll=[];
+const getJSON=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));
+Promise.all(['data/driver-photos.json','data/lineups.json','data/standings.json'].map(getJSON)).then(([p,l,st])=>{
+  PH=Object.assign(p,PH);
+  Object.values(l).forEach(teams=>Array.isArray(teams)&&teams.forEach(t=>(t.drivers||[]).forEach(d=>phAll.push(d.name))));
+  Object.values(st).forEach(x=>((x&&x.drivers)||[]).forEach(d=>phAll.push(d.name)));
+  const add=(ser,name,team)=>{if(name&&name!=='—')(SITE[ser.toUpperCase()]=SITE[ser.toUpperCase()]||[]).push({name,team:team||''})};
+  Object.entries(l).forEach(([k,teams])=>Array.isArray(teams)&&teams.forEach(t=>(t.drivers||[]).forEach(d=>add(k,d.name,t.name))));
+  Object.entries(st).forEach(([k,x])=>((x&&x.drivers)||[]).forEach(d=>add(k,d.name,d.team)));
+  if(tab==='photos'||tab==='results')R();
+});
+function Tphoto(){
+  pasted=null;pic=null;phName='';
+  const seen=new Map();
+  [...db.drivers.map(d=>d.name),...phAll].forEach(n=>{const t=String(n||'').trim();if(t&&t!=='—'&&!seen.has(t.toLowerCase()))seen.set(t.toLowerCase(),t)});
+  const list=[...seen.values()].sort((a,b)=>a.localeCompare(b));
+  return `<h2>Drivers (${list.length})</h2>${list.map(n=>{const img=PH[n.toLowerCase()];return `<details class="card" data-n="${esc(n)}" ontoggle="openPh(this)"><summary style="cursor:pointer">${img?`<img src="${esc(img)}" alt="" style="width:32px;height:32px;border-radius:50%;vertical-align:middle"> `:''}<b>${esc(n)}</b> · ${img?'Edit picture':'Add picture'}</summary><div></div></details>`}).join('')}`;
+}
+function openPh(el){
+  const box=el.querySelector('div');
+  if(!el.open){box.innerHTML='';return}
+  document.querySelectorAll('details[data-n]').forEach(o=>{if(o!==el){o.open=false;o.querySelector('div').innerHTML=''}});
+  pasted=null;pic=null;const n=phName=el.dataset.n;
+  box.innerHTML=`<label>Picture<input id="ph-f" type="file" accept="image/*" onchange="pasted=null;loadPic(this.files[0])"></label><p>Or paste an image with Cmd+V (Ctrl+V on Windows).</p><div id="ph-v"></div><button onclick="savePhoto(this)">Save picture</button>`;
+  const img=PH[n.toLowerCase()];
+  if(img)fetch(img).then(r=>r.blob()).then(f=>{if(phName===n&&!pic)loadPic(f)});
+}
 async function savePhoto(btn){
-  const name=$('#ph-n').value.trim(),file=pasted||$('#ph-f').files[0];
+  const name=phName,file=pic;
   if(!name||!file)return msg('Choose a driver and a photo first.',1);
   if(!cfg.token)return msg('Add your password in Backup & settings first.',1);
   btn.disabled=true;
@@ -108,11 +133,12 @@ async function savePhoto(btn){
     if(content.length>1300000)throw 'full';
     const put=await fetch(url,{method:'PUT',headers,body:JSON.stringify({content,sha:old?old.sha:undefined,message:'Photo for '+name})});
     if(!put.ok)throw put.status;
-    msg('Photo uploaded. It appears on the site in a few minutes.');
+    PH[name.toLowerCase()]=all[name.toLowerCase()];
+    msg('Photo saved. It appears on the site in a few minutes.');
   }catch(e){msg(e===401?'Wrong password.':e===403?'Update and deploy worker.js first.':e==='full'?'Photo storage is full.':'Upload failed ('+(e.message||e)+').',1)}
   btn.disabled=false;
 }
-const TABS=[['results','Add results'],['standings','Standings'],['attendance','Attendance'],['roster','Roster'],['pen','Penalty points'],['photos','Driver photos'],['backup','Backup & settings']];
+const TABS=[['results','Add results'],['standings','Standings'],['attendance','Attendance'],['roster','Roster'],['pen','Penalty points'],['photos','Drivers'],['backup','Backup & settings']];
 const ST=['OK','DNF','DNS','DSQ'];
 function ld(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
 let db=Object.assign(DEF(),ld('vws-hub-db',{}));fixSet();
@@ -185,7 +211,12 @@ function Tres(){
   <p class="mu" style="margin:8px 0 0">Sends every saved race to the public Results and Standings pages. Round must be the site's round number (e.g. 15). Publishing to GitHub above only saves the hub's own data, which the site does not read.</p></div>`;
 }
 function dr(i,k,v){draft.rows[i][k]=v;if(k=='driver'){const d=drv(v);if(d&&d.team)draft.rows[i].team=d.team}R()}
-const dlist=()=>db.drivers.filter(d=>!d.series||d.series==draft.series);
+const SITE={};
+const dlist=()=>{
+  const out=db.drivers.filter(d=>!d.series||d.series==draft.series),seen=new Set(out.map(d=>d.name.toLowerCase()));
+  (SITE[draft.series]||[]).forEach(d=>{const k=d.name.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(d)}});
+  return out.sort((a,b)=>a.name.localeCompare(b.name));
+};
 function dsel(r,i){const n=dlist().map(d=>d.name);if(r.driver&&!n.includes(r.driver))n.push(r.driver);
   return `<select onchange="dr(${i},'driver',this.value)"><option value="">Select driver</option>${n.map(x=>`<option ${x==r.driver?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
 function tsel(r,i){const t=[...new Set(dlist().map(d=>d.team).filter(Boolean))];if(r.team&&!t.includes(r.team))t.push(r.team);
