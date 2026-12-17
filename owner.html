@@ -61,7 +61,7 @@ const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DEFB={F1:{fl:1,pole:1},F2:{fl:2,pole:1},F3:{fl:2,pole:1}};
-const DEF=()=>({drivers:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12,10,8,6,4,2,1],fl:0,ban:12,series:['F1','F2','F3'],bonus:JSON.parse(JSON.stringify(DEFB)),halfBonus:false}});
+const DEF=()=>({drivers:[],teamStaff:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12,10,8,6,4,2,1],fl:0,ban:12,series:['F1','F2','F3'],bonus:JSON.parse(JSON.stringify(DEFB)),halfBonus:false}});
 /* older saved data has no per-series bonuses: fill them in (F1 FL1/Pole1, F2+F3 FL2/Pole1) */
 function fixSet(){const s=db.set=Object.assign(DEF().set,db.set||{});s.bonus=s.bonus||{};
   s.series.forEach(n=>{if(!s.bonus[n])s.bonus[n]=Object.assign({},DEFB[n]||{fl:Number(s.fl)||0,pole:0})});return db}
@@ -88,7 +88,7 @@ document.addEventListener('paste',e=>{
   if(!f)return;
   e.preventDefault();pasted=f;$('#ph-f').value='';loadPic(f);
 });
-let phName='',PH={},phAll=[];
+let phName='',phKey='',phTarget=null,PH={},phAll=[];
 let photoQueue=ld('vws-photo-queue',[]),lineupAlerts=ld('vws-lineup-alerts',[]),lineupBaseline=ld('vws-lineup-baseline',null);
 const getJSON=u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));
 function lineupEntries(l){
@@ -144,65 +144,68 @@ async function refreshPhotoAndLineups(){
 refreshPhotoAndLineups();
 setInterval(refreshPhotoAndLineups,60000);
 function Tphoto(){
-  pasted=null;pic=null;phName='';
-  const seen=new Map();
-  [...db.drivers.map(d=>d.name),...phAll].forEach(n=>{const t=String(n||'').trim();if(t&&t!=='—'&&!seen.has(t.toLowerCase()))seen.set(t.toLowerCase(),t)});
-  const list=[...seen.values()].sort((a,b)=>a.localeCompare(b));
-  const queued=photoQueue.length?`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Pending pictures (${photoQueue.length})</h2><button onclick="uploadPhotoQueue()">Upload all pictures</button></div><p class="mu">These are saved in this browser only. Nothing is uploaded until you press Upload all pictures.</p><div class="photo-queue">${photoQueue.map((q,i)=>`<div class="photo-item"><img src="${q.data}" alt=""><label>Driver name<input value="${esc(q.name)}" onchange="renameQueuedPhoto(${i},this.value)"></label><button class="g" style="width:100%" onclick="removeQueuedPhoto(${i})">Remove</button></div>`).join('')}</div></div>`:'';
+  pasted=null;pic=null;phName='';phKey='';phTarget=null;
+  const teams=rosterTeams();
+  const allTeams=[...teams];
+  if(db.drivers.some(d=>!String(d.team||'').trim())||db.teamStaff.some(x=>!String(x.team||'').trim()))allTeams.push('Unassigned');
+  const teamCards=allTeams.map(team=>{
+    const isUnassigned=team==='Unassigned';
+    const drivers=db.drivers.filter(d=>(String(d.team||'').trim()||'Unassigned')===team);
+    const staff=db.teamStaff.filter(x=>(String(x.team||'').trim()||'Unassigned')===team);
+    const people=[...drivers.map(d=>({id:d.id,name:d.name,role:'Driver',key:String(d.name||'').toLowerCase(),kind:'driver'})),...staff.map(x=>({id:x.id,name:x.name,role:x.role||'Team staff',key:'staff:'+x.id,kind:'staff'}))];
+    return `<details class="card" open><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:12px"><b>${esc(team)}</b><span class="mu">${drivers.length} driver(s) · ${staff.length} staff</span></summary><div class="photo-queue" style="margin-top:12px">${people.map(person=>{const img=PH[person.key];return `<details class="photo-item" data-phid="${esc(person.id)}" data-phkind="${person.kind}" data-phkey="${esc(person.key)}" data-phname="${esc(person.name)}" ontoggle="openPh(this)"><summary style="cursor:pointer">${img?`<img src="${esc(img)}" alt="">`:''}<b>${esc(person.name)}</b><div class="mu">${esc(person.role)} · ${img?'Edit picture':'Add picture'}</div></summary><div></div></details>`}).join('')||'<p class="mu">No drivers or staff in this team yet.</p>'}</div></details>`;
+  }).join('');
+  const queued=photoQueue.length?`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Pending pictures (${photoQueue.length})</h2><button onclick="uploadPhotoQueue()">Upload all pictures</button></div><p class="mu">Pictures are grouped by team and person. They stay in this browser until you upload them.</p><div class="photo-queue">${photoQueue.map((q,i)=>`<div class="photo-item"><img src="${q.data}" alt=""><div><b>${esc(q.team||'No team')}</b></div><div class="mu">${esc(q.role||'Driver')}</div><label>Name<input value="${esc(q.name)}" onchange="renameQueuedPhoto(${i},this.value)"></label><button class="g" style="width:100%" onclick="removeQueuedPhoto(${i})">Remove</button></div>`).join('')}</div></div>`:'';
   const alerts=lineupAlerts.filter(a=>a.status==='pending');
   const review=alerts.length?`<div class="card"><h2>Lineup changes to review <span class="pill">${alerts.length} pending</span></h2><p class="mu">Owner Hub checks the published <code>data/lineups.json</code> for changes. Decide whether each new name is a new driver or an existing driver's name change.</p>${alerts.map(a=>`<div class="review-item"><b>${esc(a.name)}</b> · ${esc(a.series||'')} · ${esc(a.team||'')}${a.type==='removed'?' <span class="pill">Removed from lineup</span>':''}<div class="row">${a.type==='removed'?'<span class="mu">This name disappeared from the published lineup. It is shown for context only.</span>':`<button onclick="acceptLineupNew('${a.id}')">New driver</button><label>Existing driver / old name<select id="match-${a.id}"><option value="">Choose existing driver</option>${db.drivers.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select></label><button class="g" onclick="acceptLineupRename('${a.id}')">Name change</button>`}<button class="g" onclick="dismissLineupAlert('${a.id}')">Dismiss</button></div></div>`).join('')}</div>`:'';
-  return `${review}${queued}<div class="card"><h2>Driver pictures (${list.length})</h2><p class="mu">Save Picture adds the cropped image to your pending queue. It does not upload it. You can queue several pictures, correct their names, then upload them together.</p>${list.map(n=>{const img=PH[n.toLowerCase()];return `<details class="card" data-n="${esc(n)}" ontoggle="openPh(this)"><summary style="cursor:pointer">${img?`<img src="${esc(img)}" alt="" style="width:32px;height:32px;border-radius:50%;vertical-align:middle"> `:''}<b>${esc(n)}</b> · ${img?'Edit picture':'Add picture'}</summary><div></div></details>`}).join('')}</div>`;
+  return `${review}${queued}<div class="card"><h2>Team picture library</h2><p class="mu">Pictures are organized by team. Each team includes its drivers and leadership/staff, including CEOs and Directors. Driver photos keep the existing driver-name key used by the public site; staff photos use a separate staff ID key in the same JSON file.</p>${teamCards||'<p class="mu">No teams yet. Add drivers or team staff in the Roster tab first.</p>'}</div>`;
 }
 function openPh(el){
   const box=el.querySelector('div');
   if(!el.open){box.innerHTML='';return}
-  document.querySelectorAll('details[data-n]').forEach(o=>{if(o!==el){o.open=false;o.querySelector('div').innerHTML=''}});
-  pasted=null;pic=null;const n=phName=el.dataset.n;
+  document.querySelectorAll('details[data-phid]').forEach(o=>{if(o!==el){o.open=false;o.querySelector('div').innerHTML=''}});
+  pasted=null;pic=null;phTarget={id:el.dataset.phid,kind:el.dataset.phkind};phName=el.dataset.phname;phKey=el.dataset.phkey;
   box.innerHTML=`<label>Picture<input id="ph-f" type="file" accept="image/*" onchange="pasted=null;loadPic(this.files[0])"></label><p>Or paste an image with Cmd+V (Ctrl+V on Windows).</p><div id="ph-v"></div><button onclick="savePhoto(this)">Save picture to queue</button>`;
-  const img=PH[n.toLowerCase()];
-  if(img)fetch(img).then(r=>r.blob()).then(f=>{if(phName===n&&!pic)loadPic(f)});
+  const img=PH[phKey];
+  if(img)fetch(img).then(r=>r.blob()).then(f=>{if(phKey===el.dataset.phkey&&!pic)loadPic(f)});
 }
 async function savePhoto(btn){
-  const name=phName,file=pic;
-  if(!name||!file)return msg('Choose a driver and a photo first.',1);
+  const name=phName,file=pic,target=phTarget;
+  if(!name||!file||!target)return msg('Choose a person and a photo first.',1);
   try{
     const c=document.createElement('canvas');c.width=c.height=160;
     c.getContext('2d').drawImage($('#ph-c'),0,0,160,160);
     const data=c.toDataURL('image/jpeg',.8);
-    const existing=photoQueue.findIndex(q=>q.name.toLowerCase()===name.toLowerCase());
-    if(existing>=0){
-      if(!confirm(`There is already a queued picture for ${name}. Replace it?`))return;
-      photoQueue[existing].data=data;
-    }else photoQueue.push({id:uid(),name,data});
+    const driver=db.drivers.find(d=>d.id===target.id),staff=db.teamStaff.find(x=>x.id===target.id);
+    const person=target.kind==='driver'?driver:staff;
+    const key=target.kind==='driver'?String(person?.name||name).toLowerCase():'staff:'+target.id;
+    photoQueue.push({id:uid(),name,key,kind:target.kind,team:person?.team||'',role:target.kind==='driver'?'Driver':(person?.role||'Team staff'),personId:target.id,data});
     localStorage.setItem('vws-photo-queue',JSON.stringify(photoQueue));
-    msg(`Picture queued for ${name}. Nothing has been uploaded.`);
-    R();
+    msg(`Picture queued for ${name}. Nothing has been uploaded.`);R();
   }catch(e){msg('Could not queue this picture. It may be too large for browser storage.',1)}
 }
 function renameQueuedPhoto(i,name){
   name=String(name||'').trim();
   if(!name)return msg('A queued picture needs a driver name.',1);
-  if(photoQueue.some((q,j)=>j!==i&&q.name.toLowerCase()===name.toLowerCase()))return msg('That name already has a queued picture. Duplicate names are not allowed.',1);
-  photoQueue[i].name=name;localStorage.setItem('vws-photo-queue',JSON.stringify(photoQueue));R();
+  photoQueue[i].name=name;if(photoQueue[i].kind==='driver')photoQueue[i].key=name.toLowerCase();localStorage.setItem('vws-photo-queue',JSON.stringify(photoQueue));R();
 }
 function removeQueuedPhoto(i){photoQueue.splice(i,1);localStorage.setItem('vws-photo-queue',JSON.stringify(photoQueue));R()}
 async function uploadPhotoQueue(){
   if(!photoQueue.length)return msg('There are no queued pictures.',1);
   if(!cfg.token)return msg('Add your password in Backup & settings first.',1);
-  const namesSeen=new Set();
-  for(const q of photoQueue){const k=q.name.trim().toLowerCase();if(!k||namesSeen.has(k))return msg('Fix blank or duplicate driver names before uploading.',1);namesSeen.add(k)}
+  for(const q of photoQueue){if(!q.name.trim())return msg('Fix blank driver names before uploading.',1)}
   try{
     const url=`${WORKER}/data/driver-photos.json`,headers={Authorization:'Bearer '+cfg.token,'Content-Type':'application/json'};
     const get=await fetch(url+'?t='+Date.now(),{headers});
     if(!get.ok&&get.status!==404)throw get.status;
     const old=get.ok?await get.json():null;
     const all=old?JSON.parse(decodeURIComponent(escape(atob(old.content.replace(/\n/g,''))))):{};
-    photoQueue.forEach(q=>{all[q.name.toLowerCase()]=q.data;if(q.removeKey&&q.removeKey!==q.name.toLowerCase())delete all[q.removeKey]});
+    photoQueue.forEach(q=>{const key=q.key||q.name.toLowerCase();all[key]=q.data;if(q.removeKey&&q.removeKey!==key)delete all[q.removeKey]});
     const content=btoa(unescape(encodeURIComponent(JSON.stringify(all))));
     if(content.length>1300000)throw 'full';
     const put=await fetch(url,{method:'PUT',headers,body:JSON.stringify({content,sha:old?old.sha:undefined,message:`Upload ${photoQueue.length} driver photo(s)`})});
     if(!put.ok)throw put.status;
-    photoQueue.forEach(q=>PH[q.name.toLowerCase()]=q.data);
+    photoQueue.forEach(q=>PH[q.key||q.name.toLowerCase()]=q.data);
     const count=photoQueue.length;photoQueue=[];localStorage.setItem('vws-photo-queue','[]');
     msg(`${count} picture(s) uploaded successfully. They should appear on the site shortly.`);
     R();
@@ -210,7 +213,6 @@ async function uploadPhotoQueue(){
 }
 function acceptLineupNew(id){
   const a=lineupAlerts.find(x=>x.id===id);if(!a)return;
-  if(drv(a.name))return msg('That driver already exists on the roster. Use Name change or dismiss this alert.',1);
   db.drivers.push({id:uid(),name:a.name,roblox:'',discord:'',team:a.team||'',series:a.series||'',no:'',site:1});
   a.status='accepted-new';save();localStorage.setItem('vws-lineup-alerts',JSON.stringify(lineupAlerts));msg(`${a.name} added as a new driver.`);R();
 }
@@ -218,7 +220,6 @@ function acceptLineupRename(id){
   const a=lineupAlerts.find(x=>x.id===id),sel=$('#match-'+id),d=sel&&db.drivers.find(x=>x.id===sel.value);
   if(!a||!d)return msg('Choose the existing driver whose name changed.',1);
   const old=d.name,newName=a.name;
-  if(drv(newName)&&drv(newName).id!==d.id)return msg('That name is already used by another driver. Resolve the duplicate first.',1);
   d.name=newName;if(a.team)d.team=a.team;if(a.series)d.series=a.series;
   if(PH[old.toLowerCase()]){
     const already=photoQueue.find(q=>q.name.toLowerCase()===newName.toLowerCase());
@@ -235,7 +236,7 @@ function dismissLineupAlert(id){lineupAlerts=lineupAlerts.map(a=>a.id===id?{...a
 const TABS=[['results','Add results'],['standings','Standings'],['attendance','Attendance'],['roster','Roster'],['pen','Penalty points'],['photos','Drivers'],['backup','Backup & settings']];
 const ST=['OK','DNF','DNS','DSQ'];
 function ld(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
-let db=Object.assign(DEF(),ld('vws-hub-db',{}));fixSet();
+let db=Object.assign(DEF(),ld('vws-hub-db',{}));db.teamStaff=Array.isArray(db.teamStaff)?db.teamStaff:[];fixSet();
 const WORKER='https://vws-publish.vmsjemetrius.workers.dev'.replace(/\/+$/,'');
 let cfg=Object.assign({repo:'jemetr1us/Velocity-Motorsport-Series',branch:'main',token:'',src:'data/lineups.json'},ld('vws-hub-cfg',{}));
 let tab='results',sSer=db.set.series[0],aSer=db.set.series[0],aRound='';
@@ -377,40 +378,55 @@ function setAtt(id,v){
   db.att=db.att.filter(a=>!(a.series==aSer&&a.round==aRound&&a.driver==id));
   if(v!='-')db.att.push({series:aSer,round:aRound,driver:id,s:v});save();R();
 }
-/* ---------- roster ---------- */
+/* ---------- team-based roster ---------- */
+function rosterTeams(){
+  return [...new Set([...db.drivers.map(d=>String(d.team||'').trim()),...db.teamStaff.map(x=>String(x.team||'').trim())].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+}
 function Tros(){
+  const teams=rosterTeams();
+  const teamOptions=teams.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  const roles=['CEO','Director','Team Manager','Team Principal','Engineer','Mechanic','Social Media','Reserve Driver','Other'];
+  const grouped=teams.map(team=>{
+    const drivers=db.drivers.filter(d=>(d.team||'').trim()===team);
+    const staff=db.teamStaff.filter(x=>x.team===team);
+    return `<details class="card" open><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:12px"><b>${esc(team)}</b><span class="mu">${drivers.length} driver(s) · ${staff.length} staff</span></summary>
+    <h3>Drivers</h3><div class="tw"><table><tr><th>Name</th><th>Roblox</th><th>Discord</th><th>Series</th><th>No.</th><th></th></tr>
+    ${drivers.map(d=>`<tr><td><input value="${esc(d.name)}" onchange="renameRosterDriver('${d.id}',this.value)"></td><td><input value="${esc(d.roblox)}" onchange="updateDriver('${d.id}','roblox',this.value)"></td><td><input value="${esc(d.discord)}" onchange="updateDriver('${d.id}','discord',this.value)"></td><td>${sel(['',...db.set.series],d.series,`onchange="updateDriver('${d.id}','series',this.value)"`)}</td><td><input value="${esc(d.no)}" style="width:60px" onchange="updateDriver('${d.id}','no',this.value)"></td><td><button class="x" onclick="delDrv('${d.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="6" class="mu">No drivers assigned to this team yet.</td></tr>'}</table></div>
+    <h3>Team leadership & staff</h3><div class="tw"><table><tr><th>Role</th><th>Name</th><th>Roblox / Discord</th><th></th></tr>
+    ${staff.map(x=>`<tr><td><input value="${esc(x.role)}" onchange="updateStaff('${x.id}','role',this.value)" list="team-roles"></td><td><input value="${esc(x.name)}" onchange="updateStaff('${x.id}','name',this.value)"></td><td><input value="${esc(x.handle||'')}" placeholder="Username / contact" onchange="updateStaff('${x.id}','handle',this.value)"></td><td><button class="x" onclick="removeStaff('${x.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="mu">No team leadership or staff added yet.</td></tr>'}</table></div></details>`;
+  }).join('');
   return `<div class="card"><h2>Add a driver</h2><div class="row">
   <label>Name<input id="r-n"></label><label>Roblox username<input id="r-r"></label><label>Discord username<input id="r-d"></label>
-  <label>Team<input id="r-t"></label><label>Series${sel(db.set.series,db.set.series[0],'id="r-s"')}</label>
+  <label>Team<select id="r-t"><option value="">Choose team</option>${teamOptions}</select></label><label>Or new team<input id="r-newteam" placeholder="Optional new team"></label><label>Series${sel(db.set.series,db.set.series[0],'id="r-s"')}</label>
   <label>No.<input id="r-no" style="width:70px"></label><button onclick="addDrv()">Add driver</button></div></div>
-  <div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-top:0"><h2 style="margin:0">Drivers (${db.drivers.length})</h2><button class="g" onclick="sync()">Sync from website</button></div><div class="tw"><table><tr><th>Name</th><th>Roblox</th><th>Discord</th><th>Team</th><th>Series</th><th>No.</th><th></th></tr>
-  ${db.drivers.map((d,i)=>`<tr>${['name','roblox','discord','team'].map(k=>`<td><input value="${esc(d[k])}" onchange="${k==='name'?`renameRosterDriver('${d.id}',this.value)`: `db.drivers[${i}].${k}=this.value;save()`}"></td>`).join('')}
-  <td>${sel(['',...db.set.series],d.series,`onchange="db.drivers[${i}].series=this.value;save()"`)}</td>
-  <td><input value="${esc(d.no)}" style="width:60px" onchange="db.drivers[${i}].no=this.value;save()"></td>
-  <td><button class="x" onclick="delDrv('${d.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="7" class="mu">No drivers yet. Add your first one above.</td></tr>'}</table></div>
-  <p class="mu">Driver names are checked case-insensitively to prevent duplicates. Lineup changes detected from the published website appear in Drivers for your review; they are not automatically added or renamed. Heads up: if your GitHub repo is public, usernames you publish here are visible to anyone. Use a private repo for the hub data if that matters.</p></div>`;
+  <div class="card"><h2>Add team leadership / staff</h2><p class="mu">Choose a team, then add its CEO, Director, or any custom role you need. Drivers are listed automatically from the driver roster.</p><div class="row">
+  <label>Team<select id="staff-team"><option value="">Choose team</option>${teamOptions}</select></label><label>Or new team<input id="staff-newteam" placeholder="Optional new team"></label>
+  <label>Role<select id="staff-role">${roles.map(r=>`<option>${r}</option>`).join('')}<option value="__custom">Custom role…</option></select></label><label>Custom role<input id="staff-custom" placeholder="e.g. Sporting Director"></label>
+  <label>Name<input id="staff-name"></label><label>Roblox / Discord<input id="staff-handle" placeholder="Optional username"></label><button onclick="addStaff()">Add team member</button></div></div>
+  <datalist id="team-roles">${roles.map(r=>`<option value="${r}">`).join('')}</datalist>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-top:0"><h2 style="margin:0">Team roster (${teams.length} teams · ${db.drivers.length} drivers · ${db.teamStaff.length} staff)</h2><button class="g" onclick="sync()">Sync drivers from website</button></div>
+  ${grouped||'<p class="mu">No teams yet. Add a driver and assign a team, or create a team member above.</p>'}
+  <p class="mu">Duplicate names are allowed. Team membership and staff roles are managed separately from driver names. Lineup changes detected from the published website appear in Drivers for your review; they are not automatically added or renamed. If your GitHub repo is public, usernames you publish here are visible to anyone.</p></div>`;
 }
 function addDrv(){
   const n=$('#r-n').value.trim();if(!n)return msg('A driver needs a name.',1);
-  if(drv(n))return msg('That driver is already on the roster.',1);
-  db.drivers.push({id:uid(),name:n,roblox:$('#r-r').value.trim(),discord:$('#r-d').value.trim(),team:$('#r-t').value.trim(),series:$('#r-s').value,no:$('#r-no').value.trim()});
+  const team=$('#r-newteam').value.trim()||$('#r-t').value.trim();
+  db.drivers.push({id:uid(),name:n,roblox:$('#r-r').value.trim(),discord:$('#r-d').value.trim(),team,series:$('#r-s').value,no:$('#r-no').value.trim()});
   save();msg('Driver added.');R();
 }
-function renameRosterDriver(id,value){
-  const d=db.drivers.find(x=>x.id===id),name=String(value||'').trim();
-  if(!d)return;
-  if(!name)return msg('A driver name cannot be blank.',1);
-  const duplicate=db.drivers.find(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase());
-  if(duplicate){msg(`That name is already used by ${duplicate.name}. Duplicate names are not allowed.`,1);R();return}
-  const old=d.name;d.name=name;
-  if(PH[old.toLowerCase()]){
-    const key=name.toLowerCase();
-    const queued=photoQueue.find(q=>q.name.toLowerCase()===key);
-    if(!queued)photoQueue.push({id:uid(),name,data:PH[old.toLowerCase()],removeKey:old.toLowerCase()});
-    localStorage.setItem('vws-photo-queue',JSON.stringify(photoQueue));
-  }
-  save();R();
+function updateDriver(id,key,value){const d=db.drivers.find(x=>x.id===id);if(!d)return;d[key]=String(value||'').trim();save();R()}
+function addStaff(){
+  const team=$('#staff-newteam').value.trim()||$('#staff-team').value.trim();
+  const name=$('#staff-name').value.trim();let role=$('#staff-role').value;
+  if(!team||!name)return msg('Choose a team and enter a name.',1);
+  if(role==='__custom')role=$('#staff-custom').value.trim();
+  if(!role)return msg('Enter a role for this person.',1);
+  db.teamStaff.push({id:uid(),team,role,name,handle:$('#staff-handle').value.trim()});
+  save();msg(`${name} added to ${team}.`);R();
 }
+function updateStaff(id,key,value){const x=db.teamStaff.find(x=>x.id===id);if(!x)return;x[key]=String(value||'').trim();save();R()}
+function removeStaff(id){if(confirm('Remove this person from the team roster?')){db.teamStaff=db.teamStaff.filter(x=>x.id!==id);save();R()}}
+function renameRosterDriver(id,value){const d=db.drivers.find(x=>x.id===id),name=String(value||'').trim();if(!d)return;if(!name)return msg('A driver name cannot be blank.',1);const old=d.name;d.name=name;if(PH[old.toLowerCase()]){const key=name.toLowerCase();const queued=photoQueue.find(q=>q.name.toLowerCase()===key);if(!queued)photoQueue.push({id:uid(),name,data:PH[old.toLowerCase()],removeKey:old.toLowerCase()});localStorage.setItem('vws-photo-queue',JSON.stringify(photoQueue))}save();R()}
 function delDrv(id){if(confirm('Remove this driver from the roster? Their past results stay in the standings.')){db.drivers=db.drivers.filter(d=>d.id!=id);save();R()}}
 /* ---------- penalty points ---------- */
 function Tpen(){
