@@ -50,14 +50,29 @@ td input,td select{width:100%}
 .photo-person-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
 .photo-person-meta b{font-size:15px;overflow-wrap:anywhere}
 .photo-person-meta .mu{font-size:12px}
-.photo-editor{margin-top:12px;padding:14px;background:rgba(5,9,22,.55);border:1px solid var(--line);border-radius:9px}
-.photo-editor>p{margin:6px 0 12px;color:var(--mu);font-size:13px}
-.photo-editor label{font-size:13px;color:var(--tx);max-width:100%}
-.photo-editor input[type=file]{width:100%;max-width:100%;margin-top:5px}
-.photo-editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.photo-preview{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
-.photo-preview canvas{width:180px!important;height:180px!important;border-radius:12px!important;border:1px solid var(--line);background:#111827;max-width:100%}
-.photo-zoom{width:min(260px,100%)}
+.photo-editor{margin-top:12px;padding:clamp(12px,3vw,18px);background:rgba(5,9,22,.72);border:1px solid var(--line);border-radius:12px;min-width:0;box-sizing:border-box;overflow:hidden}
+.photo-editor> b{display:block;font-size:15px;line-height:1.35}
+.photo-editor>p{margin:7px 0 16px;color:var(--mu);font-size:13px;line-height:1.55}
+.photo-editor label{display:block;font-size:13px;color:var(--tx);max-width:100%;min-width:0}
+.photo-editor input[type=file]{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-top:7px;padding:9px;border:1px solid var(--line);border-radius:9px;background:#0a1022;color:var(--tx);font-size:12px}
+.photo-preview{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;margin-top:16px;min-width:0}
+.photo-preview canvas{display:block;width:min(100%,280px)!important;height:auto!important;aspect-ratio:1/1;border-radius:12px!important;border:1px solid var(--line);background:#111827;max-width:100%;box-sizing:border-box}
+.photo-preview>div{width:100%;min-width:0}
+.photo-preview>div p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--mu)}
+.photo-zoom{display:block;width:100%;max-width:100%;margin-top:8px}
+.photo-editor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.photo-editor-actions button{width:100%;min-width:0;min-height:44px;padding:10px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo-item{min-width:0;box-sizing:border-box}
+.photo-item>div{min-width:0}
+@media(max-width:520px){
+  .photo-queue{grid-template-columns:minmax(0,1fr)}
+  .photo-item{padding:9px}
+  .photo-editor-actions{grid-template-columns:minmax(0,1fr)}
+  .photo-editor-actions button{white-space:normal}
+}
+@media(min-width:700px){
+  .photo-preview{grid-template-columns:minmax(180px,280px) minmax(0,1fr);align-items:center;justify-items:stretch}
+}
 
 .photo-queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.photo-item{background:#0a0f22;border:1px solid var(--line);border-radius:8px;padding:10px}.photo-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}.photo-item input{width:100%;margin:6px 0}.review-item{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;background:#0a0f22}.review-item .row{align-items:end}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--warn);font-size:12px}
 #st{font-size:13px}
@@ -95,7 +110,7 @@ async function loadPic(f){
   if(!f)return;
   try{pic=await createImageBitmap(f)}catch(e){return msg('That file is not an image I can read.',1)}
   pos={x:0,y:0,z:1};
-  $('#ph-v').innerHTML='<div class="photo-preview"><canvas id="ph-c" width="320" height="320" style="cursor:grab;touch-action:none"></canvas><div><p>Drag the image to reposition it.</p><label>Zoom<input class="photo-zoom" type="range" min="0.5" max="4" step="0.01" value="1" oninput="pos.z=+this.value;drawPic()"></label></div></div>';
+  $('#ph-v').innerHTML='<div class="photo-preview"><canvas id="ph-c" width="320" height="320" style="display:block;max-width:100%;cursor:grab;touch-action:none"></canvas><div><p>Drag the image to reposition it.</p><label>Zoom<input class="photo-zoom" type="range" min="0.5" max="4" step="0.01" value="1" oninput="pos.z=+this.value;drawPic()"></label></div></div>';
   const c=$('#ph-c');
   c.onpointerdown=e=>c.setPointerCapture(e.pointerId);
   c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId))return;const r=320/c.clientWidth;pos.x+=e.movementX*r;pos.y+=e.movementY*r;drawPic()};
