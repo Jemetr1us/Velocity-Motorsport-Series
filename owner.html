@@ -61,7 +61,7 @@ const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DEFB={F1:{fl:1,pole:1},F2:{fl:2,pole:1},F3:{fl:2,pole:1}};
-const DEF=()=>({drivers:[],teamStaff:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12,10,8,6,4,2,1],fl:0,ban:12,series:['F1','F2','F3'],bonus:JSON.parse(JSON.stringify(DEFB)),halfBonus:false}});
+const DEF=()=>({drivers:[],teamStaff:[],teams:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12,10,8,6,4,2,1],fl:0,ban:12,series:['F1','F2','F3'],bonus:JSON.parse(JSON.stringify(DEFB)),halfBonus:false}});
 /* older saved data has no per-series bonuses: fill them in (F1 FL1/Pole1, F2+F3 FL2/Pole1) */
 function fixSet(){const s=db.set=Object.assign(DEF().set,db.set||{});s.bonus=s.bonus||{};
   s.series.forEach(n=>{if(!s.bonus[n])s.bonus[n]=Object.assign({},DEFB[n]||{fl:Number(s.fl)||0,pole:0})});return db}
@@ -236,7 +236,7 @@ function dismissLineupAlert(id){lineupAlerts=lineupAlerts.map(a=>a.id===id?{...a
 const TABS=[['results','Add results'],['standings','Standings'],['attendance','Attendance'],['roster','Roster'],['pen','Penalty points'],['photos','Drivers'],['backup','Backup & settings']];
 const ST=['OK','DNF','DNS','DSQ'];
 function ld(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
-let db=Object.assign(DEF(),ld('vws-hub-db',{}));db.teamStaff=Array.isArray(db.teamStaff)?db.teamStaff:[];fixSet();
+let db=Object.assign(DEF(),ld('vws-hub-db',{}));db.teamStaff=Array.isArray(db.teamStaff)?db.teamStaff:[];db.teams=Array.isArray(db.teams)?db.teams:[];fixSet();
 const WORKER='https://vws-publish.vmsjemetrius.workers.dev'.replace(/\/+$/,'');
 let cfg=Object.assign({repo:'jemetr1us/Velocity-Motorsport-Series',branch:'main',token:'',src:'data/lineups.json'},ld('vws-hub-cfg',{}));
 let tab='results',sSer=db.set.series[0],aSer=db.set.series[0],aRound='';
@@ -380,33 +380,61 @@ function setAtt(id,v){
 }
 /* ---------- team-based roster ---------- */
 function rosterTeams(){
-  return [...new Set([...db.drivers.map(d=>String(d.team||'').trim()),...db.teamStaff.map(x=>String(x.team||'').trim())].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  return [...new Set([...db.teams,...db.drivers.map(d=>String(d.team||'').trim()),...db.teamStaff.map(x=>String(x.team||'').trim())].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 }
 function Tros(){
   const teams=rosterTeams();
   const teamOptions=teams.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
   const roles=['CEO','Director','Team Manager','Team Principal','Engineer','Mechanic','Social Media','Reserve Driver','Other'];
-  const grouped=teams.map(team=>{
+  const grouped=teams.map((team,i)=>{
     const drivers=db.drivers.filter(d=>(d.team||'').trim()===team);
     const staff=db.teamStaff.filter(x=>x.team===team);
+    const key='teamquick'+i, safeTeam=encodeURIComponent(team);
     return `<details class="card" open><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:12px"><b>${esc(team)}</b><span class="mu">${drivers.length} driver(s) · ${staff.length} staff</span></summary>
     <h3>Drivers</h3><div class="tw"><table><tr><th>Name</th><th>Roblox</th><th>Discord</th><th>Series</th><th>No.</th><th></th></tr>
     ${drivers.map(d=>`<tr><td><input value="${esc(d.name)}" onchange="renameRosterDriver('${d.id}',this.value)"></td><td><input value="${esc(d.roblox)}" onchange="updateDriver('${d.id}','roblox',this.value)"></td><td><input value="${esc(d.discord)}" onchange="updateDriver('${d.id}','discord',this.value)"></td><td>${sel(['',...db.set.series],d.series,`onchange="updateDriver('${d.id}','series',this.value)"`)}</td><td><input value="${esc(d.no)}" style="width:60px" onchange="updateDriver('${d.id}','no',this.value)"></td><td><button class="x" onclick="delDrv('${d.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="6" class="mu">No drivers assigned to this team yet.</td></tr>'}</table></div>
+    <div class="card" style="margin:12px 0;padding:12px;border-left-color:var(--ok)"><b>Quick-add driver to ${esc(team)}</b><div class="row">
+    <label>Name<input id="${key}-dn" placeholder="Driver name"></label><label>Roblox username<input id="${key}-dr"></label><label>Discord username<input id="${key}-dd"></label><label>Series${sel(db.set.series,db.set.series[0],`id="${key}-ds"`)}</label><label>No.<input id="${key}-no" style="width:70px"></label><button onclick="addDriverToTeam('${safeTeam}','${key}')">Add driver to team</button></div></div>
     <h3>Team leadership & staff</h3><div class="tw"><table><tr><th>Role</th><th>Name</th><th>Roblox / Discord</th><th></th></tr>
-    ${staff.map(x=>`<tr><td><input value="${esc(x.role)}" onchange="updateStaff('${x.id}','role',this.value)" list="team-roles"></td><td><input value="${esc(x.name)}" onchange="updateStaff('${x.id}','name',this.value)"></td><td><input value="${esc(x.handle||'')}" placeholder="Username / contact" onchange="updateStaff('${x.id}','handle',this.value)"></td><td><button class="x" onclick="removeStaff('${x.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="mu">No team leadership or staff added yet.</td></tr>'}</table></div></details>`;
+    ${staff.map(x=>`<tr><td><input value="${esc(x.role)}" onchange="updateStaff('${x.id}','role',this.value)" list="team-roles"></td><td><input value="${esc(x.name)}" onchange="updateStaff('${x.id}','name',this.value)"></td><td><input value="${esc(x.handle||'')}" placeholder="Username / contact" onchange="updateStaff('${x.id}','handle',this.value)"></td><td><button class="x" onclick="removeStaff('${x.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="mu">No team leadership or staff added yet.</td></tr>'}</table></div>
+    <div class="card" style="margin:12px 0;padding:12px;border-left-color:var(--ok)"><b>Quick-add CEO / staff to ${esc(team)}</b><div class="row">
+    <label>Role<select id="${key}-sr">${roles.map(r=>`<option>${r}</option>`).join('')}<option value="__custom">Custom role…</option></select></label><label>Custom role<input id="${key}-sc" placeholder="e.g. Sporting Director"></label><label>Name<input id="${key}-sn" placeholder="Full name"></label><label>Roblox / Discord<input id="${key}-sh" placeholder="Optional username"></label><button onclick="addStaffToTeam('${safeTeam}','${key}')">Add staff to team</button></div></div></details>`;
   }).join('');
-  return `<div class="card"><h2>Add a driver</h2><div class="row">
-  <label>Name<input id="r-n"></label><label>Roblox username<input id="r-r"></label><label>Discord username<input id="r-d"></label>
-  <label>Team<select id="r-t"><option value="">Choose team</option>${teamOptions}</select></label><label>Or new team<input id="r-newteam" placeholder="Optional new team"></label><label>Series${sel(db.set.series,db.set.series[0],'id="r-s"')}</label>
-  <label>No.<input id="r-no" style="width:70px"></label><button onclick="addDrv()">Add driver</button></div></div>
-  <div class="card"><h2>Add team leadership / staff</h2><p class="mu">Choose a team, then add its CEO, Director, or any custom role you need. Drivers are listed automatically from the driver roster.</p><div class="row">
-  <label>Team<select id="staff-team"><option value="">Choose team</option>${teamOptions}</select></label><label>Or new team<input id="staff-newteam" placeholder="Optional new team"></label>
-  <label>Role<select id="staff-role">${roles.map(r=>`<option>${r}</option>`).join('')}<option value="__custom">Custom role…</option></select></label><label>Custom role<input id="staff-custom" placeholder="e.g. Sporting Director"></label>
-  <label>Name<input id="staff-name"></label><label>Roblox / Discord<input id="staff-handle" placeholder="Optional username"></label><button onclick="addStaff()">Add team member</button></div></div>
+  return `<div class="card"><h2>Create a team</h2><p class="mu">Create the team once, then add drivers, CEOs, Directors, and other staff directly inside its team card.</p><div class="row"><label>Team name<input id="new-team-name" placeholder="e.g. McLaren"></label><button onclick="createTeam()">Create team</button></div></div>
+  <div class="card"><h2>Move an existing person</h2><p class="mu">Assign an existing driver or staff member to another team.</p><div class="row"><label>Person<select id="move-person"><option value="">Choose person</option>${db.drivers.map(d=>`<option value="driver:${d.id}">Driver · ${esc(d.name)}</option>`).join('')}${db.teamStaff.map(x=>`<option value="staff:${x.id}">Staff · ${esc(x.name)} (${esc(x.role)})</option>`).join('')}</select></label><label>New team<select id="move-team"><option value="">Choose team</option>${teamOptions}</select></label><button onclick="movePersonToTeam()">Move person</button></div></div>
   <datalist id="team-roles">${roles.map(r=>`<option value="${r}">`).join('')}</datalist>
   <div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-top:0"><h2 style="margin:0">Team roster (${teams.length} teams · ${db.drivers.length} drivers · ${db.teamStaff.length} staff)</h2><button class="g" onclick="sync()">Sync drivers from website</button></div>
-  ${grouped||'<p class="mu">No teams yet. Add a driver and assign a team, or create a team member above.</p>'}
-  <p class="mu">Duplicate names are allowed. Team membership and staff roles are managed separately from driver names. Lineup changes detected from the published website appear in Drivers for your review; they are not automatically added or renamed. If your GitHub repo is public, usernames you publish here are visible to anyone.</p></div>`;
+  ${grouped||'<p class="mu">No teams yet. Create a team above, then add people inside it.</p>'}
+  <p class="mu">Duplicate names are allowed. Team membership and staff roles are managed separately from driver names. Lineup changes detected from the published website appear in Drivers for your review; they are not automatically added or renamed.</p></div>`;
+}
+function createTeam(){
+  const name=$('#new-team-name').value.trim();
+  if(!name)return msg('Enter a team name first.',1);
+  if(rosterTeams().some(t=>t.toLowerCase()===name.toLowerCase()))return msg('That team already exists.',1);
+  db.teams.push(name);save();msg(`${name} team created.`);R();
+}
+function addDriverToTeam(encoded,key){
+  const team=decodeURIComponent(encoded),name=$(`#${key}-dn`).value.trim();
+  if(!name)return msg('Enter a driver name.',1);
+  db.drivers.push({id:uid(),name,roblox:$(`#${key}-dr`).value.trim(),discord:$(`#${key}-dd`).value.trim(),team,series:$(`#${key}-ds`).value,no:$(`#${key}-no`).value.trim(),site:1});
+  save();msg(`${name} added to ${team}.`);R();
+}
+function addStaffToTeam(encoded,key){
+  const team=decodeURIComponent(encoded),name=$(`#${key}-sn`).value.trim();
+  let role=$(`#${key}-sr`).value;
+  if(!name)return msg('Enter a name for this team member.',1);
+  if(role==='__custom')role=$(`#${key}-sc`).value.trim();
+  if(!role)return msg('Choose or enter a role.',1);
+  db.teamStaff.push({id:uid(),team,role,name,handle:$(`#${key}-sh`).value.trim()});
+  save();msg(`${name} added to ${team} as ${role}.`);R();
+}
+function movePersonToTeam(){
+  const value=$('#move-person').value,team=$('#move-team').value;
+  if(!value||!team)return msg('Choose a person and a team.',1);
+  const [kind,id]=value.split(':');
+  const person=kind==='driver'?db.drivers.find(x=>x.id===id):db.teamStaff.find(x=>x.id===id);
+  if(!person)return msg('Could not find that roster entry.',1);
+  person.team=team;save();msg(`${person.name} moved to ${team}.`);R();
 }
 function addDrv(){
   const n=$('#r-n').value.trim();if(!n)return msg('A driver needs a name.',1);
