@@ -311,5 +311,160 @@
       }
     ],
     "replace": true
+  },
+  {
+    "series": "f3",
+    "rnd": "1",
+    "rows": [
+      {
+        "pos": 1,
+        "name": "Bartos",
+        "team": "BMW Sauber F3 Team",
+        "pts": 25,
+        "gap": "32:43.004"
+      },
+      {
+        "pos": 2,
+        "name": "Infinity",
+        "team": "HitechGP F3 Team",
+        "pts": 18,
+        "gap": "+10.968"
+      },
+      {
+        "pos": 2,
+        "name": "Theo",
+        "team": "Team Sport Renault Formula Three Team",
+        "pts": 10,
+        "pole": true,
+        "half": true,
+        "status": "DNF",
+        "note": "DNF"
+      },
+      {
+        "pos": 3,
+        "name": "Dark Shadow",
+        "team": "Vanguard Sabre Motorsport F3",
+        "pts": 17,
+        "fl": true,
+        "gap": "+14.382"
+      },
+      {
+        "pos": 4,
+        "name": "Maslo",
+        "team": "BMW Sauber F3 Team",
+        "pts": 12,
+        "gap": "+34.371"
+      },
+      {
+        "pos": 5,
+        "name": "Thart",
+        "team": "Carti Racing Association F3",
+        "pts": 10,
+        "gap": "+34.413"
+      },
+      {
+        "pos": 6,
+        "name": "Kanzure",
+        "team": "GlitchGP F3 Team",
+        "pts": 8,
+        "gap": "+34.721"
+      },
+      {
+        "pos": 7,
+        "name": "Fabián",
+        "team": "Tarigy's Motorsport Team F3",
+        "pts": 6,
+        "gap": "+39.273"
+      },
+      {
+        "pos": 8,
+        "name": "Kjh",
+        "team": "Lotus Ford Apex Racing F3",
+        "pts": 4,
+        "gap": "+39.424"
+      },
+      {
+        "pos": 9,
+        "name": "Bronny James",
+        "team": "HitechGP F3 Team",
+        "pts": 2,
+        "gap": "+57.972"
+      },
+      {
+        "pos": 10,
+        "name": "Lancelot",
+        "team": "Tarigy's Motorsport F3 Team",
+        "pts": 1,
+        "gap": "+74.658"
+      },
+      {
+        "pos": 11,
+        "name": "Piti",
+        "team": "Richard Mille LM Performance F3 Team",
+        "pts": 0,
+        "gap": "+79.954"
+      },
+      {
+        "pos": 12,
+        "name": "Ruta",
+        "team": "GlitchGP F3 Team",
+        "pts": 0,
+        "gap": "+86.283"
+      },
+      {
+        "pos": 13,
+        "name": "Vitality",
+        "team": "Richard Mille LM Performance F3 Team",
+        "pts": 0,
+        "gap": "+91.239"
+      },
+      {
+        "pos": 14,
+        "name": "headsaf51",
+        "team": "Nissan Nismo F3",
+        "pts": 0,
+        "gap": "+111.712"
+      },
+      {
+        "pos": 15,
+        "name": "yktomms",
+        "team": "Lotus Ford Apex Racing F2",
+        "pts": 0,
+        "gap": "+1 LAP"
+      },
+      {
+        "pos": 16,
+        "name": "haroon",
+        "team": "Elite Carbon Motorsports F3",
+        "pts": 0,
+        "status": "DNF",
+        "note": "DNF"
+      },
+      {
+        "pos": 17,
+        "name": "Slicx",
+        "team": "Elite Carbon Motorsports F3",
+        "pts": 0,
+        "status": "DNF",
+        "note": "DNF"
+      },
+      {
+        "pos": 18,
+        "name": "Tta",
+        "team": "Alpha Tauri F3 Team",
+        "pts": 0,
+        "status": "DNF",
+        "note": "DNF"
+      },
+      {
+        "pos": 20,
+        "name": "Avda",
+        "team": "Alpha Tauri F3 Team",
+        "pts": 0,
+        "status": "DSQ",
+        "note": "DSQ"
+      }
+    ],
+    "replace": true
   }
 ]
