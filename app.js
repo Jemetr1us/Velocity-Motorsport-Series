@@ -659,6 +659,8 @@ function pointsGraph(rows){
   return `<h4 style="margin:16px 0 8px">Points by round</h4><div style="display:flex;gap:4px;align-items:flex-end;overflow-x:auto;margin-bottom:16px">${rows.map(({r,hit})=>{const p=Number(hit.pts)||0;
     return `<div style="flex:1;min-width:24px;text-align:center;font-size:11px" title="${esc(r.name)}: ${p} points">${p}<div style="height:${Math.round(p/max*70)+2}px;background:currentColor;opacity:.6"></div>R${esc(r.rnd)}</div>`}).join('')}</div>`;
 }
+let PHOTOS={};
+fetch('data/driver-photos.json?t='+Date.now()).then(r=>r.ok?r.json():{}).then(p=>PHOTOS=p).catch(()=>{});
 function openDriver(s,name){
   const c=canon(s,name);
   const se=D.standings[s].drivers.find(d=>canon(s,d.name)===c), li=lineupFor(s,name);
@@ -674,6 +676,7 @@ function openDriver(s,name){
   const pos=se?[...D.standings[s].drivers].filter(d=>!d.hidden).sort((a,b)=>b.pts-a.pts).findIndex(d=>d===se)+1:null;
   $('modalBox').innerHTML=`<button class="modal-x" aria-label="Close" onclick="closeModal()">×</button>
   <div class="kicker">${esc(FULL[s])}${li&&li.num&&li.num!=='—'?' · #'+esc(li.num):''}${li&&li.code&&li.code!=='—'?' · '+esc(li.code):''}</div>
+  ${PHOTOS[String(se?se.name:name).toLowerCase()]?`<img src="${esc(PHOTOS[String(se?se.name:name).toLowerCase()])}" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover">`:''}
   <h2>${esc(se?se.name:name)}</h2><div class="m-sub">${esc(team)}</div>
   <div class="m-stats"><div><strong>${pos?'P'+pos:'—'}</strong><span>Standing</span></div><div><strong>${se?se.pts:'—'}</strong><span>Points</span></div><div><strong>${wins}</strong><span>Wins</span></div><div><strong>${pods}</strong><span>Podiums</span></div><div><strong>${poles} / ${fls}</strong><span>Poles / FL</span></div></div>
   ${pointsGraph(rows)}

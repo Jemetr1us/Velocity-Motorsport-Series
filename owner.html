@@ -64,7 +64,32 @@ const DEF=()=>({drivers:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12
 /* older saved data has no per-series bonuses: fill them in (F1 FL1/Pole1, F2+F3 FL2/Pole1) */
 function fixSet(){const s=db.set=Object.assign(DEF().set,db.set||{});s.bonus=s.bonus||{};
   s.series.forEach(n=>{if(!s.bonus[n])s.bonus[n]=Object.assign({},DEFB[n]||{fl:Number(s.fl)||0,pole:0})});return db}
-const TABS=[['results','Add results'],['standings','Standings'],['attendance','Attendance'],['roster','Roster'],['pen','Penalty points'],['backup','Backup & settings']];
+function Tphoto(){return `<h2>Driver photos</h2><p>Pick a driver and an image. It is cropped to a square and appears on their profile.</p>
+<label>Driver<input id="ph-n" list="dn"></label><label>Photo<input id="ph-f" type="file" accept="image/*"></label> <button onclick="savePhoto(this)">Upload photo</button>`}
+async function savePhoto(btn){
+  const name=$('#ph-n').value.trim(),file=$('#ph-f').files[0];
+  if(!name||!file)return msg('Choose a driver and a photo first.',1);
+  if(!cfg.token)return msg('Add your password in Backup & settings first.',1);
+  btn.disabled=true;
+  try{
+    const img=await createImageBitmap(file),side=Math.min(img.width,img.height),c=document.createElement('canvas');
+    c.width=c.height=160;
+    c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,160,160);
+    const url=`${WORKER}/data/driver-photos.json`,headers={Authorization:'Bearer '+cfg.token,'Content-Type':'application/json'};
+    const get=await fetch(url+'?t='+Date.now(),{headers});
+    if(!get.ok&&get.status!==404)throw get.status;
+    const old=get.ok?await get.json():null;
+    const all=old?JSON.parse(decodeURIComponent(escape(atob(old.content.replace(/\n/g,''))))):{};
+    all[name.toLowerCase()]=c.toDataURL('image/jpeg',.8);
+    const content=btoa(unescape(encodeURIComponent(JSON.stringify(all))));
+    if(content.length>1300000)throw 'full';
+    const put=await fetch(url,{method:'PUT',headers,body:JSON.stringify({content,sha:old?old.sha:undefined,message:'Photo for '+name})});
+    if(!put.ok)throw put.status;
+    msg('Photo uploaded. It appears on the site in a few minutes.');
+  }catch(e){msg(e===401?'Wrong password.':e===403?'Update and deploy worker.js first.':e==='full'?'Photo storage is full.':'Upload failed ('+(e.message||e)+').',1)}
+  btn.disabled=false;
+}
+const TABS=[['results','Add results'],['standings','Standings'],['attendance','Attendance'],['roster','Roster'],['pen','Penalty points'],['photos','Driver photos'],['backup','Backup & settings']];
 const ST=['OK','DNF','DNS','DSQ'];
 function ld(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
 let db=Object.assign(DEF(),ld('vws-hub-db',{}));fixSet();
@@ -78,7 +103,7 @@ function msg(t,e){const m=$('#msg');m.textContent=t;m.className=e?'e':'';m.style
 function save(){try{localStorage.setItem('vws-hub-db',JSON.stringify(db))}catch(e){}$('#st').textContent='Unpublished changes';$('#st').className='warn'}
 function R(){
   $('#nav').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="tab='${t[0]}';R()">${t[1]}</button>`).join('');
-  $('#main').innerHTML=`<datalist id="dn">${db.drivers.map(d=>`<option value="${esc(d.name)}">`).join('')}</datalist>`+({results:Tres,standings:Tstand,attendance:Tatt,roster:Tros,pen:Tpen,backup:Tback})[tab]();
+  $('#main').innerHTML=`<datalist id="dn">${db.drivers.map(d=>`<option value="${esc(d.name)}">`).join('')}</datalist>`+({results:Tres,standings:Tstand,attendance:Tatt,roster:Tros,pen:Tpen,photos:Tphoto,backup:Tback})[tab]();
 }
 const names=()=>db.drivers.map(d=>d.name);
 const drv=n=>db.drivers.find(d=>d.name.toLowerCase()==String(n).toLowerCase().trim());
