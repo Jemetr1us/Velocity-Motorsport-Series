@@ -64,10 +64,18 @@ const DEF=()=>({drivers:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12
 /* older saved data has no per-series bonuses: fill them in (F1 FL1/Pole1, F2+F3 FL2/Pole1) */
 function fixSet(){const s=db.set=Object.assign(DEF().set,db.set||{});s.bonus=s.bonus||{};
   s.series.forEach(n=>{if(!s.bonus[n])s.bonus[n]=Object.assign({},DEFB[n]||{fl:Number(s.fl)||0,pole:0})});return db}
-function Tphoto(){return `<h2>Driver photos</h2><p>Pick a driver and an image. It is cropped to a square and appears on their profile.</p>
-<label>Driver<input id="ph-n" list="dn"></label><label>Photo<input id="ph-f" type="file" accept="image/*"></label> <button onclick="savePhoto(this)">Upload photo</button>`}
+let pasted=null;
+document.addEventListener('paste',e=>{
+  if(tab!=='photos')return;
+  const f=[...e.clipboardData.files].find(x=>x.type.startsWith('image/'));
+  if(!f)return;
+  e.preventDefault();pasted=f;$('#ph-f').value='';
+  $('#ph-v').innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Pasted image" style="max-width:160px;max-height:160px">`;
+});
+function Tphoto(){pasted=null;return `<h2>Driver photos</h2><p>Pick a driver and an image. It is cropped to a square and appears on their profile.</p>
+<label>Driver<input id="ph-n" list="dn"></label><label>Photo<input id="ph-f" type="file" accept="image/*" onchange="pasted=null;$('#ph-v').innerHTML=''"></label> <button onclick="savePhoto(this)">Upload photo</button><p>Or copy an image and paste it here with Cmd+V (Ctrl+V on Windows).</p><div id="ph-v"></div>`}
 async function savePhoto(btn){
-  const name=$('#ph-n').value.trim(),file=$('#ph-f').files[0];
+  const name=$('#ph-n').value.trim(),file=pasted||$('#ph-f').files[0];
   if(!name||!file)return msg('Choose a driver and a photo first.',1);
   if(!cfg.token)return msg('Add your password in Backup & settings first.',1);
   btn.disabled=true;
