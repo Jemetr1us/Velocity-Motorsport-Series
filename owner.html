@@ -64,25 +64,40 @@ const DEF=()=>({drivers:[],results:[],adj:[],att:[],pen:[],set:{pts:[25,18,15,12
 /* older saved data has no per-series bonuses: fill them in (F1 FL1/Pole1, F2+F3 FL2/Pole1) */
 function fixSet(){const s=db.set=Object.assign(DEF().set,db.set||{});s.bonus=s.bonus||{};
   s.series.forEach(n=>{if(!s.bonus[n])s.bonus[n]=Object.assign({},DEFB[n]||{fl:Number(s.fl)||0,pole:0})});return db}
-let pasted=null;
+let pasted=null,pic=null,pos={x:0,y:0,z:1};
+function drawPic(){
+  const c=$('#ph-c');if(!c||!pic)return;
+  const g=c.getContext('2d'),k=Math.min(320/pic.width,320/pic.height)*pos.z,w=pic.width*k,h=pic.height*k;
+  g.fillStyle='#1b2024';g.fillRect(0,0,320,320);
+  g.drawImage(pic,(320-w)/2+pos.x,(320-h)/2+pos.y,w,h);
+}
+async function loadPic(f){
+  if(!f)return;
+  try{pic=await createImageBitmap(f)}catch(e){return msg('That file is not an image I can read.',1)}
+  pos={x:0,y:0,z:1};
+  $('#ph-v').innerHTML='<p>Drag to move. Use the slider to zoom.</p><canvas id="ph-c" width="320" height="320" style="width:240px;height:240px;border-radius:50%;cursor:grab;touch-action:none"></canvas><br><input type="range" min="0.5" max="4" step="0.01" value="1" style="width:240px" oninput="pos.z=+this.value;drawPic()">';
+  const c=$('#ph-c');
+  c.onpointerdown=e=>c.setPointerCapture(e.pointerId);
+  c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId))return;const r=320/c.clientWidth;pos.x+=e.movementX*r;pos.y+=e.movementY*r;drawPic()};
+  drawPic();
+}
 document.addEventListener('paste',e=>{
   if(tab!=='photos')return;
   const f=[...e.clipboardData.files].find(x=>x.type.startsWith('image/'));
   if(!f)return;
-  e.preventDefault();pasted=f;$('#ph-f').value='';
-  $('#ph-v').innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Pasted image" style="max-width:160px;max-height:160px">`;
+  e.preventDefault();pasted=f;$('#ph-f').value='';loadPic(f);
 });
-function Tphoto(){pasted=null;return `<h2>Driver photos</h2><p>Pick a driver and an image. It is cropped to a square and appears on their profile.</p>
-<label>Driver<input id="ph-n" list="dn"></label><label>Photo<input id="ph-f" type="file" accept="image/*" onchange="pasted=null;$('#ph-v').innerHTML=''"></label> <button onclick="savePhoto(this)">Upload photo</button><p>Or copy an image and paste it here with Cmd+V (Ctrl+V on Windows).</p><div id="ph-v"></div>`}
+function Tphoto(){pasted=null;pic=null;return `<h2>Driver photos</h2><p>Pick a driver and an image. It is cropped to a square and appears on their profile.</p>
+<label>Driver<input id="ph-n" list="dn"></label><label>Photo<input id="ph-f" type="file" accept="image/*" onchange="pasted=null;loadPic(this.files[0])"></label> <button onclick="savePhoto(this)">Upload photo</button><p>Or copy an image and paste it here with Cmd+V (Ctrl+V on Windows).</p><div id="ph-v"></div>`}
 async function savePhoto(btn){
   const name=$('#ph-n').value.trim(),file=pasted||$('#ph-f').files[0];
   if(!name||!file)return msg('Choose a driver and a photo first.',1);
   if(!cfg.token)return msg('Add your password in Backup & settings first.',1);
   btn.disabled=true;
   try{
-    const img=await createImageBitmap(file),side=Math.min(img.width,img.height),c=document.createElement('canvas');
-    c.width=c.height=160;
-    c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,160,160);
+    if(!pic)throw 'no image';
+    const c=document.createElement('canvas');c.width=c.height=160;
+    c.getContext('2d').drawImage($('#ph-c'),0,0,160,160);
     const url=`${WORKER}/data/driver-photos.json`,headers={Authorization:'Bearer '+cfg.token,'Content-Type':'application/json'};
     const get=await fetch(url+'?t='+Date.now(),{headers});
     if(!get.ok&&get.status!==404)throw get.status;
