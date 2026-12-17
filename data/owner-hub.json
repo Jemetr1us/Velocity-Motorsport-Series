@@ -261,16 +261,6 @@
       "site": 1
     },
     {
-      "id": "sdej7xp",
-      "name": "Sandals",
-      "roblox": "",
-      "discord": "",
-      "team": "Carti Racing Association F1 Team",
-      "series": "F1",
-      "no": "",
-      "site": 1
-    },
-    {
       "id": "jyjw4xi",
       "name": "syxe the sauce",
       "roblox": "",
@@ -571,16 +561,6 @@
       "site": 1
     },
     {
-      "id": "ns9e0pa",
-      "name": "Pure",
-      "roblox": "",
-      "discord": "",
-      "team": "BMW Sauber F2 Team",
-      "series": "F2",
-      "no": "",
-      "site": 1
-    },
-    {
       "id": "by3ns15",
       "name": "Wrungus",
       "roblox": "",
@@ -871,16 +851,6 @@
       "site": 1
     },
     {
-      "id": "zhewifs",
-      "name": "Palmsesra",
-      "roblox": "",
-      "discord": "",
-      "team": "Carti Racing Association F3",
-      "series": "F3",
-      "no": "",
-      "site": 1
-    },
-    {
       "id": "2523d7r",
       "name": "Drc",
       "roblox": "",
@@ -951,16 +921,6 @@
       "site": 1
     },
     {
-      "id": "nsoaeno",
-      "name": "luddster",
-      "roblox": "",
-      "discord": "",
-      "team": "Acura Factory Team",
-      "series": "F1",
-      "no": "",
-      "site": 1
-    },
-    {
       "id": "8f10cw0",
       "name": "Jardin",
       "roblox": "",
@@ -977,16 +937,6 @@
       "discord": "",
       "team": "Vanguard Sabre Motorsport F2",
       "series": "F2",
-      "no": "",
-      "site": 1
-    },
-    {
-      "id": "mcj8vt0",
-      "name": "Racer_SOCKS76",
-      "roblox": "",
-      "discord": "",
-      "team": "GlitchGP F1 Team",
-      "series": "F1",
       "no": "",
       "site": 1
     },
@@ -1013,16 +963,6 @@
     {
       "id": "867z323",
       "name": "Crocs",
-      "roblox": "",
-      "discord": "",
-      "team": "Carti Racing Association F1 Team",
-      "series": "F1",
-      "no": "",
-      "site": 1
-    },
-    {
-      "id": "0bicl0x",
-      "name": "syxe the dictator",
       "roblox": "",
       "discord": "",
       "team": "Carti Racing Association F1 Team",
@@ -1149,8 +1089,136 @@
       "series": "F3",
       "no": "",
       "site": 1
+    },
+    {
+      "id": "yf24syo",
+      "name": "Octi (despacito)",
+      "roblox": "",
+      "discord": "",
+      "team": "Ford TRG Motorsport",
+      "series": "F1",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "j1o2hkk",
+      "name": "Jardin (Da Igbo)",
+      "roblox": "",
+      "discord": "",
+      "team": "Richard Mille LM Performance F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "cej3l4n",
+      "name": "Gambia_pole (@gambiababy)",
+      "roblox": "",
+      "discord": "",
+      "team": "Vanguard Sabre Motorsport F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "6kamert",
+      "name": "i miss alice",
+      "roblox": "",
+      "discord": "",
+      "team": "Lotus Ford Apex Racing F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "br489jo",
+      "name": "ringo (@RingoRyan11)",
+      "roblox": "",
+      "discord": "",
+      "team": "Richard Mille LM Performance F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "y2bhftv",
+      "name": "Chico",
+      "roblox": "",
+      "discord": "",
+      "team": "Team Sport Renault Formula Two Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "z6x217t",
+      "name": "Mike",
+      "roblox": "",
+      "discord": "",
+      "team": "HitechGP F2 Team",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "mvmv5xn",
+      "name": "Bobby",
+      "roblox": "",
+      "discord": "",
+      "team": "Lotus Ford Apex Racing F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "xv42cou",
+      "name": "Tarra",
+      "roblox": "",
+      "discord": "",
+      "team": "Carti Racing Association F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "dvdofn4",
+      "name": "Jin",
+      "roblox": "",
+      "discord": "",
+      "team": "Carti Racing Association F2",
+      "series": "F2",
+      "no": "",
+      "site": 1
+    },
+    {
+      "id": "6txh938",
+      "name": "Oli",
+      "roblox": "",
+      "discord": "",
+      "team": "Elite Carbon Motorsports F2",
+      "series": "F2",
+      "no": ""
+    },
+    {
+      "id": "xylcbga",
+      "name": "haroon",
+      "roblox": "",
+      "discord": "",
+      "team": "Elite Carbon Motorsports F3",
+      "series": "F3",
+      "no": ""
+    },
+    {
+      "id": "0y65x66",
+      "name": "Nath",
+      "roblox": "",
+      "discord": "",
+      "team": "HitechGP F2 Team",
+      "series": "F2",
+      "no": ""
     }
   ],
+  "teamStaff": [],
   "results": [
     {
       "id": "rwr0mo8",
@@ -1570,6 +1638,214 @@
           "pos": 20,
           "driver": "Gamrin",
           "team": "Nissan Nismo F2",
+          "status": "DSQ",
+          "gap": "",
+          "pole": false,
+          "fl": false,
+          "half": false
+        }
+      ]
+    },
+    {
+      "id": "cs0qu4x",
+      "series": "F3",
+      "round": "1",
+      "track": "Monza",
+      "rows": [
+        {
+          "pos": 1,
+          "driver": "Bartos",
+          "team": "BMW Sauber F3 Team",
+          "status": "OK",
+          "gap": "32:43.004",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 2,
+          "driver": "Infinity",
+          "team": "HitechGP F3 Team",
+          "status": "OK",
+          "gap": "+10.968",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 3,
+          "driver": "Dark Shadow",
+          "team": "Vanguard Sabre Motorsport F3",
+          "status": "OK",
+          "gap": "+14.382",
+          "pole": false,
+          "fl": true,
+          "half": false
+        },
+        {
+          "pos": 4,
+          "driver": "Maslo",
+          "team": "BMW Sauber F3 Team",
+          "status": "OK",
+          "gap": "+34.371",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 5,
+          "driver": "Thart",
+          "team": "Carti Racing Association F3",
+          "status": "OK",
+          "gap": "+34.413",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 6,
+          "driver": "Kanzure",
+          "team": "GlitchGP F3 Team",
+          "status": "OK",
+          "gap": "+34.721",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 7,
+          "driver": "Fabián",
+          "team": "Tarigy's Motorsport Team F3",
+          "status": "OK",
+          "gap": "+39.273",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 8,
+          "driver": "Kjh",
+          "team": "Lotus Ford Apex Racing F3",
+          "status": "OK",
+          "gap": "+39.424",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 9,
+          "driver": "Bronny James",
+          "team": "HitechGP F3 Team",
+          "status": "OK",
+          "gap": "+57.972",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 10,
+          "driver": "Lancelot",
+          "team": "Tarigy's Motorsport F3 Team",
+          "status": "OK",
+          "gap": "+74.658",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 11,
+          "driver": "Piti",
+          "team": "Richard Mille LM Performance F3 Team",
+          "status": "OK",
+          "gap": "+79.954",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 12,
+          "driver": "Ruta",
+          "team": "GlitchGP F3 Team",
+          "status": "OK",
+          "gap": "+86.283",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 13,
+          "driver": "Vitality",
+          "team": "Richard Mille LM Performance F3 Team",
+          "status": "OK",
+          "gap": "+91.239",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 14,
+          "driver": "headsaf51",
+          "team": "Nissan Nismo F3",
+          "status": "OK",
+          "gap": "+111.712",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 15,
+          "driver": "yktomms",
+          "team": "Lotus Ford Apex Racing F2",
+          "status": "OK",
+          "gap": "+1 LAP",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 16,
+          "driver": "haroon",
+          "team": "Elite Carbon Motorsports F3",
+          "status": "DNF",
+          "gap": "",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 17,
+          "driver": "Slicx",
+          "team": "Elite Carbon Motorsports F3",
+          "status": "DNF",
+          "gap": "",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 18,
+          "driver": "Tta",
+          "team": "Alpha Tauri F3 Team",
+          "status": "DNF",
+          "gap": "",
+          "pole": false,
+          "fl": false,
+          "half": false
+        },
+        {
+          "pos": 2,
+          "driver": "Theo",
+          "team": "Team Sport Renault Formula Three Team",
+          "status": "DNF",
+          "gap": "",
+          "pole": true,
+          "fl": false,
+          "half": true
+        },
+        {
+          "pos": 20,
+          "driver": "Avda",
+          "team": "Alpha Tauri F3 Team",
           "status": "DSQ",
           "gap": "",
           "pole": false,
