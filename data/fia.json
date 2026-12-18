@@ -1,5 +1,23 @@
 [
   {
+    "id": "1583568592731902148",
+    "date": "2026-12-18T19:36:13.789000+00:00",
+    "author": "Silky | Head of F1, F2 & F3",
+    "text": "@Juan | 🇪🇸  | 91 is under investigation for leaving the track and gaining an advantage \n\n@Juan | 🇪🇸  | 91 is under investigation for causing a collision",
+    "files": [],
+    "links": [],
+    "url": "https://discord.com/channels/1465084438298886176/1541422876148764763/1583568592731902148"
+  },
+  {
+    "id": "1583568224908484793",
+    "date": "2026-12-18T19:34:46.093000+00:00",
+    "author": "Silky | Head of F1, F2 & F3",
+    "text": "@𝒪𝓁𝒾/ 🇬🇧 /55 is under investigation for causing a collision \n\n@Peters | 🇨🇱 | 19 is under investigation for causing a collision\n\n@Race Ping",
+    "files": [],
+    "links": [],
+    "url": "https://discord.com/channels/1465084438298886176/1541422876148764763/1583568224908484793"
+  },
+  {
     "id": "1582462740084039831",
     "date": "2026-12-15T18:21:57.972000+00:00",
     "author": "Silky | Head of F1, F2 & F3",
@@ -241,29 +259,5 @@
     "files": [],
     "links": [],
     "url": "https://discord.com/channels/1465084438298886176/1541422876148764763/1579636173037375662"
-  },
-  {
-    "id": "1579566723584233575",
-    "date": "2026-12-07T18:34:13.833000+00:00",
-    "author": "Silky | Head of F1, F2 & F3",
-    "text": "After review, @𝒩𝒶𝒽𝒾𝓂 | 🇸🇪 | 97 has been given a 5s Time Penalty and 2 PPs for causing a collision under an SC\n\n@Race Ping",
-    "files": [],
-    "links": [],
-    "url": "https://discord.com/channels/1465084438298886176/1541422876148764763/1579566723584233575"
-  },
-  {
-    "id": "1579520367012216852",
-    "date": "2026-12-07T15:30:01.565000+00:00",
-    "author": "Alfie | Head of FIA",
-    "text": "@Alpha Tauri F3 Team [🇮🇹] @Race Ping",
-    "files": [
-      {
-        "type": "image",
-        "name": "image.png",
-        "path": "media/1541422876148764763-1579520367012216852-1.png"
-      }
-    ],
-    "links": [],
-    "url": "https://discord.com/channels/1465084438298886176/1541422876148764763/1579520367012216852"
   }
 ]
