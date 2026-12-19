@@ -66,12 +66,20 @@
           "pts": 0,
           "wins": 0,
           "pods": 0
+        },
+        {
+          "num": "8",
+          "code": "RD1",
+          "name": "Boss",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
         }
       ]
     },
     {
       "name": "GlitchGP F1 Team",
-      "engine": "CEO: ᘜᗩSᒪY",
+      "engine": "CEO: LeYeetBoi | GlitchGP CEO",
       "color": "#71368a",
       "drivers": [
         {
@@ -434,16 +442,8 @@
           "pods": 0
         },
         {
-          "num": "34",
-          "code": "MD2",
-          "name": "Mirinda",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
-        },
-        {
           "num": "—",
-          "code": "RD1",
+          "code": "MD2",
           "name": "Gambia_pole (@gambiababy)",
           "pts": 0,
           "wins": 0,
@@ -451,7 +451,7 @@
         },
         {
           "num": "97",
-          "code": "RD2",
+          "code": "RD1",
           "name": "Nahim",
           "pts": 0,
           "wins": 0,
@@ -523,14 +523,6 @@
           "num": "—",
           "code": "RD1",
           "name": "Calcium",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
-        },
-        {
-          "num": "85",
-          "code": "RD2",
-          "name": "Mike",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -668,9 +660,9 @@
           "pods": 0
         },
         {
-          "num": "81",
+          "num": "—",
           "code": "RD1",
-          "name": "Bleh",
+          "name": "Walker (@MasterOfWalker)",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -952,7 +944,23 @@
         {
           "num": "19",
           "code": "MD2",
-          "name": "Bronny James",
+          "name": "Titty boy",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "—",
+          "code": "RD1",
+          "name": "Rishbot1",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "91",
+          "code": "RD2",
+          "name": "Sep",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -1147,6 +1155,14 @@
           "num": "93",
           "code": "RD1",
           "name": "Avia",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "—",
+          "code": "RD2",
+          "name": "SINCAP",
           "pts": 0,
           "wins": 0,
           "pods": 0
