@@ -543,9 +543,9 @@
           "pods": 0
         },
         {
-          "num": "29",
+          "num": "43",
           "code": "MD2",
-          "name": "Vettel",
+          "name": "yokesecapo",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -554,6 +554,14 @@
           "num": "8",
           "code": "RD1",
           "name": "Fabián",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "29",
+          "code": "RD2",
+          "name": "Vettel",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -725,14 +733,6 @@
           "num": "23",
           "code": "MD1",
           "name": "Gamrin",
-          "pts": 0,
-          "wins": 0,
-          "pods": 0
-        },
-        {
-          "num": "43",
-          "code": "MD2",
-          "name": "yokesecapo",
           "pts": 0,
           "wins": 0,
           "pods": 0
@@ -1046,6 +1046,14 @@
           "num": "72",
           "code": "MD2",
           "name": "Bobby",
+          "pts": 0,
+          "wins": 0,
+          "pods": 0
+        },
+        {
+          "num": "24",
+          "code": "RD1",
+          "name": "krys",
           "pts": 0,
           "wins": 0,
           "pods": 0
