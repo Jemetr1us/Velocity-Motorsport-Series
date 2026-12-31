@@ -1,0 +1,235 @@
+/* VWS Teams UI — clean championship team directory
+   Add <link rel="stylesheet" href="teams-ui.css?v=1"> after vws-theme.css in index.html.
+*/
+#view-teams .page-hero {
+  padding-top: 58px;
+}
+#view-teams .page-hero .section-head {
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 0;
+}
+#view-teams .page-hero .title {
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -1.5px;
+}
+#view-teams .page-hero .line {
+  width: 46px;
+  height: 3px;
+  border-radius: 3px;
+  background: #e8186d;
+}
+#view-teams .page-hero .sub {
+  color: #7e8798;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+#view-teams .st-subwrap {
+  padding-top: 26px;
+  padding-bottom: 0;
+}
+#view-teams .tm-pane > section {
+  padding-top: 26px;
+}
+#view-teams #tmGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#view-teams .team-card {
+  --tc: #e8186d;
+  min-width: 0;
+  min-height: 260px;
+  padding: 22px 22px 18px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #252b37;
+  border-left: 1px solid #252b37;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--tc) 13%, transparent), transparent 48%),
+    linear-gradient(145deg, #121824 0%, #0b1019 70%);
+  box-shadow: 0 8px 28px rgba(0,0,0,.14);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+#view-teams .team-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--tc);
+  opacity: .95;
+}
+#view-teams .team-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -52px;
+  top: 42px;
+  width: 150px;
+  height: 150px;
+  border: 1px solid color-mix(in srgb, var(--tc) 20%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px color-mix(in srgb, var(--tc) 4%, transparent),
+              0 0 0 38px color-mix(in srgb, var(--tc) 3%, transparent);
+  opacity: .55;
+  pointer-events: none;
+}
+#view-teams .team-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--tc) 65%, #252b37);
+  box-shadow: 0 16px 36px rgba(0,0,0,.28), 0 0 28px color-mix(in srgb, var(--tc) 10%, transparent);
+}
+#view-teams .team-card .tc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 48px;
+  margin: 0 0 12px;
+}
+#view-teams .team-card h3 {
+  max-width: 90%;
+  color: #f4f6fa;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -.35px;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+#view-teams .team-card .badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 13px;
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--tc) 35%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tc) 12%, #111722);
+  color: #e9edf4;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+}
+#view-teams .team-card .tc-staff {
+  min-height: 18px;
+  margin: 0 0 15px;
+  color: #8993a4;
+  font-size: 11px;
+  line-height: 1.55;
+}
+#view-teams .team-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 7px 0 0;
+  border-top: 1px solid #252d3a;
+}
+#view-teams .team-card li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,.055);
+  color: #e7eaf0;
+  font-size: 12px;
+  cursor: pointer;
+}
+#view-teams .team-card li:last-child {
+  border-bottom: 0;
+}
+#view-teams .team-card li b {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+#view-teams .team-card li em {
+  display: inline-grid;
+  place-items: center;
+  min-width: 27px;
+  height: 25px;
+  margin: 0;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tc) 14%, #151b26);
+  color: var(--tc);
+  font-size: 10px;
+  font-style: normal;
+}
+#view-teams .team-card li span {
+  flex: none;
+  color: #6f7b8e;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+#view-teams .team-card li:hover b {
+  color: #fff;
+}
+#view-teams .team-card li:hover em {
+  background: color-mix(in srgb, var(--tc) 24%, #151b26);
+}
+#view-teams .team-card .tc-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #252d3a;
+  color: #8d98aa;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+#view-teams .team-card .tc-hint::after {
+  content: "↗";
+  color: var(--tc);
+  font-size: 15px;
+}
+#view-teams .tabs {
+  gap: 8px;
+}
+#view-teams .tab {
+  border: 1px solid #283142;
+  border-radius: 6px;
+  background: #101722;
+  color: #9ca7b8;
+  padding: 10px 15px;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+#view-teams .tab.on {
+  border-color: #e8186d;
+  background: rgba(232,24,109,.12);
+  color: #fff;
+}
+#view-teams .st-sub {
+  border-bottom-color: #252d3a;
+}
+#view-teams .st-sub button {
+  color: #8d98aa;
+}
+#view-teams .st-sub button.on {
+  color: #fff;
+  border-bottom-color: #e8186d;
+}
+@media (max-width: 1000px) {
+  #view-teams #tmGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  #view-teams .page-hero { padding: 38px 18px 0; }
+  #view-teams .page-hero .section-head { align-items: flex-start; flex-direction: column; }
+  #view-teams .page-hero .sub { margin-top: -8px; }
+  #view-teams #tmGrid { grid-template-columns: 1fr; gap: 11px; }
+  #view-teams .team-card { min-height: 0; padding: 19px; }
+  #view-teams .team-card .tc-head { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-teams .team-card { transition: none; }
+}
