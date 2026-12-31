@@ -714,7 +714,7 @@ function openTeam(s,teamName){
     rounds.push({r,hits,pts});
   });
   const color=(con&&con.color)||(info&&info.color)||'#e8186d';
-  const teamNameFull=(con&&con.name?con.name.replace(/\\s*\\(.*?\\)\\s*$/,''):teamName);
+  const teamNameFull=(con&&con.name?con.name.replace(/\s*\(.*?\)\s*$/,''):teamName);
   const staff=info?String(info.engine||'').split(' · ').map(x=>x.trim()).filter(Boolean):[];
   const drivers=info?info.drivers.filter(d=>d.name&&d.name!=='—'):[];
   const pos=con?con.pos:null;
