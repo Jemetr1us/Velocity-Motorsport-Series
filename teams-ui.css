@@ -400,3 +400,20 @@
  #modal.team-site-modal .team-site .ts-nav{gap:20px!important;padding:0 22px!important;overflow-x:auto!important}
  #modal.team-site-modal .team-site .ts-nav button{white-space:nowrap!important}
 }
+
+/* Team homepage layout: driver lineup first, with expandable media and store sections */
+#modal.team-site-modal .ts-nav{display:flex;gap:28px;align-items:center;min-height:58px;padding:0 clamp(22px,7vw,110px);background:rgba(8,13,21,.96);border-bottom:1px solid #26313d}
+#modal.team-site-modal .ts-nav a{display:inline-flex;align-items:center;min-height:58px;color:#aab5c2;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1.5px;border-bottom:2px solid transparent}
+#modal.team-site-modal .ts-nav a:hover{color:#fff;border-color:var(--team-accent)}
+#modal.team-site-modal .ts-driver-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#modal.team-site-modal .ts-driver{position:relative;display:flex;align-items:flex-end;min-height:310px;padding:24px;overflow:hidden;border:1px solid #293543;border-radius:0;background:linear-gradient(135deg,color-mix(in srgb,var(--team-accent) 22%,#17212c),#0c121b 72%);color:#fff;text-align:left}
+#modal.team-site-modal .ts-driver:before{content:"";position:absolute;right:-30px;top:15px;width:210px;height:210px;border:1px solid color-mix(in srgb,var(--team-accent) 32%,transparent);border-radius:50%;box-shadow:0 0 0 20px color-mix(in srgb,var(--team-accent) 5%,transparent),0 0 0 42px color-mix(in srgb,var(--team-accent) 4%,transparent)}
+#modal.team-site-modal .ts-driver .ts-number{position:absolute;right:24px;top:24px;z-index:1;min-width:0;height:auto;padding:0;background:none;color:var(--team-accent);font-size:64px;font-style:italic;font-weight:1000}
+#modal.team-site-modal .ts-driver-main{position:relative;z-index:1;gap:7px}
+#modal.team-site-modal .ts-driver-main b{font-size:clamp(24px,3vw,38px);font-weight:950;letter-spacing:-1px;text-transform:uppercase}
+#modal.team-site-modal .ts-driver-main small{font-size:10px;letter-spacing:2px}
+#modal.team-site-modal .ts-driver .ts-arrow{position:absolute;right:24px;bottom:26px}
+#modal.team-site-modal .ts-coming-soon{display:grid;gap:8px;min-height:110px;align-content:center;padding:24px;border:1px solid #263244;background:#0c1420}
+#modal.team-site-modal .ts-coming-soon b{color:var(--team-accent);font-size:10px;letter-spacing:2px}
+#modal.team-site-modal .ts-coming-soon span{color:#95a2b3;font-size:13px}
+@media(max-width:700px){#modal.team-site-modal .ts-driver-feature-grid{grid-template-columns:1fr}#modal.team-site-modal .ts-nav{gap:18px;overflow-x:auto;padding:0 20px}#modal.team-site-modal .ts-nav a{white-space:nowrap}}
