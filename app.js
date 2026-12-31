@@ -735,7 +735,10 @@ function openTeam(s,teamName){
       <section class="ts-section" id="ts-drivers"><div class="ts-section-heading"><span>02 / RACE LINEUP</span><h3>The drivers</h3></div>
         <div class="ts-driver-grid">${driverCards||'<div class="empty">No drivers listed for this team yet.</div>'}</div>
       </section>
-      <section class="ts-section" id="ts-staff"><div class="ts-section-heading"><span>03 / TEAM OPERATIONS</span><h3>Management &amp; staff</h3></div>
+      <section class="ts-section" id="ts-media"><div class="ts-section-heading"><span>02 / FROM THE TEAM</span><h3>News &amp; Media</h3><p>Team announcements, race-weekend photography and videos.</p></div><div class="ts-coming-soon"><b>MEDIA CENTRE</b><span>News, photos and videos will appear here when published.</span></div></section>
+<section class="ts-section" id="ts-merch"><div class="ts-section-heading"><span>03 / OFFICIAL COLLECTION</span><h3>Team Store</h3><p>Rep the team on and off the track.</p></div><div class="ts-coming-soon"><b>TEAM MERCHANDISE</b><span>Team apparel and products will appear here when added.</span></div></section>
+<section class="ts-section" id="ts-overview"><div class="ts-section-heading"><span>04 / SEASON OVERVIEW</span><h3>The numbers</h3></div><div class="ts-stats">\${stat(pos?'P'+pos:'—','Championship position')}\${stat(con?con.pts:total,'Points')}\${stat(wins,'Wins')}\${stat(pods,'Podiums')}\${stat(poles,'Poles')}\${stat(fls,'Fastest laps')}</div></section>
+<section class="ts-section" id="ts-staff"><div class="ts-section-heading"><span>03 / TEAM OPERATIONS</span><h3>Management &amp; staff</h3></div>
         <div class="ts-staff-list">${staff.map(x=>`<div class="ts-staff-item"><span>TEAM PERSONNEL</span><b>${esc(x)}</b></div>`).join('')||'<div class="empty">Team management details have not been added yet.</div>'}</div>
       </section>
       <section class="ts-section" id="ts-results"><div class="ts-section-heading"><span>04 / CHAMPIONSHIP RECORD</span><h3>Race results</h3></div>
