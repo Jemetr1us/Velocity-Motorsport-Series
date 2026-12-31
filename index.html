@@ -126,6 +126,15 @@
 
   const script = document.createElement('script');
   script.src = 'app.js?v=' + Date.now();
+  script.onload = function () {
+    /* Re-apply the active page after the app has finished booting. */
+    const requested = (location.hash || '#home').slice(1);
+    const page = document.getElementById('view-' + requested) || document.getElementById('view-home');
+    document.querySelectorAll('main .view').forEach(function (view) {
+      view.classList.toggle('on', view === page);
+    });
+    if (page) page.style.display = 'block';
+  };
   script.onerror = function () {
     document.body.insertAdjacentHTML(
       'afterbegin',
