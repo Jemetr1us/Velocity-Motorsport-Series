@@ -2479,7 +2479,7 @@ try{ if((window.__VMS_HASH0||location.hash)==='#bets') open(); }catch(e){}
     document.addEventListener('keydown',onKey);
   });
   render();
-})()<section class="ts-section" id="ts-drivers" class="ts-section ts-drivers-section"><div class="ts-section-heading"><span>02 / RACE LINEUP</span><h3>The drivers</h3></div>
+})()<section class="ts-section ts-drivers-section" id="ts-drivers"><div class="ts-section-heading"><span>02 / RACE LINEUP</span><h3>The drivers</h3></div>
         <div class="ts-driver-grid">${driverCards||'<div class="empty">No drivers listed for this team yet.</div>'}</div>
       </section><section class="ts-section" id="ts-media"><div class="ts-section-heading"><span>FROM THE TEAM</span><h3>News &amp; Media</h3><p>Team announcements, race-weekend photography and videos.</p></div><div class="ts-coming-soon"><b>MEDIA CENTRE</b><span>Team news, photos and videos will appear here when published.</span></div></section><section class="ts-section" id="ts-merch"><div class="ts-section-heading"><span>OFFICIAL TEAM COLLECTION</span><h3>Team Store</h3><p>Rep the team on and off the track.</p></div><div class="ts-coming-soon"><b>TEAM MERCHANDISE</b><span>Team apparel and products will appear here when added.</span></div></section><section class="ts-section" id="ts-overview"><div class="ts-section-heading"><span>01 / SEASON OVERVIEW</span><h3>The numbers</h3></div>
         <div class="ts-stats">${stat(pos?'P'+pos:'—','Championship position')}${stat(con?con.pts:total,'Points')}${stat(wins,'Wins')}${stat(pods,'Podiums')}${stat(poles,'Poles')}${stat(fls,'Fastest laps')}</div>
