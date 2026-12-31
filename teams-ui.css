@@ -417,3 +417,29 @@
 #modal.team-site-modal .ts-coming-soon b{color:var(--team-accent);font-size:10px;letter-spacing:2px}
 #modal.team-site-modal .ts-coming-soon span{color:#95a2b3;font-size:13px}
 @media(max-width:700px){#modal.team-site-modal .ts-driver-grid{grid-template-columns:1fr}#modal.team-site-modal .ts-nav{gap:18px;overflow-x:auto;padding:0 20px}#modal.team-site-modal .ts-nav a{white-space:nowrap}}
+
+/* Sleek team homepage visual system */
+#modal.team-site-modal{position:fixed!important;inset:0!important;z-index:2147483000!important;display:block!important;width:100vw!important;height:100dvh!important;max-height:none!important;overflow-y:auto!important;background:#070a0f!important}
+#modal.team-site-modal #modalBox{display:block!important;width:100%!important;max-width:none!important;min-height:100dvh!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:#080d14!important}
+#modal.team-site-modal .team-site{width:100%!important;max-width:none!important;min-height:100dvh!important;padding:0!important;background:#080d14!important;color:#eef3fa!important;font-family:Arial,Helvetica,sans-serif!important}
+#modal.team-site-modal .ts-topline{padding:13px clamp(22px,7vw,112px)!important;border-bottom:1px solid #202a37!important;color:#7e8b9c!important;font-size:9px!important;letter-spacing:1.8px!important}
+#modal.team-site-modal .ts-hero{min-height:340px!important;padding:58px clamp(22px,7vw,112px)!important;background:radial-gradient(ellipse at 82% 45%,color-mix(in srgb,var(--team-accent) 20%,transparent),transparent 40%),linear-gradient(110deg,#131d2a,#080d14 72%)!important}
+#modal.team-site-modal .ts-hero h2{font-size:clamp(38px,5.4vw,76px)!important;font-weight:950!important;letter-spacing:-2.5px!important}
+#modal.team-site-modal .ts-nav{position:sticky!important;top:0!important;z-index:20!important;display:flex!important;gap:30px!important;align-items:center!important;min-height:58px!important;padding:0 clamp(22px,7vw,112px)!important;background:rgba(8,13,20,.97)!important;border-bottom:1px solid #253140!important;backdrop-filter:blur(14px)!important}
+#modal.team-site-modal .ts-nav a{display:inline-flex!important;align-items:center!important;min-height:58px!important;color:#9ba8b8!important;text-decoration:none!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.5px!important;border-bottom:2px solid transparent!important}
+#modal.team-site-modal .ts-nav a:hover{border-color:var(--team-accent)!important;color:#fff!important}
+#modal.team-site-modal .ts-section{max-width:1440px!important;margin:0 auto!important;padding:54px clamp(22px,7vw,112px)!important;border-bottom:1px solid #1d2734!important}
+#modal.team-site-modal .ts-section-heading h3{font-size:clamp(28px,3.4vw,42px)!important;letter-spacing:-1.5px!important}
+#modal.team-site-modal .ts-section-heading p{color:#8f9cad!important;font-size:13px!important}
+#modal.team-site-modal .ts-driver-grid{gap:16px!important}
+#modal.team-site-modal .ts-driver{min-height:220px!important;padding:26px!important;border:1px solid #2a3543!important;border-radius:2px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--team-accent) 18%,#16202c),#0c121b 75%)!important}
+#modal.team-site-modal .ts-number{font-size:40px!important;color:var(--team-accent)!important;background:none!important}
+#modal.team-site-modal .ts-driver-main b{font-size:clamp(22px,2.5vw,34px)!important;text-transform:uppercase!important}
+#modal.team-site-modal .ts-coming-soon{display:grid!important;gap:8px!important;min-height:105px!important;align-content:center!important;padding:22px!important;border:1px solid #263343!important;background:#101923!important}
+#modal.team-site-modal .ts-coming-soon b{color:var(--team-accent)!important;font-size:10px!important;letter-spacing:1.7px!important}
+#modal.team-site-modal .ts-coming-soon span{color:#96a3b3!important;font-size:13px!important}
+#modal.team-site-modal .ts-stats{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;border:1px solid #273243!important;background:#0c1420!important}
+#modal.team-site-modal .ts-stat strong{display:block!important;color:var(--team-accent)!important;font-size:clamp(24px,3vw,38px)!important}
+#modal.team-site-modal .ts-stat span{display:block!important;margin-top:6px!important;color:#91a0b2!important;font-size:9px!important;letter-spacing:1px!important}
+#modal.team-site-modal .modal-x{position:fixed!important;top:14px!important;right:18px!important;z-index:2147483001!important;border:1px solid #3a4654!important;border-radius:50%!important;background:#111923!important;color:#fff!important}
+@media(max-width:760px){#modal.team-site-modal .ts-hero{min-height:280px!important;padding:44px 22px!important}#modal.team-site-modal .ts-nav{gap:20px!important;overflow-x:auto!important;padding:0 22px!important}#modal.team-site-modal .ts-nav a{white-space:nowrap!important}#modal.team-site-modal .ts-driver-grid{grid-template-columns:1fr!important}#modal.team-site-modal .ts-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}#modal.team-site-modal .ts-section{padding:38px 22px!important}}
