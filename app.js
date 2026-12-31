@@ -955,7 +955,7 @@ renderNext(); renderSeriesCards(); renderStandings(); renderCalendar(); renderRe
 const VIEWS=['home', 'standings', 'calendar', 'results', 'news', 'teams', 'gallery', 'transfers', 'about', 'join'];
 function go(v){
   if(!VIEWS.includes(v)) v='home';
-  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='view-'+v));
+  document.querySelectorAll('.view').forEach(e=>{const active=e.id==='view-'+v;e.classList.toggle('on',active);e.style.display=active?'block':'none';});
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   try{ if(location.hash!=='#'+v) history.replaceState(null,'','#'+v); }catch(err){}
   try{ window.scrollTo(0,0); }catch(err){}
