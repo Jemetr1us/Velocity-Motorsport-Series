@@ -683,7 +683,7 @@ function openDriver(s,name){
   ${rows.length?`<div class="scroll"><table><thead><tr><th>Rd</th><th>Race</th><th>Finish</th><th>Notes</th><th>Pts</th></tr></thead><tbody>${rows.map(({r,hit})=>`<tr><td class="pos">${esc(r.rnd)}</td><td>${esc(r.flag)} ${esc(r.name)}</td><td>P${hit.pos}${hit.pole?'<span class="tag pole">Pole</span>':''}${hit.fl?'<span class="tag fl">FL</span>':''}</td><td class="note">${esc(hit.note||'')}</td><td class="points">${hit.pts}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No race results found for this driver yet.</div>'}`;
   const m=$('modal'); m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
 }
-function closeModal(){const m=$('modal'); m.classList.remove('open'); m.setAttribute('aria-hidden','true'); document.body.style.overflow='';}
+function closeModal(){const m=$('modal'); m.classList.remove('open','team-site-modal'); m.setAttribute('aria-hidden','true'); document.body.style.overflow='';}
 if($('modal')) $('modal').addEventListener('click',e=>{if(e.target.id==='modal') closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal();});
 
@@ -714,18 +714,39 @@ function openTeam(s,teamName){
     rounds.push({r,hits,pts});
   });
   const color=(con&&con.color)||(info&&info.color)||'#e8186d';
+  const teamNameFull=(con&&con.name?con.name.replace(/\\s*\\(.*?\\)\\s*$/,''):teamName);
   const staff=info?String(info.engine||'').split(' · ').map(x=>x.trim()).filter(Boolean):[];
-  const drv=info?info.drivers.filter(d=>d.name&&d.name!=='—').map(d=>d.name):[];
+  const drivers=info?info.drivers.filter(d=>d.name&&d.name!=='—'):[];
   const pos=con?con.pos:null;
-  const body=rounds.map(({r,hits,pts})=>hits.map((x,i)=>`<tr><td class="pos">${i?'':esc(r.rnd)}</td><td>${i?'':esc(r.flag)+' '+esc(r.name)}</td><td>${esc(x.name)}</td><td>P${x.pos}${x.pole?'<span class="tag pole">Pole</span>':''}${x.fl?'<span class="tag fl">FL</span>':''}</td><td class="note">${esc(x.note||'')}</td><td class="points">${x.pts}</td></tr>`).join('')
-    +(hits.length>1?`<tr class="rtot"><td></td><td colspan="4">Round ${esc(r.rnd)} team total</td><td class="points">${pts}</td></tr>`:'')).join('');
-  $('modalBox').innerHTML=`<button class="modal-x" aria-label="Close" onclick="closeModal()">×</button>
-  <div class="kicker">${esc(FULL[s])} · Team</div>
-  <h2 style="border-left:4px solid ${esc(color)};padding-left:12px">${esc(con?con.name.replace(/\s*\(.*?\)\s*$/,''):teamName)}</h2>
-  <div class="m-sub">${esc(staff.join(' · '))}${drv.length?(staff.length?' — ':'')+esc(drv.join(', ')):''}</div>
-  <div class="m-stats"><div><strong>${pos?'P'+pos:'—'}</strong><span>Standing</span></div><div><strong>${con?con.pts:total}</strong><span>Points</span></div><div><strong>${wins}</strong><span>Wins</span></div><div><strong>${pods}</strong><span>Podiums</span></div><div><strong>${poles} / ${fls}</strong><span>Poles / FL</span></div></div>
-  ${rounds.length?`<div class="scroll"><table><thead><tr><th>Rd</th><th>Race</th><th>Driver</th><th>Finish</th><th>Notes</th><th>Pts</th></tr></thead><tbody>${body}</tbody></table></div>`:'<div class="empty">No race results for this team yet.</div>'}`;
-  const m=$('modal'); m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  const body=rounds.map(({r,hits,pts})=>hits.map((x,i)=>`<tr><td>${i?'':esc(r.rnd)}</td><td>${i?'':esc(r.flag)+' '+esc(r.name)}</td><td>${esc(x.name)}</td><td>P${x.pos}${x.pole?'<span class="tag pole">Pole</span>':''}${x.fl?'<span class="tag fl">FL</span>':''}</td><td class="note">${esc(x.note||'')}</td><td class="points">${x.pts}</td></tr>`).join('')+(hits.length>1?`<tr class="rtot"><td></td><td colspan="4">Round ${esc(r.rnd)} team total</td><td class="points">${pts}</td></tr>`:'')).join('');
+  const driverCards=drivers.map(d=>`<button class="ts-driver" type="button" data-driver="${esc(d.name)}"><span class="ts-number">${d.num&&d.num!=='—'?'#'+esc(d.num):'—'}</span><span class="ts-driver-main"><b>${esc(d.name)}</b><small>${esc(d.code||'Driver')}</small></span><span class="ts-arrow">↗</span></button>`).join('');
+  const stat=(value,label)=>`<div class="ts-stat"><strong>${value}</strong><span>${label}</span></div>`;
+  $('modalBox').innerHTML=`<button class="modal-x" aria-label="Close team website" onclick="closeModal()">×</button>
+    <div class="team-site" style="--team-accent:${esc(color)}">
+      <div class="ts-topline"><span>VWS / TEAM DIRECTORY</span><span>${esc(FULL[s])} · OFFICIAL TEAM PROFILE</span></div>
+      <header class="ts-hero">
+        <div class="ts-hero-copy"><div class="ts-eyebrow">VELOCITY WORLD SERIES · ${esc(FULL[s])}</div>
+          <h2>${esc(teamNameFull)}</h2><p>Built to compete. Driven to win.</p>
+          <div class="ts-hero-meta"><span>${pos?'P'+pos+' CONSTRUCTORS':'CONSTRUCTOR ENTRY'}</span><span>${con?con.pts:total} POINTS</span></div>
+        </div><div class="ts-hero-mark" aria-hidden="true">${esc(teamNameFull.split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase())}</div>
+      </header>
+      <nav class="ts-nav" aria-label="Team page sections"><a href="#ts-overview">Overview</a><a href="#ts-drivers">Drivers</a><a href="#ts-staff">Management</a><a href="#ts-results">Results</a></nav>
+      <section class="ts-section" id="ts-overview"><div class="ts-section-heading"><span>01 / SEASON OVERVIEW</span><h3>The numbers</h3></div>
+        <div class="ts-stats">${stat(pos?'P'+pos:'—','Championship position')}${stat(con?con.pts:total,'Points')}${stat(wins,'Wins')}${stat(pods,'Podiums')}${stat(poles,'Poles')}${stat(fls,'Fastest laps')}</div>
+      </section>
+      <section class="ts-section" id="ts-drivers"><div class="ts-section-heading"><span>02 / RACE LINEUP</span><h3>The drivers</h3></div>
+        <div class="ts-driver-grid">${driverCards||'<div class="empty">No drivers listed for this team yet.</div>'}</div>
+      </section>
+      <section class="ts-section" id="ts-staff"><div class="ts-section-heading"><span>03 / TEAM OPERATIONS</span><h3>Management &amp; staff</h3></div>
+        <div class="ts-staff-list">${staff.map(x=>`<div class="ts-staff-item"><span>TEAM PERSONNEL</span><b>${esc(x)}</b></div>`).join('')||'<div class="empty">Team management details have not been added yet.</div>'}</div>
+      </section>
+      <section class="ts-section" id="ts-results"><div class="ts-section-heading"><span>04 / CHAMPIONSHIP RECORD</span><h3>Race results</h3></div>
+        ${rounds.length?`<div class="scroll ts-results"><table><thead><tr><th>Rd</th><th>Grand Prix</th><th>Driver</th><th>Finish</th><th>Notes</th><th>Pts</th></tr></thead><tbody>${body}</tbody></table></div>`:'<div class="empty">No race results for this team yet.</div>'}
+      </section>
+      <footer class="ts-footer"><b>VWS</b><span>VELOCITY WORLD SERIES · ${esc(FULL[s])}</span><button type="button" onclick="closeModal()">BACK TO TEAMS ↑</button></footer>
+    </div>`;
+  const m=$('modal'); m.classList.add('open','team-site-modal'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  $('modalBox').querySelectorAll('[data-driver]').forEach(b=>b.addEventListener('click',()=>{closeModal();openDriver(s,b.dataset.driver);}));
 }
 
 /* ───────── champions ───────── */
