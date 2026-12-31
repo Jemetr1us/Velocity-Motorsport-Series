@@ -48,8 +48,9 @@ nav a[data-v] {
   transition: color .2s ease;
 }
 nav a[data-v]:hover, nav a[data-v].active { color: var(--vws-cyan) !important; }
+/* Keep the public navigation links visible, including Teams. */
 nav a[data-v="news"], nav a[data-v="teams"], nav a[data-v="about"], nav a[data-v="join"] {
-  display: none !important;
+  display: inline-flex !important;
 }
 #hubWrap { margin-left: 4px !important; }
 #hubBtn {
