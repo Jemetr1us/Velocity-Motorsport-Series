@@ -728,9 +728,9 @@ function openTeam(s,teamName){
         <div class="ts-hero-copy"><div class="ts-eyebrow">VELOCITY WORLD SERIES · ${esc(FULL[s])}</div>
           <h2>${esc(teamNameFull)}</h2><p>Built to compete. Driven to win.</p>
           <div class="ts-hero-meta"><span>${pos?'P'+pos+' CONSTRUCTORS':'CONSTRUCTOR ENTRY'}</span><span>${con?con.pts:total} POINTS</span></div>
-        </div><div class="ts-hero-mark" aria-hidden="true">${esc(teamNameFull.split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase())}</div>
+        </div><div class="ts-hero-mark" aria-hidden="true">${esc(teamNameFull.split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase())}</div>
       </header>
-      <nav class="ts-nav" aria-label="Team page sections"><a href="#ts-overview">Overview</a><a href="#ts-drivers">Drivers</a><a href="#ts-staff">Management</a><a href="#ts-results">Results</a></nav>
+      <nav class="ts-nav" aria-label="Team page sections"><button type="button" onclick="document.getElementById('ts-overview').scrollIntoView({behavior:'smooth'})">Overview</button><button type="button" onclick="document.getElementById('ts-drivers').scrollIntoView({behavior:'smooth'})">Drivers</button><button type="button" onclick="document.getElementById('ts-staff').scrollIntoView({behavior:'smooth'})">Management</button><button type="button" onclick="document.getElementById('ts-results').scrollIntoView({behavior:'smooth'})">Results</button></nav>
       <section class="ts-section" id="ts-overview"><div class="ts-section-heading"><span>01 / SEASON OVERVIEW</span><h3>The numbers</h3></div>
         <div class="ts-stats">${stat(pos?'P'+pos:'—','Championship position')}${stat(con?con.pts:total,'Points')}${stat(wins,'Wins')}${stat(pods,'Podiums')}${stat(poles,'Poles')}${stat(fls,'Fastest laps')}</div>
       </section>
